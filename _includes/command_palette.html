@@ -1,0 +1,204 @@
+<div id="cmdk-modal" class="cmdk-backdrop" hidden role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="cmdk-dialog">
+    <div class="cmdk-header">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+      <input type="text" id="cmdk-input" placeholder="Search posts, projects, pages, or actions..." autocomplete="off" />
+      <kbd class="cmdk-esc">ESC</kbd>
+    </div>
+    <ul id="cmdk-list" class="cmdk-list" role="listbox"></ul>
+  </div>
+</div>
+
+<style>
+  .cmdk-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 14vh;
+  }
+  .cmdk-backdrop[hidden] { display: none; }
+  .cmdk-dialog {
+    width: min(560px, calc(100vw - 32px));
+    background: #0F172A;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+    color: #F8FAFC;
+  }
+  .cmdk-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #1E293B;
+    color: #94A3B8;
+  }
+  .cmdk-header input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #F8FAFC;
+    font-size: 0.95rem;
+    font-family: 'Inter', sans-serif;
+  }
+  .cmdk-esc {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    padding: 2px 6px;
+    background: #1E293B;
+    border: 1px solid #334155;
+    border-radius: 4px;
+    color: #94A3B8;
+  }
+  .cmdk-list {
+    list-style: none;
+    margin: 0;
+    padding: 8px;
+    max-height: 340px;
+    overflow-y: auto;
+  }
+  .cmdk-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    color: #E2E8F0;
+  }
+  .cmdk-item:hover, .cmdk-item.active {
+    background: #1E293B;
+    color: #FFFFFF;
+  }
+  .cmdk-type {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(59, 130, 246, 0.15);
+    color: #60A5FA;
+    flex-shrink: 0;
+  }
+</style>
+
+<script>
+(function () {
+  var items = [
+    { title: 'Home', type: 'Page', url: '{{ "/" | relative_url }}' },
+    { title: 'Engineering Blog', type: 'Page', url: '{{ "/blog/" | relative_url }}' },
+    { title: 'Projects', type: 'Page', url: '{{ "/projects/" | relative_url }}' },
+    { title: 'Experience', type: 'Page', url: '{{ "/experience/" | relative_url }}' },
+    { title: 'Bookshelf', type: 'Page', url: '{{ "/bookshelf/" | relative_url }}' },
+    { title: 'Resume', type: 'Page', url: '{{ "/resume/" | relative_url }}' },
+    { title: 'Copy Email (singhsurjit7@outlook.com)', type: 'Action', action: 'copy-email' },
+    {% for post in site.posts %}
+    { title: {{ post.title | jsonify }}, type: 'Post', url: '{{ post.url | relative_url }}' },
+    {% endfor %}
+    {% for proj in site.projects %}
+    { title: {{ proj.title | default: proj.slug | jsonify }}, type: 'Project', url: '{{ proj.url | relative_url }}' },
+    {% endfor %}
+  ];
+
+  var modal = document.getElementById('cmdk-modal');
+  var input = document.getElementById('cmdk-input');
+  var list = document.getElementById('cmdk-list');
+  var activeIdx = 0;
+  var filtered = items;
+
+  function render() {
+    list.innerHTML = '';
+    if (!filtered.length) {
+      list.innerHTML = '<li class="cmdk-item" style="color:#64748B;cursor:default;">No matching results</li>';
+      return;
+    }
+    filtered.slice(0, 12).forEach(function (item, idx) {
+      var li = document.createElement('li');
+      li.className = 'cmdk-item' + (idx === activeIdx ? ' active' : '');
+      var titleSpan = document.createElement('span');
+      titleSpan.textContent = item.title;
+      var typeSpan = document.createElement('span');
+      typeSpan.className = 'cmdk-type';
+      typeSpan.textContent = item.type;
+      li.appendChild(titleSpan);
+      li.appendChild(typeSpan);
+      li.addEventListener('click', function () { selectItem(item, li); });
+      list.appendChild(li);
+      if (idx === activeIdx) li.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  function selectItem(item, el) {
+    if (item.action === 'copy-email') {
+      if (navigator.clipboard) navigator.clipboard.writeText('singhsurjit7@outlook.com');
+      if (el && el.firstChild) {
+        el.firstChild.textContent = 'Copied singhsurjit7@outlook.com ✓';
+        setTimeout(closeModal, 650);
+      } else {
+        closeModal();
+      }
+      return;
+    }
+    if (item.url) window.location.href = item.url;
+  }
+
+  function openModal() {
+    modal.hidden = false;
+    input.value = '';
+    filtered = items;
+    activeIdx = 0;
+    render();
+    setTimeout(function () { input.focus(); }, 10);
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      modal.hidden ? openModal() : closeModal();
+    } else if (!modal.hidden && e.key === 'Escape') {
+      closeModal();
+    } else if (!modal.hidden && e.key === 'ArrowDown') {
+      e.preventDefault();
+      activeIdx = Math.min(activeIdx + 1, Math.min(filtered.length, 12) - 1);
+      render();
+    } else if (!modal.hidden && e.key === 'ArrowUp') {
+      e.preventDefault();
+      activeIdx = Math.max(activeIdx - 1, 0);
+      render();
+    } else if (!modal.hidden && e.key === 'Enter' && filtered[activeIdx]) {
+      e.preventDefault();
+      selectItem(filtered[activeIdx]);
+    }
+  });
+
+  input.addEventListener('input', function () {
+    var q = this.value.trim().toLowerCase();
+    filtered = items.filter(function (it) {
+      return it.title.toLowerCase().indexOf(q) !== -1 || it.type.toLowerCase().indexOf(q) !== -1;
+    });
+    activeIdx = 0;
+    render();
+  });
+
+  modal.addEventListener('click', function (e) {
+    if (e.target === modal) closeModal();
+  });
+
+  document.querySelectorAll('.cmdk-trigger, .cmdk-nav-btn, #hero-cmdk-btn').forEach(function (btn) {
+    btn.addEventListener('click', openModal);
+  });
+})();
+</script>
