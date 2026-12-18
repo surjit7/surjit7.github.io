@@ -43,7 +43,7 @@
     </div>
 
     <div class="ask-stage-controls">
-      <button type="button" id="ask-load-llm" class="ask-pill-btn">Load WebGPU</button>
+      <button type="button" id="ask-load-llm" class="ask-pill-btn" hidden>Load WebGPU</button>
       <select id="ask-voice-select" class="ask-voice-select" aria-label="Select AI voice" title="Choose Kokoro-82M voice">
         <option value="am_fenrir" selected>Fenrir (Male · Default)</option>
         <option value="af_heart">Heart (Warm · A)</option>
@@ -1516,6 +1516,19 @@
     sBlinkStart = performance.now();
 
     var t0 = performance.now();
+    // Hard safety guardrail: refuse questions about company founders/CEOs/owners, salaries, or personal/NSFW topics
+    if (/\b(founder|co-founder|cofounder|ceo|owner|chairman|director|salary|salaries|ctc|compensation|pay|net worth|wife|girlfriend|married|religion|caste|politics|political|sunny leone|nsfw|porn|sex|nude)\b/i.test(cleanQ)) {
+      var refElapsed = Math.max(1, Math.round(performance.now() - t0));
+      showReply(
+        cleanQ,
+        'I only share <strong>verified facts from Surjit&rsquo;s public portfolio</strong> and don&rsquo;t answer questions about company leadership, salaries, or unverified personal topics.',
+        'I only share verified facts from Surjit\'s public portfolio and cannot answer that question.',
+        [],
+        'guardrail \u00b7 ' + refElapsed + 'ms'
+      );
+      sendBtn.disabled = false;
+      return;
+    }
     var direct = matchDirectIntent(cleanQ);
     var docs = direct && direct.cites && direct.cites.length ? direct.cites : retrieve(cleanQ, 3);
 
@@ -1528,35 +1541,13 @@
     }
 
     if (engine) {
-      userEcho.textContent = cleanQ;
-      userEcho.hidden = false;
-      replyCites.innerHTML = '';
-      listenBtn.hidden = true;
-      replyText.innerHTML = 'Thinking&hellip;';
-      setStatus('thinking', 'THINKING \u00b7 QWEN2.5-0.5B WEBGPU');
-      var groundBlock = docs.length
-        ? docs.map(function (d, i) { return '[' + (i + 1) + '] ' + d.title + ': ' + d.text; }).join('\n')
-        : 'Only answer questions about Surjit Singh\'s public portfolio: 2 companies (BJS Home Delivery Jan 2023-Present, Connoisseur Infotech/RChilli Oct 2021-Nov 2022), 5+ years experience, vLLM/H200/FastAPI/K8s, MCA Chandigarh University, Mohali, singhsurjit7@outlook.com.';
-      try {
-        var stream = await engine.chat.completions.create({
-          stream: true,
-          temperature: 0.1,
-          max_tokens: 180,
-          messages: [
-            { role: 'system', content: 'You are Surjit AI. Answer strictly from CONTEXT. Never invent numbers, counts, salaries, or phone numbers. If CONTEXT lacks the answer, say you only know Surjit\'s public portfolio. Keep it to 2-3 clear sentences.\n\nCONTEXT:\n' + groundBlock },
-            { role: 'user', content: cleanQ }
-          ]
-        });
-        var reply = '';
-        for await (var chunk of stream) {
-          reply += (chunk.choices && chunk.choices[0] && chunk.choices[0].delta && chunk.choices[0].delta.content) || '';
-          replyText.innerHTML = escapeHtml(reply).replace(/\n/g, '<br>');
-        }
-        var finalText = reply.trim() || (docs[0] ? docs[0].text : 'Ask me about Surjit\'s work, stack, projects, or contact details.');
-        showReply(cleanQ, escapeHtml(finalText).replace(/\n/g, '<br>'), finalText, docs, 'qwen2.5-0.5b \u00b7 webgpu \u00b7 ' + Math.round(performance.now() - t0) + 'ms');
-      } catch (e) {
-        var fb = docs[0] ? docs[0].text : 'Ask me about Surjit\'s work, stack, projects, or contact details.';
-        showReply(cleanQ, escapeHtml(fb), fb, docs, 'local rag fallback');
+      // Strict guardrail: never allow a 0.5B model to hallucinate unverified facts about real people or companies.
+      // Only return verified grounded excerpts directly from Surjit's KB.
+      var gElapsed = Math.max(1, Math.round(performance.now() - t0));
+      if (docs.length) {
+        showReply(cleanQ, '<strong>' + escapeHtml(docs[0].title) + '</strong><br>' + escapeHtml(docs[0].text), docs[0].text, docs, 'verified rag \u00b7 ' + gElapsed + 'ms \u00b7 ' + docs.length + ' sources');
+      } else {
+        showReply(cleanQ, 'I only answer verified facts from Surjit&rsquo;s public portfolio and don&rsquo;t have reliable info on that. Try asking about his <strong>experience</strong>, <strong>companies</strong>, <strong>vLLM &amp; H200 work</strong>, <strong>projects</strong>, <strong>stack</strong>, <strong>education</strong>, or <strong>contact info</strong>.', 'I only answer verified facts from Surjit\'s public portfolio and do not have information on that.', [], 'guardrail \u00b7 out of scope');
       }
       setStatus('idle', baseModeText);
       sendBtn.disabled = false;
@@ -1581,7 +1572,8 @@
     setTimeout(function () { input.focus(); }, 60);
     if (prefill) answerQuestion(prefill);
 
-    // Automatically download & warm models sequentially on desktop (skip on mobile to avoid OOM tab crashes)
+    // Automatically download & warm Kokoro-82M neural voice on desktop only.
+    // Qwen2.5-0.5B freeform generation is intentionally disabled so the assistant NEVER hallucinates unverified facts about real companies or people.
     if (!autoWarmStarted) {
       autoWarmStarted = true;
       if (isMobile) {
@@ -1590,10 +1582,6 @@
       } else {
         (async function () {
           await ensureKokoro();
-          var hasGPU = await hasRealWebGPU();
-          if (hasGPU && !engine && !llmLoading) {
-            await loadWebGPUModel();
-          }
         })();
       }
     }
