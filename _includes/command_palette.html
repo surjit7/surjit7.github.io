@@ -94,6 +94,7 @@
 <script>
 (function () {
   var items = [
+    { title: 'Ask Surjit AI (Local RAG / WebGPU)', type: 'AI', action: 'open-ask' },
     { title: 'Home', type: 'Page', url: '{{ "/" | relative_url }}' },
     { title: 'Engineering Log', type: 'Page', url: '{{ "/blog/" | relative_url }}' },
     { title: 'Projects', type: 'Page', url: '{{ "/projects/" | relative_url }}' },
@@ -138,6 +139,11 @@
   }
 
   function selectItem(item, el) {
+    if (item.action === 'open-ask') {
+      closeModal();
+      if (window.openAskSurjit) window.openAskSurjit();
+      return;
+    }
     if (item.action === 'copy-email') {
       if (navigator.clipboard) navigator.clipboard.writeText('singhsurjit7@outlook.com');
       if (el && el.firstChild) {
