@@ -143,26 +143,35 @@
       touch-action: manipulation;
     }
     .hero-signal-caption {
-      margin-top: 2px;
+      margin-top: 4px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #E2E8F0;
+      background: rgba(255, 255, 255, 0.92);
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.66rem;
-      letter-spacing: 0.08em;
+      font-weight: 600;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #94A3B8;
+      color: #475569;
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      transition: color 0.2s ease;
+      cursor: pointer;
+      transition: color 0.16s ease, border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .hero-signal-col:hover .hero-signal-caption {
-      color: #475569;
+    .hero-signal-caption:hover {
+      color: #09090B;
+      border-color: rgba(37, 99, 235, 0.45);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px -8px rgba(37, 99, 235, 0.28);
     }
     .hero-signal-dot {
-      width: 5px;
-      height: 5px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: #2563EB;
-      opacity: 0.75;
+      background: #10B981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
     }
 
     /* High-Contrast Typographic Impact Strip */
@@ -342,11 +351,11 @@
       </div>
 
       <div class="hero-signal-col" aria-label="Interactive cybernetic AI android head with exposed neural core and cursor-tracking OLED visor">
-        <canvas id="hero-signal-canvas" class="hero-signal-canvas" width="376" height="292"></canvas>
-        <span class="hero-signal-caption">
+        <canvas id="hero-signal-canvas" class="hero-signal-canvas" width="376" height="292" title="Click visor to Ask Surjit AI"></canvas>
+        <button type="button" class="hero-signal-caption" id="hero-ask-trigger" onclick="if(window.openAskSurjit) window.openAskSurjit();">
           <span class="hero-signal-dot" aria-hidden="true"></span>
-          Neural core active &middot; move cursor or click
-        </span>
+          Ask Surjit &middot; Talk to my AI &rarr;
+        </button>
       </div>
 
       <script>
@@ -571,6 +580,11 @@
             var my = ((e.clientY - rect.top) / rect.height) * H;
             if (!reduced) triggerBlink(performance.now());
             triggerForwardPass(performance.now(), findHovered(mx, my));
+            // Clicking directly on the robot's visor opens the Ask Surjit AI window
+            var clickedVisor = mx >= 106 && mx <= 270 && my >= 118 && my <= 172;
+            if (clickedVisor && window.openAskSurjit) {
+              window.openAskSurjit();
+            }
           });
 
           function drawOrbitalHUD(t) {
