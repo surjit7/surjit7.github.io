@@ -1,9 +1,14 @@
 ---
 layout: post
 title: "Why REST Pagination is a Trap: Scaling with gRPC Streams"
-date: 2026-08-11
-categories: [System Design, Microservices, Python]
-tags: [gRPC, Architecture, Performance, Databases]
+date: 2026-08-11 10:00:00 +0530
+excerpt: "Moving millions of records between microservices with OFFSET pagination degrades databases and causes OOM crashes. Here is how gRPC server streaming fixes it."
+topic: "Distributed Systems"
+format: "Deep Dive"
+series: "Internal APIs at Scale"
+series_order: 2
+categories: [system-design, microservices]
+tags: [grpc, python, performance, databases, architecture]
 ---
 
 Almost every engineer learns to build APIs the exact same way: if you have a lot of data, you paginate it. You write a query with `LIMIT 50 OFFSET 0`, return a JSON array, and call it a day.

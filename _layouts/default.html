@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  {% include head.html %}
-</head>
+{% include head.html %}
 <body class="theme-light">
   <a href="#main-content" class="skip-link">Skip to main content</a>
   {% include header.html %}
@@ -10,6 +8,7 @@
     {{ content }}
   </main>
   {% include footer.html %}
+  {% include command_palette.html %}
   <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
 </body>
 </html>

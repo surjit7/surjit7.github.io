@@ -28,10 +28,10 @@
     }
     .hero-2026-split {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 310px;
-      gap: 56px;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      gap: 40px;
       align-items: center;
-      margin-bottom: 48px;
+      margin-bottom: 52px;
     }
     .hero-2026-eyebrow {
       display: inline-flex;
@@ -126,84 +126,43 @@
       transform: translateX(2px);
     }
 
-    /* Editorial Portrait with Depth */
-    .hero-2026-portrait-col {
+    /* Minimalist Frameless Neural Network Canvas */
+    .hero-signal-col {
       position: relative;
       display: flex;
-      justify-content: flex-end;
-    }
-    .hero-2026-portrait-glow {
-      position: absolute;
-      inset: -14px;
-      border-radius: 26px;
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(16, 185, 129, 0.14));
-      filter: blur(22px);
-      z-index: 0;
-      pointer-events: none;
-    }
-    .hero-2026-frame {
-      position: relative;
-      z-index: 1;
-      width: 300px;
-      aspect-ratio: 4 / 5;
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow:
-        0 28px 56px -20px rgba(9, 9, 11, 0.32),
-        0 0 0 1px rgba(255, 255, 255, 0.8),
-        0 0 0 2px rgba(15, 23, 42, 0.08);
-      background: #F4F4F5;
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .hero-2026-frame:hover {
-      transform: translateY(-3px);
-    }
-    .hero-2026-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 15%;
-      display: block;
-    }
-    .hero-2026-portrait-pill {
-      position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: 12px;
-      z-index: 2;
-      display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #F8FAFC;
+      justify-content: center;
+      user-select: none;
     }
-    .hero-2026-pill-name {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #FFFFFF;
-      line-height: 1.2;
+    .hero-signal-canvas {
+      width: 376px;
+      height: 292px;
+      display: block;
+      cursor: pointer;
+      touch-action: manipulation;
     }
-    .hero-2026-pill-role {
-      font-size: 0.72rem;
-      color: #CBD5E1;
-      line-height: 1.2;
+    .hero-signal-caption {
+      margin-top: 2px;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #94A3B8;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: color 0.2s ease;
     }
-    .hero-2026-pill-badge {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #34D399;
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
+    .hero-signal-col:hover .hero-signal-caption {
+      color: #475569;
+    }
+    .hero-signal-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #2563EB;
+      opacity: 0.75;
     }
 
     /* High-Contrast Typographic Impact Strip */
@@ -318,12 +277,13 @@
         text-align: center;
         margin-bottom: 36px;
       }
-      .hero-2026-portrait-col {
-        order: -1;
-        justify-content: center;
+      .hero-signal-col {
+        margin-top: 6px;
       }
-      .hero-2026-frame {
-        width: 230px;
+      .hero-signal-canvas {
+        width: min(350px, 100%);
+        height: auto;
+        aspect-ratio: 376 / 292;
       }
       .hero-2026-subtitle {
         margin-left: auto;
@@ -381,40 +341,907 @@
         </div>
       </div>
 
-      <div class="hero-2026-portrait-col">
-        <div class="hero-2026-portrait-glow" aria-hidden="true"></div>
-        <div class="hero-2026-frame">
-          <img
-            src="{{ '/assets/images/profile.jpg' | relative_url }}"
-            alt="Surjit Singh — AI Infrastructure and Senior Python Backend Engineer"
-            class="hero-2026-img"
-          />
-          <div class="hero-2026-portrait-pill">
-            <div>
-              <div class="hero-2026-pill-name">Surjit Singh</div>
-              <div class="hero-2026-pill-role">AI &amp; Backend Lead</div>
-            </div>
-            <span class="hero-2026-pill-badge">5+ Yrs</span>
-          </div>
-        </div>
+      <div class="hero-signal-col" aria-label="Interactive cybernetic AI android head with exposed neural core and cursor-tracking OLED visor">
+        <canvas id="hero-signal-canvas" class="hero-signal-canvas" width="376" height="292"></canvas>
+        <span class="hero-signal-caption">
+          <span class="hero-signal-dot" aria-hidden="true"></span>
+          Neural core active &middot; move cursor or click
+        </span>
       </div>
+
+      <script>
+        (function () {
+          var canvas = document.getElementById('hero-signal-canvas');
+          if (!canvas || !canvas.getContext) return;
+          var ctx = canvas.getContext('2d');
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          var W = 376;
+          var H = 292;
+          var CX = 188;
+          var CY = 142;
+          canvas.width = W * dpr;
+          canvas.height = H * dpr;
+          ctx.scale(dpr, dpr);
+
+          var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+          function roundRectPath(x, y, w, h, r) {
+            ctx.beginPath();
+            if (ctx.roundRect) {
+              ctx.roundRect(x, y, w, h, r);
+            } else {
+              var rr = Math.min(r, w / 2, h / 2);
+              ctx.moveTo(x + rr, y);
+              ctx.arcTo(x + w, y, x + w, y + h, rr);
+              ctx.arcTo(x + w, y + h, x, y + h, rr);
+              ctx.arcTo(x, y + h, x, y, rr);
+              ctx.arcTo(x, y, x + w, y, rr);
+              ctx.closePath();
+            }
+          }
+
+          function traceHead(c, inset) {
+            var s = inset || 0;
+            c.moveTo(CX, 24 + s);
+            c.bezierCurveTo(254 - s * 0.9, 24 + s, 282 - s, 60 + s * 0.5, 279 - s, 118);
+            c.bezierCurveTo(276 - s, 158, 263 - s * 0.9, 188, 245 - s * 0.8, 208 - s * 0.4);
+            c.bezierCurveTo(229 - s * 0.5, 227 - s * 0.8, 209 - s * 0.3, 236 - s, CX, 236 - s);
+            c.bezierCurveTo(167 + s * 0.3, 236 - s, 147 + s * 0.5, 227 - s * 0.8, 131 + s * 0.8, 208 - s * 0.4);
+            c.bezierCurveTo(113 + s * 0.9, 188, 100 + s, 158, 97 + s, 118);
+            c.bezierCurveTo(94 + s, 60 + s * 0.5, 122 + s * 0.9, 24 + s, CX, 24 + s);
+            c.closePath();
+          }
+
+          // Exposed arched dark polycarbonate cranial window
+          function traceCrownWindow(c) {
+            c.moveTo(124, 112);
+            c.bezierCurveTo(118, 74, 144, 40, CX, 40);
+            c.bezierCurveTo(232, 40, 258, 74, 252, 112);
+            c.closePath();
+          }
+
+          function traceVisor(c, pad) {
+            var p = pad || 0;
+            var x = 112 - p, y = 122 - p, w = 152 + p * 2, h = 44 + p * 2, r = 21 + p;
+            c.moveTo(x + r, y);
+            c.arcTo(x + w, y, x + w, y + h, r);
+            c.arcTo(x + w, y + h, x, y + h, r);
+            c.arcTo(x, y + h, x, y, r);
+            c.arcTo(x, y, x + w, y, r);
+            c.closePath();
+          }
+
+          var seed = 4096;
+          function rand() {
+            seed = (seed * 16807) % 2147483647;
+            return (seed - 1) / 2147483646;
+          }
+
+          // Deep 3-tier neural processor strictly inside the dark crown window
+          var rawNodes = [
+            // Crown inputs
+            [154, 56, 0], [CX, 49, 0], [222, 56, 0],
+            // Mid tensor ring
+            [134, 80, 1], [160, 76, 1], [CX, 72, 1], [216, 76, 1], [242, 80, 1],
+            // Visor bus emitters
+            [134, 103, 2], [156, 102, 2], [178, 101, 2], [198, 101, 2], [220, 102, 2], [242, 103, 2]
+          ];
+
+          var neurons = rawNodes.map(function (item, idx) {
+            var layer = item[2];
+            return {
+              id: idx,
+              x: item[0], y: item[1],
+              bx: item[0], by: item[1],
+              layer: layer,
+              r: layer === 0 ? 4.0 : (layer === 2 ? 3.5 : 3.6),
+              act: 0,
+              phase: rand() * Math.PI * 2,
+              outEdges: [], inEdges: []
+            };
+          });
+
+          var edges = [];
+          for (var i = 0; i < neurons.length; i++) {
+            for (var j = 0; j < neurons.length; j++) {
+              var a = neurons[i], b = neurons[j];
+              if (b.layer === a.layer + 1 && Math.abs(b.x - a.x) <= 58) {
+                var e = {
+                  from: a, to: b,
+                  weight: 0.44 + rand() * 0.56,
+                  bend: (b.x - a.x) * 0.08,
+                  glow: 0
+                };
+                edges.push(e);
+                a.outEdges.push(e);
+                b.inEdges.push(e);
+              }
+            }
+          }
+
+          function edgePoint(e, t) {
+            var cx = (e.from.x + e.to.x) / 2 + e.bend;
+            var cy = (e.from.y + e.to.y) / 2 - 4;
+            var u = 1 - t;
+            return {
+              x: u * u * e.from.x + 2 * u * t * cx + t * t * e.to.x,
+              y: u * u * e.from.y + 2 * u * t * cy + t * t * e.to.y,
+              cx: cx, cy: cy
+            };
+          }
+
+          var signals = [];
+          var lastWave = 0;
+          var visorPulse = 0;
+          var radarR = 0;
+          var scanX = -80;
+          var hoveredNeuron = null;
+          var visorHovered = false;
+
+          var gazeX = 0, gazeY = 0;
+          var targetGazeX = 0, targetGazeY = 0;
+          var blink = 0, blinkStart = 0, nextBlink = 3500;
+
+          function triggerBlink(now) {
+            if (blinkStart === 0) blinkStart = now;
+          }
+
+          function updateGaze(clientX, clientY) {
+            var rect = canvas.getBoundingClientRect();
+            var cx = rect.left + rect.width / 2;
+            var cy = rect.top + rect.height * 0.48;
+            targetGazeX = Math.max(-1, Math.min(1, (clientX - cx) / 270));
+            targetGazeY = Math.max(-1, Math.min(1, (clientY - cy) / 210));
+          }
+
+          var heroEl = document.getElementById('hero') || document;
+          heroEl.addEventListener('pointermove', function (e) {
+            if (!reduced) updateGaze(e.clientX, e.clientY);
+          });
+          heroEl.addEventListener('pointerleave', function () {
+            targetGazeX = 0;
+            targetGazeY = 0;
+          });
+
+          function fireNeuron(n, intensity) {
+            n.act = Math.min(1, Math.max(n.act, intensity));
+            if (n.layer === 2) {
+              visorPulse = Math.min(1, visorPulse + 0.34 * intensity);
+              return;
+            }
+            if (signals.length > 160) return;
+            n.outEdges.forEach(function (e) {
+              if (e.weight * intensity > 0.3) {
+                signals.push({
+                  edge: e,
+                  t: 0,
+                  speed: 0.025 + e.weight * 0.017,
+                  strength: Math.min(1, e.weight * intensity)
+                });
+              }
+            });
+          }
+
+          function triggerForwardPass(now, startNeuron) {
+            lastWave = now || performance.now();
+            scanX = 82;
+            radarR = 8;
+            if (startNeuron) {
+              fireNeuron(startNeuron, 1);
+              return;
+            }
+            var crowns = neurons.filter(function (n) { return n.layer === 0; });
+            crowns.forEach(function (cn, idx) {
+              setTimeout(function () { fireNeuron(cn, idx === 1 ? 1 : 0.88); }, idx * 90);
+            });
+          }
+
+          function findHovered(mx, my) {
+            var best = null, bestD = 18;
+            neurons.forEach(function (n) {
+              var d = Math.hypot(n.x + gazeX * 2.8 - mx, n.y + gazeY * 1.6 - my);
+              if (d < bestD) { bestD = d; best = n; }
+            });
+            return best;
+          }
+
+          canvas.addEventListener('pointermove', function (e) {
+            var rect = canvas.getBoundingClientRect();
+            var mx = ((e.clientX - rect.left) / rect.width) * W;
+            var my = ((e.clientY - rect.top) / rect.height) * H;
+            var wasV = visorHovered;
+            visorHovered = mx >= 106 && mx <= 270 && my >= 118 && my <= 172;
+            if (visorHovered && !wasV && !reduced) {
+              visorPulse = Math.min(1, visorPulse + 0.6);
+              triggerBlink(performance.now());
+            }
+            var hit = findHovered(mx, my);
+            if (hit !== hoveredNeuron) {
+              hoveredNeuron = hit;
+              if (hit && !reduced) fireNeuron(hit, 0.98);
+            }
+          });
+          canvas.addEventListener('pointerleave', function () {
+            hoveredNeuron = null;
+            visorHovered = false;
+          });
+          canvas.addEventListener('click', function (e) {
+            var rect = canvas.getBoundingClientRect();
+            var mx = ((e.clientX - rect.left) / rect.width) * W;
+            var my = ((e.clientY - rect.top) / rect.height) * H;
+            if (!reduced) triggerBlink(performance.now());
+            triggerForwardPass(performance.now(), findHovered(mx, my));
+          });
+
+          function drawOrbitalHUD(t) {
+            ctx.save();
+            ctx.translate(CX - gazeX * 2.2, CY - 8 - gazeY * 1.4);
+
+            // Outer ambient glow
+            var bgHalo = ctx.createRadialGradient(0, 0, 32, 0, 0, 146);
+            bgHalo.addColorStop(0, visorPulse > 0.35 ? 'rgba(16, 185, 129, 0.14)' : 'rgba(37, 99, 235, 0.11)');
+            bgHalo.addColorStop(0.55, 'rgba(56, 189, 248, 0.05)');
+            bgHalo.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            ctx.fillStyle = bgHalo;
+            ctx.beginPath();
+            ctx.arc(0, 0, 146, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Outer rotating dashed calibration ring
+            var rot1 = reduced ? 0.2 : t * 0.00018;
+            ctx.save();
+            ctx.rotate(rot1);
+            ctx.strokeStyle = 'rgba(15, 23, 42, 0.1)';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([4, 8]);
+            ctx.beginPath();
+            ctx.arc(0, 0, 126, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // 4 cardinal precision arc accents
+            for (var k = 0; k < 4; k++) {
+              var ang = (Math.PI / 2) * k + 0.35;
+              ctx.strokeStyle = k % 2 === 0 ? 'rgba(37, 99, 235, 0.45)' : 'rgba(16, 185, 129, 0.45)';
+              ctx.lineWidth = 1.8;
+              ctx.beginPath();
+              ctx.arc(0, 0, 126, ang, ang + 0.22);
+              ctx.stroke();
+            }
+            ctx.restore();
+
+            // Inner counter-rotating degree ticks
+            var rot2 = reduced ? -0.1 : -t * 0.00012;
+            ctx.save();
+            ctx.rotate(rot2);
+            for (var d = 0; d < 36; d++) {
+              var a = (d * Math.PI * 2) / 36;
+              var rIn = d % 3 === 0 ? 109 : 112;
+              ctx.strokeStyle = d % 9 === 0 ? 'rgba(37, 99, 235, 0.42)' : 'rgba(100, 116, 139, 0.16)';
+              ctx.lineWidth = d % 3 === 0 ? 1.2 : 0.8;
+              ctx.beginPath();
+              ctx.moveTo(Math.cos(a) * rIn, Math.sin(a) * rIn);
+              ctx.lineTo(Math.cos(a) * 116, Math.sin(a) * 116);
+              ctx.stroke();
+            }
+            ctx.restore();
+
+            ctx.restore();
+
+            // Quiet aerospace corner micro-labels (anchored with hairline ticks)
+            ctx.save();
+            ctx.font = '700 7.5px "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
+            ctx.fillStyle = 'rgba(100, 116, 139, 0.72)';
+
+            // Top-left
+            ctx.strokeStyle = 'rgba(100, 116, 139, 0.35)';
+            ctx.lineWidth = 0.9;
+            ctx.beginPath(); ctx.moveTo(18, 30); ctx.lineTo(52, 30); ctx.lineTo(68, 46); ctx.stroke();
+            ctx.fillText('SYS.01', 18, 25);
+
+            // Top-right
+            ctx.beginPath(); ctx.moveTo(358, 30); ctx.lineTo(324, 30); ctx.lineTo(308, 46); ctx.stroke();
+            ctx.textAlign = 'right';
+            ctx.fillStyle = visorPulse > 0.25 ? '#059669' : 'rgba(100, 116, 139, 0.72)';
+            ctx.fillText(visorPulse > 0.25 ? 'INFER' : 'READY', 358, 25);
+
+            // Bottom-left
+            ctx.beginPath(); ctx.moveTo(18, 240); ctx.lineTo(58, 240); ctx.lineTo(78, 220); ctx.stroke();
+            ctx.textAlign = 'left';
+            ctx.fillStyle = 'rgba(100, 116, 139, 0.65)';
+            ctx.fillText('OPTICS', 18, 252);
+
+            // Bottom-right
+            ctx.beginPath(); ctx.moveTo(358, 240); ctx.lineTo(318, 240); ctx.lineTo(298, 220); ctx.stroke();
+            ctx.textAlign = 'right';
+            ctx.fillText('SYNC', 358, 252);
+            ctx.restore();
+          }
+
+          function drawNeckAndChassisBack(bobY) {
+            // Ground floating shadow
+            var sScale = 1 - (bobY + 2.5) * 0.02;
+            ctx.save();
+            var sg = ctx.createRadialGradient(CX, 272, 4, CX, 272, 70 * sScale);
+            sg.addColorStop(0, 'rgba(15, 23, 42, 0.14)');
+            sg.addColorStop(1, 'rgba(15, 23, 42, 0)');
+            ctx.fillStyle = sg;
+            ctx.beginPath();
+            ctx.ellipse(CX, 272, 70 * sScale, 9 * sScale, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            // Articulated titanium neck & hydraulic struts
+            ctx.save();
+            ctx.translate(gazeX * 0.8, bobY * 0.45);
+
+            // Outer shoulder collar arcs fading cleanly
+            var cg = ctx.createLinearGradient(0, 226, 0, 272);
+            cg.addColorStop(0, 'rgba(30, 41, 59, 0.28)');
+            cg.addColorStop(1, 'rgba(30, 41, 59, 0)');
+            ctx.strokeStyle = cg;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(154, 226);
+            ctx.quadraticCurveTo(148, 248, 108, 268);
+            ctx.moveTo(222, 226);
+            ctx.quadraticCurveTo(228, 248, 268, 268);
+            ctx.stroke();
+
+            // Central dark carbon neck cylinder
+            roundRectPath(CX - 22, 226, 44, 34, 8);
+            var ng = ctx.createLinearGradient(CX - 22, 226, CX + 22, 226);
+            ng.addColorStop(0, '#0F172A');
+            ng.addColorStop(0.5, '#334155');
+            ng.addColorStop(1, '#0F172A');
+            ctx.fillStyle = ng;
+            ctx.fill();
+
+            // Ribbed neck rings
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+            ctx.lineWidth = 1.2;
+            [236, 244, 252].forEach(function (ry) {
+              ctx.beginPath();
+              ctx.moveTo(CX - 20, ry);
+              ctx.lineTo(CX + 20, ry);
+              ctx.stroke();
+            });
+
+            // Twin brushed-steel side hydraulic pistons
+            [-1, 1].forEach(function (side) {
+              var px = CX + side * 30;
+              ctx.strokeStyle = '#64748B';
+              ctx.lineWidth = 3.2;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(px - side * 4, 224);
+              ctx.lineTo(px + side * 12, 258);
+              ctx.stroke();
+              ctx.strokeStyle = '#E2E8F0';
+              ctx.lineWidth = 1.2;
+              ctx.beginPath();
+              ctx.moveTo(px - side * 4, 224);
+              ctx.lineTo(px + side * 4, 242);
+              ctx.stroke();
+            });
+            ctx.restore();
+          }
+
+          function drawSideSensorPods(bobY) {
+            ctx.save();
+            ctx.translate(-gazeX * 3.8, -gazeY * 1.4 + bobY);
+
+            [-1, 1].forEach(function (side) {
+              var isL = side < 0;
+              var px = isL ? 76 : 276;
+
+              // Tiny precision antenna fin on outer side
+              ctx.strokeStyle = '#475569';
+              ctx.lineWidth = 2;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(isL ? 84 : 292, 118);
+              ctx.lineTo(isL ? 80 : 296, 86);
+              ctx.stroke();
+              ctx.fillStyle = visorPulse > 0.25 ? '#10B981' : '#3B82F6';
+              ctx.beginPath();
+              ctx.arc(isL ? 80 : 296, 86, 2.3, 0, Math.PI * 2);
+              ctx.fill();
+
+              // Outer titanium housing
+              roundRectPath(px, 114, 24, 58, 10);
+              var hg = ctx.createLinearGradient(px, 114, px + 24, 172);
+              hg.addColorStop(0, '#FFFFFF');
+              hg.addColorStop(0.5, '#E2E8F0');
+              hg.addColorStop(1, '#94A3B8');
+              ctx.fillStyle = hg;
+              ctx.fill();
+              ctx.strokeStyle = '#475569';
+              ctx.lineWidth = 1.3;
+              ctx.stroke();
+
+              // Inner dark acoustic ring
+              roundRectPath(px + 4, 122, 16, 42, 7);
+              ctx.fillStyle = '#0B1120';
+              ctx.fill();
+
+              // Glowing telemetry bar inside pod
+              var podColor = visorPulse > 0.28 ? '#34D399' : '#38BDF8';
+              ctx.fillStyle = podColor;
+              roundRectPath(px + 10.5, 130, 3, 26, 1.5);
+              ctx.fill();
+
+              // Brushed accent slits
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+              [127, 159].forEach(function (sy) {
+                ctx.fillRect(px + 7, sy, 10, 1.2);
+              });
+            });
+            ctx.restore();
+          }
+
+          function drawHeadArmor(bobY) {
+            ctx.save();
+            ctx.translate(gazeX * 1.4, gazeY * 0.9 + bobY);
+
+            // Drop shadow behind ceramic skull
+            ctx.save();
+            ctx.shadowColor = 'rgba(15, 23, 42, 0.14)';
+            ctx.shadowBlur = 22;
+            ctx.shadowOffsetY = 10;
+            ctx.beginPath();
+            traceHead(ctx, 0);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.restore();
+
+            // Sculpted multi-stop pearl-titanium armor finish
+            ctx.beginPath();
+            traceHead(ctx, 0);
+            var fg = ctx.createRadialGradient(CX - 34, 62, 12, CX, 136, 148);
+            fg.addColorStop(0, '#FFFFFF');
+            fg.addColorStop(0.55, '#F1F5F9');
+            fg.addColorStop(0.88, '#CBD5E1');
+            fg.addColorStop(1, '#94A3B8');
+            ctx.fillStyle = fg;
+            ctx.fill();
+
+            ctx.save();
+            ctx.clip();
+
+            // Precision cheek/jaw armor seam lines
+            ctx.strokeStyle = 'rgba(15, 23, 42, 0.18)';
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.moveTo(96, 168); ctx.lineTo(132, 184); ctx.lineTo(148, 224);
+            ctx.moveTo(280, 168); ctx.lineTo(244, 184); ctx.lineTo(228, 224);
+            ctx.moveTo(CX, 174); ctx.lineTo(CX, 212);
+            ctx.stroke();
+
+            // Highlight edge beside seams for realistic beveled plates
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(97, 169); ctx.lineTo(133, 185); ctx.lineTo(149, 225);
+            ctx.moveTo(279, 169); ctx.lineTo(243, 185); ctx.lineTo(227, 225);
+            ctx.stroke();
+
+            // Recessed chin breather grille
+            ctx.fillStyle = '#0F172A';
+            roundRectPath(CX - 28, 204, 56, 13, 6.5);
+            ctx.fill();
+            ctx.fillStyle = '#334155';
+            for (var vx = CX - 20; vx <= CX + 20; vx += 6) {
+              ctx.fillRect(vx - 1, 207.5, 2, 6);
+            }
+            // Active center LED in chin grille
+            ctx.fillStyle = visorPulse > 0.25 ? '#34D399' : '#38BDF8';
+            ctx.beginPath();
+            ctx.arc(CX, 210.5, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Tiny recessed micro-rivets on jaw plates
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.32)';
+            [[136, 190], [240, 190], [116, 118], [260, 118]].forEach(function (pt) {
+              ctx.beginPath();
+              ctx.arc(pt[0], pt[1], 1.7, 0, Math.PI * 2);
+              ctx.fill();
+            });
+
+            // Inner bevel ring
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            traceHead(ctx, 2.5);
+            ctx.stroke();
+            ctx.restore();
+
+            // Sharp outer armor contour
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            traceHead(ctx, 0);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          function drawCrownNeuralCore(t, bobY) {
+            ctx.save();
+            ctx.translate(gazeX * 2.8, gazeY * 1.6 + bobY);
+
+            // Outer metallic bezel around exposed glass crown window
+            ctx.save();
+            ctx.beginPath();
+            traceCrownWindow(ctx);
+            ctx.fillStyle = '#070D1B';
+            ctx.fill();
+
+            ctx.save();
+            ctx.clip();
+
+            // Inner dark PCB micro-grid + subtle radial backlight
+            var bg = ctx.createRadialGradient(CX, 78, 4, CX, 78, 72);
+            bg.addColorStop(0, visorPulse > 0.28 ? 'rgba(16, 185, 129, 0.28)' : 'rgba(37, 99, 235, 0.26)');
+            bg.addColorStop(1, 'rgba(7, 13, 27, 0)');
+            ctx.fillStyle = bg;
+            ctx.fillRect(110, 34, 156, 86);
+
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.1)';
+            ctx.lineWidth = 0.7;
+            for (var gx = 122; gx <= 254; gx += 12) {
+              ctx.beginPath(); ctx.moveTo(gx, 38); ctx.lineTo(gx, 114); ctx.stroke();
+            }
+            for (var gy = 46; gy <= 106; gy += 12) {
+              ctx.beginPath(); ctx.moveTo(114, gy); ctx.lineTo(262, gy); ctx.stroke();
+            }
+
+            // Expanding compute radar ring inside crown
+            if (!reduced && radarR > 0 && radarR < 90) {
+              ctx.strokeStyle = 'rgba(56, 189, 248, ' + ((1 - radarR / 90) * 0.35).toFixed(3) + ')';
+              ctx.lineWidth = 1.2;
+              ctx.beginPath();
+              ctx.arc(CX, 72, radarR, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+
+            // Advance active impulses
+            for (var i = signals.length - 1; i >= 0; i--) {
+              var sg = signals[i];
+              sg.t += sg.speed;
+              sg.edge.glow = Math.max(sg.edge.glow, sg.strength * 0.96);
+              if (sg.t >= 1) {
+                fireNeuron(sg.edge.to, sg.strength * 0.95);
+                signals.splice(i, 1);
+              }
+            }
+
+            // Curved PCB synaptic tracts inside dark glass
+            edges.forEach(function (e) {
+              var hoverEdge = hoveredNeuron && (e.from === hoveredNeuron || e.to === hoveredNeuron);
+              var isOut = e.to.layer === 2;
+              var mid = edgePoint(e, 0.5);
+              ctx.beginPath();
+              ctx.moveTo(e.from.x, e.from.y);
+              ctx.quadraticCurveTo(mid.cx, mid.cy, e.to.x, e.to.y);
+              if (hoverEdge) {
+                ctx.strokeStyle = isOut ? '#34D399' : '#60A5FA';
+                ctx.lineWidth = 1.65;
+              } else if (e.glow > 0.05) {
+                var a = Math.min(0.95, 0.18 + e.glow * 0.78);
+                ctx.strokeStyle = isOut
+                  ? 'rgba(52, 211, 153, ' + a.toFixed(3) + ')'
+                  : 'rgba(96, 165, 250, ' + a.toFixed(3) + ')';
+                ctx.lineWidth = 1.0 + e.glow * 0.8;
+              } else {
+                ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+                ctx.lineWidth = 0.8;
+              }
+              ctx.stroke();
+            });
+
+            // Glowing comet sparks
+            signals.forEach(function (sg) {
+              var pNow = edgePoint(sg.edge, sg.t);
+              var pTail = edgePoint(sg.edge, Math.max(0, sg.t - 0.22));
+              var isOut = sg.edge.to.layer === 2;
+              var rgb = isOut ? '52, 211, 153' : '96, 165, 250';
+
+              var tg = ctx.createLinearGradient(pTail.x, pTail.y, pNow.x, pNow.y);
+              tg.addColorStop(0, 'rgba(' + rgb + ', 0)');
+              tg.addColorStop(1, 'rgba(' + rgb + ', 0.95)');
+              ctx.strokeStyle = tg;
+              ctx.lineWidth = 2.6;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(pTail.x, pTail.y);
+              ctx.lineTo(pNow.x, pNow.y);
+              ctx.stroke();
+
+              ctx.fillStyle = '#FFFFFF';
+              ctx.beginPath();
+              ctx.arc(pNow.x, pNow.y, 1.9, 0, Math.PI * 2);
+              ctx.fill();
+            });
+
+            // Illuminated core nodes
+            neurons.forEach(function (n) {
+              var isOut = n.layer === 2;
+              var isH = n === hoveredNeuron;
+              var energy = Math.max(n.act, isH ? 1 : 0);
+
+              if (energy > 0.12) {
+                var grad = ctx.createRadialGradient(n.x, n.y, 1, n.x, n.y, n.r + 8);
+                grad.addColorStop(0, isOut ? 'rgba(52, 211, 153, 0.55)' : 'rgba(96, 165, 250, 0.55)');
+                grad.addColorStop(1, 'rgba(7, 13, 27, 0)');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(n.x, n.y, n.r + 8, 0, Math.PI * 2);
+                ctx.fill();
+              }
+
+              ctx.beginPath();
+              ctx.arc(n.x, n.y, n.r + (isH ? 1 : 0), 0, Math.PI * 2);
+              ctx.fillStyle = energy > 0.2 ? (isOut ? '#34D399' : '#60A5FA') : '#1E293B';
+              ctx.strokeStyle = energy > 0.2 ? '#FFFFFF' : '#64748B';
+              ctx.lineWidth = 1.2;
+              ctx.fill();
+              ctx.stroke();
+            });
+
+            // Curved glass specular highlight across crown dome
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+            ctx.beginPath();
+            ctx.ellipse(CX - 22, 54, 44, 10, -0.25, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            // Chrome crown bezel border
+            ctx.strokeStyle = visorPulse > 0.3 ? 'rgba(52, 211, 153, 0.65)' : '#475569';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            traceCrownWindow(ctx);
+            ctx.stroke();
+            ctx.restore();
+
+            // Vertical luminous data buses feeding directly into visor
+            ctx.strokeStyle = visorPulse > 0.28 ? 'rgba(52, 211, 153, 0.72)' : 'rgba(56, 189, 248, 0.45)';
+            ctx.lineWidth = 1.4;
+            [144, 166, CX, 210, 232].forEach(function (bx) {
+              ctx.beginPath();
+              ctx.moveTo(bx, 112);
+              ctx.lineTo(bx + gazeX * 1.4, 123);
+              ctx.stroke();
+            });
+            ctx.restore();
+          }
+
+          function drawCurvedVisor(t, bobY) {
+            ctx.save();
+            ctx.translate(gazeX * 4.5, gazeY * 2.2 + bobY);
+
+            // Outer brushed-titanium beveled bezel
+            ctx.save();
+            ctx.shadowColor = 'rgba(15, 23, 42, 0.28)';
+            ctx.shadowBlur = 16;
+            ctx.shadowOffsetY = 6;
+            ctx.beginPath();
+            traceVisor(ctx, 4.5);
+            var bezelGrad = ctx.createLinearGradient(0, 118, 0, 170);
+            bezelGrad.addColorStop(0, '#FFFFFF');
+            bezelGrad.addColorStop(0.5, '#94A3B8');
+            bezelGrad.addColorStop(1, '#334155');
+            ctx.fillStyle = bezelGrad;
+            ctx.fill();
+            ctx.restore();
+
+            // Deep curved OLED visor display
+            ctx.beginPath();
+            traceVisor(ctx, 0);
+            var oled = ctx.createLinearGradient(CX, 122, CX, 166);
+            oled.addColorStop(0, '#0F172A');
+            oled.addColorStop(0.45, '#020617');
+            oled.addColorStop(1, '#091124');
+            ctx.fillStyle = oled;
+            ctx.fill();
+
+            ctx.save();
+            ctx.clip();
+
+            // Subtle scanline texture for real OLED feel
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.032)';
+            for (var sy = 124; sy < 166; sy += 3) {
+              ctx.fillRect(110, sy, 156, 1);
+            }
+
+            // Ambient blue / emerald edge wash
+            var ew = ctx.createLinearGradient(112, 144, 264, 144);
+            ew.addColorStop(0, 'rgba(37, 99, 235, 0.22)');
+            ew.addColorStop(0.5, 'rgba(2, 6, 23, 0)');
+            ew.addColorStop(1, 'rgba(16, 185, 129, 0.22)');
+            ctx.fillStyle = ew;
+            ctx.fillRect(112, 122, 152, 44);
+
+            // High-intensity scan sweep on forward pass
+            if (!reduced && scanX > 72 && scanX < 304) {
+              var sc = ctx.createLinearGradient(scanX - 32, 0, scanX + 32, 0);
+              sc.addColorStop(0, 'rgba(56, 189, 248, 0)');
+              sc.addColorStop(0.5, 'rgba(56, 189, 248, 0.36)');
+              sc.addColorStop(1, 'rgba(52, 211, 153, 0)');
+              ctx.fillStyle = sc;
+              ctx.fillRect(112, 122, 152, 44);
+            }
+
+            // Dual high-definition cybernetic optics (cursor-tracking)
+            var ox = gazeX * 9.5;
+            var oy = gazeY * 3.4;
+            var isEmerald = visorPulse > 0.3 || visorHovered;
+            var accent = isEmerald ? '#34D399' : '#38BDF8';
+            var accentRgb = isEmerald ? '52, 211, 153' : '56, 189, 248';
+            var eyeScaleY = Math.max(0.14, 1 - blink * 0.9);
+
+            [156, 220].forEach(function (ex) {
+              var px = ex + ox;
+              var py = 141 + oy;
+
+              // Outer volumetric glow
+              var eg = ctx.createRadialGradient(px, py, 2, px, py, 24);
+              eg.addColorStop(0, 'rgba(' + accentRgb + ', ' + (0.45 + visorPulse * 0.25).toFixed(3) + ')');
+              eg.addColorStop(1, 'rgba(2, 6, 23, 0)');
+              ctx.fillStyle = eg;
+              ctx.beginPath();
+              ctx.arc(px, py, 24, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.save();
+              ctx.translate(px, py);
+              ctx.scale(1, eyeScaleY);
+
+              if (visorHovered && blink < 0.25) {
+                // Friendly glowing emerald crescent
+                ctx.strokeStyle = accent;
+                ctx.lineWidth = 3.5;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.arc(0, 4, 10.5, Math.PI * 1.16, Math.PI * 1.84);
+                ctx.stroke();
+              } else {
+                // Outer segmented iris ring
+                ctx.strokeStyle = 'rgba(' + accentRgb + ', 0.65)';
+                ctx.lineWidth = 1.4;
+                ctx.beginPath();
+                ctx.arc(0, 0, 12, 0.3, Math.PI - 0.3);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(0, 0, 12, Math.PI + 0.3, Math.PI * 2 - 0.3);
+                ctx.stroke();
+
+                // Core glowing optic pill
+                ctx.fillStyle = accent;
+                roundRectPath(-9, -4.6, 18, 9.2, 4.6);
+                ctx.fill();
+
+                // White hot pupil specular dot
+                ctx.fillStyle = '#FFFFFF';
+                ctx.beginPath();
+                ctx.arc(gazeX * 2.2, -0.4, 2.2, 0, Math.PI * 2);
+                ctx.fill();
+              }
+              ctx.restore();
+            });
+
+            // Live micro telemetry waveform along bottom of visor
+            ctx.save();
+            var bars = 15;
+            var startX = CX - ((bars - 1) * 6) / 2;
+            for (var bi = 0; bi < bars; bi++) {
+              var wave = Math.abs(Math.sin((reduced ? 1.2 : t * 0.0055) + bi * 0.68));
+              var centerBoost = 1 - Math.abs(bi - (bars - 1) / 2) / ((bars - 1) / 2 + 1);
+              var bh = 2 + wave * (3.2 + visorPulse * 5.2) * centerBoost;
+              ctx.fillStyle = isEmerald ? 'rgba(52, 211, 153, 0.72)' : 'rgba(56, 189, 248, 0.55)';
+              ctx.fillRect(startX + bi * 6 - 1, 161.5 - bh, 2.2, bh);
+            }
+            ctx.restore();
+
+            // Curved glass diagonal sheen + top rim glint
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.09)';
+            ctx.beginPath();
+            ctx.moveTo(130, 122);
+            ctx.lineTo(160, 122);
+            ctx.lineTo(138, 166);
+            ctx.lineTo(116, 166);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(130, 126);
+            ctx.lineTo(246, 126);
+            ctx.stroke();
+            ctx.restore();
+
+            // Inner glowing border rim
+            ctx.strokeStyle = isEmerald ? 'rgba(52, 211, 153, 0.85)' : 'rgba(56, 189, 248, 0.35)';
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            traceVisor(ctx, 0);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          function draw(t) {
+            ctx.clearRect(0, 0, W, H);
+
+            var bobY = reduced ? 0 : Math.sin(t * 0.0014) * 2.5;
+            if (!reduced) {
+              gazeX += (targetGazeX - gazeX) * 0.085;
+              gazeY += (targetGazeY - gazeY) * 0.085;
+              visorPulse *= 0.945;
+              if (scanX < 312) scanX += 2.9;
+              if (radarR > 0) radarR += 1.6;
+              if (radarR >= 90) radarR = 0;
+
+              neurons.forEach(function (n) {
+                n.y = n.by + Math.sin(t * 0.0008 + n.phase) * 0.85;
+                n.act *= 0.95;
+              });
+              edges.forEach(function (e) { e.glow *= 0.92; });
+
+              if (t - lastWave > 2500 && !hoveredNeuron) triggerForwardPass(t);
+
+              if (blinkStart === 0 && t > nextBlink) blinkStart = t;
+              if (blinkStart > 0) {
+                var bt = (t - blinkStart) / 170;
+                if (bt >= 1) {
+                  blink = 0;
+                  blinkStart = 0;
+                  nextBlink = t + 3600 + Math.random() * 2600;
+                } else {
+                  blink = Math.sin(bt * Math.PI);
+                }
+              }
+            }
+
+            drawOrbitalHUD(t);
+            drawNeckAndChassisBack(bobY);
+            drawSideSensorPods(bobY);
+            drawHeadArmor(bobY);
+            drawCrownNeuralCore(t, bobY);
+            drawCurvedVisor(t, bobY);
+
+            if (!reduced) requestAnimationFrame(draw);
+          }
+
+          if (reduced) {
+            visorPulse = 0.7;
+            neurons[1].act = 0.92;
+            neurons[5].act = 0.85;
+            neurons[10].act = 0.92;
+            neurons[11].act = 0.92;
+            draw(0);
+          } else {
+            triggerForwardPass(0);
+            requestAnimationFrame(draw);
+          }
+        })();
+      </script>
     </div>
 
     <div class="hero-2026-metrics">
       <div class="hero-2026-metric">
-        <div class="hero-2026-metric-val">8s &rarr; 3.5s</div>
-        <div class="hero-2026-metric-lbl">P99 RAG Inference Latency</div>
-        <div class="hero-2026-metric-sub">Bare-metal vLLM &amp; ChromaDB · 300+ users</div>
+        <div class="hero-2026-metric-val">200k+ / day</div>
+        <div class="hero-2026-metric-lbl">Self-Hosted LLM Requests</div>
+        <div class="hero-2026-metric-sub">Private H200 fleet · vLLM · zero egress</div>
       </div>
       <div class="hero-2026-metric">
-        <div class="hero-2026-metric-val">27%</div>
-        <div class="hero-2026-metric-lbl">Cloud OpEx Reduction</div>
-        <div class="hero-2026-metric-sub">KEDA autoscaling &amp; right-sized GPU nodes</div>
+        <div class="hero-2026-metric-val">20 ms TTFT</div>
+        <div class="hero-2026-metric-lbl">Time to First Token (vLLM)</div>
+        <div class="hero-2026-metric-sub">Prefix cache · <span style="white-space:nowrap;">P99 RAG 8s &rarr; 3.5s</span></div>
       </div>
       <div class="hero-2026-metric">
-        <div class="hero-2026-metric-val">120k+ / day</div>
-        <div class="hero-2026-metric-lbl">Event-Driven Throughput</div>
-        <div class="hero-2026-metric-sub">Idempotent FastAPI + Kafka @ 99.9% uptime</div>
+        <div class="hero-2026-metric-val">&minus;27% OpEx</div>
+        <div class="hero-2026-metric-lbl">Cloud Cost Reduction</div>
+        <div class="hero-2026-metric-sub">KEDA autoscaling · right-sized GPUs</div>
       </div>
     </div>
 
