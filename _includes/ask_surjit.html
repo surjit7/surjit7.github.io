@@ -1,4 +1,4 @@
-<!-- Ask Surjit AI: Hybrid Instant Local RAG + Opt-in In-Browser WebGPU LLM + Kokoro-82M Neural Voice -->
+<!-- Ask Surjit AI: Full-Screen Conversational AI Stage (Verified Facts + Local RAG + Opt-in WebGPU Qwen + Kokoro-82M Voice) -->
 <div id="ask-nudge" class="ask-nudge" hidden role="status">
   <button type="button" id="ask-nudge-btn" class="ask-nudge-btn">
     <span class="ask-nudge-dot" aria-hidden="true"></span>
@@ -7,103 +7,111 @@
   <button type="button" id="ask-nudge-close" class="ask-nudge-close" aria-label="Dismiss greeting">&times;</button>
 </div>
 
-<button type="button" id="ask-fab" class="ask-fab" aria-haspopup="dialog" aria-controls="ask-drawer" aria-expanded="false" aria-label="Ask Surjit AI" title="Ask Surjit AI">
+<button type="button" id="ask-fab" class="ask-fab" aria-haspopup="dialog" aria-controls="ask-stage" aria-expanded="false" aria-label="Talk to Surjit AI" title="Talk to Surjit AI">
   <span class="ask-robot-avatar" aria-hidden="true">
     <svg viewBox="0 0 36 36" width="54" height="54" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Side audio pods -->
       <rect x="2.2" y="13.8" width="4.2" height="9.4" rx="2.1" fill="#CBD5E1" stroke="#475569" stroke-width="0.9"/>
       <rect x="3.8" y="16.4" width="1.2" height="4.2" rx="0.6" fill="#38BDF8"/>
       <rect x="29.6" y="13.8" width="4.2" height="9.4" rx="2.1" fill="#CBD5E1" stroke="#475569" stroke-width="0.9"/>
       <rect x="31" y="16.4" width="1.2" height="4.2" rx="0.6" fill="#34D399"/>
-      <!-- Ceramic dome head -->
       <path d="M18 4C25.5 4 29.8 8.8 29.5 16.5C29.2 22.8 26.5 29.5 18 29.5C9.5 29.5 6.8 22.8 6.5 16.5C6.2 8.8 10.5 4 18 4Z" fill="#F1F5F9" stroke="#475569" stroke-width="1.2"/>
-      <!-- Exposed glass crown neural core -->
       <path d="M10.5 14C10.2 9.8 13.5 6.8 18 6.8C22.5 6.8 25.8 9.8 25.5 14H10.5Z" fill="#070D1B" stroke="#334155" stroke-width="0.8"/>
       <circle cx="14.5" cy="11.2" r="1.15" fill="#60A5FA"/>
       <circle cx="18" cy="9.6" r="1.25" fill="#38BDF8"/>
       <circle cx="21.5" cy="11.2" r="1.15" fill="#34D399"/>
       <path d="M14.5 11.2L18 9.6L21.5 11.2" stroke="#60A5FA" stroke-width="0.7" opacity="0.8"/>
-      <!-- Curved OLED visor -->
       <rect x="8.6" y="15.2" width="18.8" height="7.4" rx="3.7" fill="#020617" stroke="#64748B" stroke-width="0.9"/>
       <rect x="12.2" y="17.8" width="4.2" height="2.2" rx="1.1" fill="#38BDF8"/>
       <rect x="19.6" y="17.8" width="4.2" height="2.2" rx="1.1" fill="#34D399"/>
-      <!-- Chin status bar -->
       <rect x="14.8" y="25.2" width="6.4" height="1.6" rx="0.8" fill="#10B981"/>
     </svg>
   </span>
   <span class="ask-fab-dot" aria-hidden="true"></span>
 </button>
 
-<aside id="ask-drawer" class="ask-drawer" hidden role="dialog" aria-modal="false" aria-label="Ask Surjit AI assistant">
-  <div class="ask-head">
-    <div class="ask-head-left">
-      <span class="ask-head-avatar" aria-hidden="true">
-        <svg viewBox="0 0 36 36" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="2.5" y="14" width="4" height="9" rx="2" fill="#CBD5E1" stroke="#475569" stroke-width="0.9"/>
-          <rect x="29.5" y="14" width="4" height="9" rx="2" fill="#CBD5E1" stroke="#475569" stroke-width="0.9"/>
-          <path d="M18 4C25.5 4 29.8 8.8 29.5 16.5C29.2 22.8 26.5 29.5 18 29.5C9.5 29.5 6.8 22.8 6.5 16.5C6.2 8.8 10.5 4 18 4Z" fill="#F1F5F9" stroke="#475569" stroke-width="1.2"/>
-          <path d="M10.5 14C10.2 9.8 13.5 6.8 18 6.8C22.5 6.8 25.8 9.8 25.5 14H10.5Z" fill="#070D1B" stroke="#334155" stroke-width="0.8"/>
-          <circle cx="14.5" cy="11.2" r="1.1" fill="#60A5FA"/>
-          <circle cx="18" cy="9.6" r="1.2" fill="#38BDF8"/>
-          <circle cx="21.5" cy="11.2" r="1.1" fill="#34D399"/>
-          <rect x="8.6" y="15.2" width="18.8" height="7.4" rx="3.7" fill="#020617" stroke="#64748B" stroke-width="0.9"/>
-          <rect x="12.2" y="17.8" width="4.2" height="2.2" rx="1.1" fill="#38BDF8"/>
-          <rect x="19.6" y="17.8" width="4.2" height="2.2" rx="1.1" fill="#34D399"/>
-          <rect x="14.8" y="25.2" width="6.4" height="1.5" rx="0.75" fill="#10B981"/>
-        </svg>
-        <span class="ask-head-dot" id="ask-status-dot"></span>
-      </span>
+<!-- Full-Screen Immersive Talk-to-AI Stage -->
+<section id="ask-stage" class="ask-stage" hidden role="dialog" aria-modal="true" aria-label="Talk to Surjit AI">
+  <div class="ask-stage-bg" aria-hidden="true"></div>
+
+  <header class="ask-stage-top">
+    <div class="ask-stage-brand">
+      <span class="ask-head-dot" id="ask-status-dot" aria-hidden="true"></span>
       <div>
-        <div class="ask-title">Ask Surjit</div>
-        <div class="ask-mode" id="ask-mode-lbl">LOCAL RAG &middot; 0ms &middot; GROUNDED</div>
+        <div class="ask-stage-name">SURJIT AI</div>
+        <div class="ask-stage-mode" id="ask-mode-lbl">READY &middot; LOCAL RAG &middot; VERIFIED</div>
       </div>
     </div>
-    <div class="ask-head-actions">
-      <button type="button" id="ask-voice-toggle" class="ask-icon-btn" aria-label="Toggle voice replies" aria-pressed="false" title="Speak replies (off)">
-        <svg id="ask-voice-icon-off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-        <svg id="ask-voice-icon-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+
+    <div class="ask-stage-controls">
+      <button type="button" id="ask-load-llm" class="ask-pill-btn">Load WebGPU</button>
+      <select id="ask-voice-select" class="ask-voice-select" aria-label="Select AI voice" title="Choose Kokoro-82M voice">
+        <option value="am_fenrir" selected>Fenrir (Male · Default)</option>
+        <option value="af_heart">Heart (Warm · A)</option>
+        <option value="am_michael">Michael (Male)</option>
+        <option value="bm_george">George (UK)</option>
+        <option value="bf_emma">Emma (UK)</option>
+      </select>
+      <button type="button" id="ask-voice-toggle" class="ask-stage-icon active" aria-label="Toggle auto-speak" aria-pressed="true" title="Auto-speak replies with Kokoro-82M (on)">
+        <svg id="ask-voice-icon-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        <svg id="ask-voice-icon-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
       </button>
-      <button type="button" id="ask-close" class="ask-icon-btn" aria-label="Close Ask Surjit">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      <button type="button" id="ask-close" class="ask-stage-close" aria-label="Exit Surjit AI">
+        <span>Exit</span>
+        <kbd>ESC</kbd>
       </button>
     </div>
-  </div>
+  </header>
 
-  <!-- Opt-in Real In-Browser LLM Bar (WebGPU) -->
-  <div class="ask-llm-bar" id="ask-llm-bar">
-    <div class="ask-llm-info">
-      <span id="ask-llm-text">Instant search active &mdash; or run <strong>Qwen2.5-0.5B</strong> in your browser.</span>
-      <div class="ask-progress" id="ask-progress" hidden>
-        <div class="ask-progress-fill" id="ask-progress-fill"></div>
+  <div class="ask-stage-progress-wrap" id="ask-progress" hidden>
+    <div class="ask-stage-progress-text" id="ask-llm-text"></div>
+    <div class="ask-progress"><div class="ask-progress-fill" id="ask-progress-fill"></div></div>
+  </div>
+  <div class="ask-stage-status-note" id="ask-status-note" hidden></div>
+
+  <main class="ask-stage-center">
+    <div class="ask-stage-robot-wrap">
+      <canvas id="ask-stage-canvas" class="ask-stage-canvas" width="320" height="240" aria-label="Interactive Surjit AI avatar"></canvas>
+    </div>
+
+    <div class="ask-stage-dialog" id="ask-dialog" aria-live="polite">
+      <div class="ask-user-echo" id="ask-user-echo" hidden></div>
+      <div class="ask-reply-text" id="ask-reply-text">
+        Hey, I&rsquo;m <strong>Surjit AI</strong>. Ask me anything about Surjit&rsquo;s work, systems, vLLM fleet, projects, education, or how to reach him.
+      </div>
+      <div class="ask-reply-cites" id="ask-reply-cites"></div>
+      <div class="ask-reply-meta" id="ask-reply-meta">
+        <span id="ask-reply-badge">verified index &middot; {{ site.posts.size | plus: 14 }} chunks</span>
+        <button type="button" id="ask-reply-listen" class="ask-listen-btn" hidden>&#9654; Listen</button>
       </div>
     </div>
-    <button type="button" id="ask-load-llm" class="ask-load-btn">Load WebGPU</button>
-  </div>
+  </main>
 
-  <div class="ask-messages" id="ask-messages" role="log" aria-live="polite">
-    <div class="ask-msg bot">
-      <div class="ask-bubble">
-        Hey! I&rsquo;m a grounded assistant running directly in your browser. Ask me about Surjit&rsquo;s <strong>vLLM &amp; AI systems work</strong>, experience, projects, stack, education, or how to reach him.
-        <div class="ask-chips" id="ask-starters">
-          <button type="button" class="ask-chip" data-q="What does Surjit build?">What does Surjit build?</button>
-          <button type="button" class="ask-chip" data-q="Tell me about his vLLM and H200 work">vLLM &amp; H200 work</button>
-          <button type="button" class="ask-chip" data-q="What is his tech stack?">Tech stack</button>
-          <button type="button" class="ask-chip" data-q="How can I hire or contact Surjit?">Contact &amp; hiring</button>
-        </div>
-      </div>
-      <div class="ask-meta">local index &middot; {{ site.posts.size | plus: 14 }} chunks &middot; $0 serverless</div>
+  <footer class="ask-stage-dock">
+    <form class="ask-dock-form" id="ask-form" autocomplete="off">
+      <button type="button" id="ask-mic" class="ask-mic-btn" hidden aria-label="Speak your question" title="Speak your question">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+      </button>
+      <input type="text" id="ask-input" class="ask-dock-input" placeholder="Ask Surjit anything..." aria-label="Ask Surjit a question" />
+      <button type="submit" id="ask-send" class="ask-dock-send" aria-label="Send question">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </form>
+    <div class="ask-dock-chips" id="ask-starters">
+      <button type="button" class="ask-chip" data-q="Who is Surjit?">Who is Surjit?</button>
+      <button type="button" class="ask-chip" data-q="How many companies has he worked in?">Companies &amp; experience</button>
+      <button type="button" class="ask-chip" data-q="Tell me about his vLLM and H200 work">vLLM &amp; H200 metrics</button>
+      <button type="button" class="ask-chip" data-q="What is his tech stack?">Tech stack</button>
+      <button type="button" class="ask-chip" data-q="How can I contact or hire Surjit?">Contact</button>
     </div>
-  </div>
-
-  <form class="ask-form" id="ask-form" autocomplete="off">
-    <input type="text" id="ask-input" class="ask-input" placeholder="Ask anything about Surjit..." aria-label="Ask a question about Surjit" />
-    <button type="submit" id="ask-send" class="ask-send" aria-label="Send question">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-    </button>
-  </form>
-</aside>
+  </footer>
+</section>
 
 <style>
+  body.ask-stage-open {
+    overflow: hidden !important;
+  }
+
+  /* Greeting nudge bubble */
   .ask-nudge {
     position: fixed;
     right: 20px;
@@ -147,7 +155,6 @@
     align-items: center;
     gap: 7px;
     cursor: pointer;
-    text-align: left;
     white-space: nowrap;
   }
   .ask-nudge-btn strong { color: #FFFFFF; font-weight: 700; }
@@ -167,31 +174,14 @@
     font-size: 1rem;
     line-height: 1;
     cursor: pointer;
-    transition: color 0.14s ease;
   }
   .ask-nudge-close:hover { color: #FFFFFF; }
   @keyframes askNudgePop {
     0% { opacity: 0; transform: translateY(10px) scale(0.92); }
     100% { opacity: 1; transform: translateY(0) scale(1); }
   }
-  .ask-fab::before {
-    content: "";
-    position: absolute;
-    inset: -3px;
-    border-radius: 999px;
-    border: 1px solid rgba(52, 211, 153, 0.45);
-    opacity: 0;
-    pointer-events: none;
-    animation: askFabRing 2.8s ease-out infinite;
-  }
-  @keyframes askFabRing {
-    0% { opacity: 0.65; transform: scale(1); }
-    100% { opacity: 0; transform: scale(1.16); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .ask-nudge, .ask-fab::before { animation: none; }
-    .ask-fab::before { display: none; }
-  }
+
+  /* Floating Robot FAB */
   .ask-fab {
     position: fixed;
     right: 20px;
@@ -209,65 +199,36 @@
     color: #F8FAFC !important;
     cursor: pointer;
     box-shadow: 0 18px 40px -10px rgba(2, 6, 23, 0.68), 0 0 0 1px rgba(56, 189, 248, 0.18);
-    transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), height 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, border-color 0.18s ease;
   }
-  .ask-fab svg {
-    width: 54px;
-    height: 54px;
-    transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  .ask-fab::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 999px;
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    animation: askFabRing 2.8s ease-out infinite;
   }
-  .ask-fab.is-open {
-    width: 44px;
-    height: 44px;
+  @keyframes askFabRing {
+    0% { opacity: 0.65; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.16); }
   }
-  .ask-fab.is-open svg {
-    width: 30px;
-    height: 30px;
+  .ask-fab:hover {
+    transform: translateY(-2px) scale(1.04);
+    border-color: rgba(52, 211, 153, 0.6);
   }
-  .ask-fab.is-open::before {
-    animation: none;
-    display: none;
-  }
-  .ask-fab.is-open .ask-fab-dot {
-    width: 9px;
-    height: 9px;
-    right: 1px;
-    bottom: 1px;
+  body.ask-stage-open .ask-fab,
+  body.ask-stage-open .ask-nudge {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.7);
   }
   .ask-robot-avatar {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
-    transition: transform 0.18s ease;
-  }
-  .ask-fab:hover .ask-robot-avatar {
-    transform: scale(1.06);
-  }
-  .ask-head-avatar {
-    position: relative;
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.2), rgba(15, 23, 42, 0.95));
-    border: 1px solid #1E293B;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .ask-head-avatar .ask-head-dot {
-    position: absolute;
-    right: -2px;
-    bottom: -2px;
-    border: 2px solid #0B1120;
-    width: 10px;
-    height: 10px;
-  }
-  .ask-fab:hover {
-    transform: translateY(-2px);
-    border-color: rgba(52, 211, 153, 0.55);
-    box-shadow: 0 18px 36px -12px rgba(37, 99, 235, 0.4);
   }
   .ask-fab-dot {
     position: absolute;
@@ -280,180 +241,203 @@
     border: 2px solid #0B1120;
     box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
   }
-  .ask-fab-badge {
-    font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    padding: 2px 6px;
-    border-radius: 999px;
-    background: rgba(56, 189, 248, 0.16);
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    color: #7DD3FC;
-  }
 
-  .ask-drawer {
+  /* Full-Screen Immersive Stage */
+  .ask-stage {
     position: fixed;
-    right: 20px;
-    bottom: 74px;
-    z-index: 960;
-    width: min(392px, calc(100vw - 24px));
-    height: min(560px, calc(100vh - 104px));
+    inset: 0;
+    z-index: 10000;
     display: flex;
     flex-direction: column;
-    border-radius: 16px;
-    border: 1px solid #1E293B;
-    background: #0B1120;
+    justify-content: space-between;
+    background: #060B16;
     color: #F8FAFC;
-    box-shadow: 0 28px 64px -18px rgba(2, 6, 23, 0.72);
-    overflow: hidden;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    animation: askStageIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-y: auto;
   }
-  .ask-drawer[hidden] { display: none !important; }
+  .ask-stage[hidden] { display: none !important; }
+  @keyframes askStageIn {
+    0% { opacity: 0; transform: scale(0.985); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  .ask-stage-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 56% 44% at 50% 34%, rgba(37, 99, 235, 0.20) 0%, transparent 70%),
+      radial-gradient(ellipse 46% 36% at 50% 42%, rgba(16, 185, 129, 0.12) 0%, transparent 70%),
+      radial-gradient(rgba(148, 163, 184, 0.10) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 28px 28px;
+  }
 
-  .ask-head {
+  .ask-stage-top {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 13px 16px;
-    border-bottom: 1px solid #1E293B;
-    background:
-      radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.2), transparent 55%),
-      radial-gradient(circle at 90% 100%, rgba(16, 185, 129, 0.14), transparent 50%),
-      #0B1120;
+    gap: 14px;
+    padding: 18px 26px;
   }
-  .ask-head-left {
+  .ask-stage-brand {
     display: flex;
     align-items: center;
     gap: 10px;
   }
   .ask-head-dot {
-    width: 8px;
-    height: 8px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
     background: #10B981;
-    box-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.85);
     flex-shrink: 0;
   }
   .ask-head-dot.loading {
     background: #38BDF8;
-    box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
-    animation: askPulse 1s ease-in-out infinite;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+    animation: askPulse 0.9s ease-in-out infinite;
   }
   @keyframes askPulse {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.35; }
   }
-  .ask-title {
-    font-size: 0.92rem;
-    font-weight: 700;
-    color: #FFFFFF;
-    line-height: 1.15;
-  }
-  .ask-mode {
+  .ask-stage-name {
     font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
-    font-size: 0.61rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #FFFFFF;
+    line-height: 1.1;
+  }
+  .ask-stage-mode {
+    font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+    font-size: 0.62rem;
     font-weight: 600;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     color: #6EE7B7;
-    margin-top: 2px;
+    margin-top: 3px;
   }
-  .ask-head-actions {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .ask-icon-btn.active {
-    color: #6EE7B7;
-    border-color: rgba(52, 211, 153, 0.48);
-    background: rgba(16, 185, 129, 0.16);
-  }
-  .ask-meta-row {
+  .ask-stage-controls {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 0 4px;
   }
-  .ask-speak-btn {
-    background: transparent;
-    border: none;
-    padding: 0;
-    color: #64748B;
+  .ask-pill-btn {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(37, 99, 235, 0.14);
+    color: #93C5FD;
     font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
-    font-size: 0.6rem;
-    font-weight: 600;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
     cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    transition: color 0.14s ease;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
-  .ask-speak-btn:hover,
-  .ask-speak-btn.speaking {
+  .ask-pill-btn:hover:not(:disabled) {
+    background: rgba(37, 99, 235, 0.28);
+    border-color: #60A5FA;
+    color: #FFFFFF;
+  }
+  .ask-pill-btn.ready {
+    border-color: rgba(52, 211, 153, 0.45);
+    background: rgba(16, 185, 129, 0.16);
     color: #6EE7B7;
   }
-  .ask-icon-btn {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
+  .ask-pill-btn:disabled { opacity: 0.6; cursor: default; }
+
+  .ask-voice-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 6px 11px;
+    border-radius: 999px;
     border: 1px solid #1E293B;
     background: rgba(15, 23, 42, 0.8);
+    color: #E2E8F0;
+    font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+    font-size: 0.65rem;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .ask-voice-select:hover,
+  .ask-voice-select:focus {
+    border-color: rgba(52, 211, 153, 0.5);
+    color: #FFFFFF;
+  }
+  .ask-voice-select option {
+    background: #0B1120;
+    color: #F8FAFC;
+  }
+  .ask-stage-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid #1E293B;
+    background: rgba(15, 23, 42, 0.72);
     color: #94A3B8;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: color 0.15s ease, border-color 0.15s ease;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
   }
-  .ask-icon-btn:hover {
+  .ask-stage-icon:hover { color: #FFFFFF; border-color: #334155; }
+  .ask-stage-icon.active {
+    color: #6EE7B7;
+    border-color: rgba(52, 211, 153, 0.5);
+    background: rgba(16, 185, 129, 0.16);
+  }
+  .ask-stage-close {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid #1E293B;
+    background: rgba(15, 23, 42, 0.72);
+    color: #CBD5E1;
+    font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+    font-size: 0.68rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .ask-stage-close:hover {
     color: #FFFFFF;
-    border-color: #334155;
+    border-color: #475569;
+    background: rgba(30, 41, 59, 0.85);
+  }
+  .ask-stage-close kbd {
+    font-size: 0.58rem;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #0F172A;
+    border: 1px solid #334155;
+    color: #94A3B8;
   }
 
-  .ask-llm-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 9px 14px;
-    background: #0F172A;
-    border-bottom: 1px solid #1E293B;
-    font-size: 0.72rem;
-    color: #94A3B8;
-    line-height: 1.35;
+  .ask-stage-progress-wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 440px;
+    width: calc(100% - 32px);
+    margin: 0 auto;
+    text-align: center;
   }
-  .ask-llm-bar strong { color: #E2E8F0; font-weight: 600; }
-  .ask-llm-info { flex: 1; min-width: 0; }
-  .ask-load-btn {
-    flex-shrink: 0;
-    padding: 5px 9px;
-    border-radius: 7px;
-    border: 1px solid rgba(56, 189, 248, 0.4);
-    background: rgba(37, 99, 235, 0.18);
-    color: #93C5FD;
+  .ask-stage-progress-wrap[hidden] { display: none; }
+  .ask-stage-progress-text {
     font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
-    font-size: 0.64rem;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-  }
-  .ask-load-btn:hover:not(:disabled) {
-    background: rgba(37, 99, 235, 0.32);
-    border-color: #60A5FA;
-    color: #FFFFFF;
-  }
-  .ask-load-btn:disabled {
-    opacity: 0.6;
-    cursor: default;
-  }
-  .ask-load-btn.ready {
-    border-color: rgba(52, 211, 153, 0.45);
-    background: rgba(16, 185, 129, 0.18);
-    color: #6EE7B7;
+    font-size: 0.66rem;
+    color: #94A3B8;
+    margin-bottom: 6px;
   }
   .ask-progress {
-    margin-top: 6px;
     height: 4px;
     border-radius: 999px;
     background: #1E293B;
@@ -466,236 +450,536 @@
     background: linear-gradient(90deg, #2563EB, #10B981);
     transition: width 0.2s ease;
   }
+  .ask-stage-status-note {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+    font-size: 0.65rem;
+    color: #64748B;
+    margin-top: 4px;
+  }
+  .ask-stage-status-note[hidden] { display: none; }
 
-  .ask-messages {
+  /* Centerpiece Robot & Live Reply */
+  .ask-stage-center {
+    position: relative;
+    z-index: 2;
     flex: 1;
-    overflow-y: auto;
-    padding: 14px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    scrollbar-width: thin;
-    scrollbar-color: #334155 transparent;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 24px 20px;
+    gap: 10px;
   }
-  .ask-msg {
+  .ask-stage-robot-wrap {
     display: flex;
-    flex-direction: column;
-    gap: 4px;
-    max-width: 92%;
+    align-items: center;
+    justify-content: center;
   }
-  .ask-msg.user { align-self: flex-end; align-items: flex-end; }
-  .ask-msg.bot { align-self: flex-start; align-items: flex-start; }
-
-  .ask-bubble {
-    padding: 10px 13px;
-    border-radius: 12px;
-    font-size: 0.84rem;
-    line-height: 1.52;
-    word-wrap: break-word;
+  .ask-stage-canvas {
+    width: min(320px, 78vw);
+    height: auto;
+    aspect-ratio: 4 / 3;
+    display: block;
+    cursor: pointer;
   }
-  .ask-msg.user .ask-bubble {
-    background: #2563EB;
-    color: #FFFFFF;
-    border-bottom-right-radius: 4px;
+  .ask-stage-dialog {
+    max-width: 680px;
+    width: 100%;
+    text-align: center;
+    padding: 4px 12px;
   }
-  .ask-msg.bot .ask-bubble {
-    background: #131D31;
-    border: 1px solid #1E293B;
+  .ask-user-echo {
+    font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+    font-size: 0.74rem;
+    color: #94A3B8;
+    margin-bottom: 12px;
+    padding: 5px 12px;
+    display: inline-block;
+    border-radius: 999px;
+    background: rgba(30, 41, 59, 0.55);
+    border: 1px solid rgba(51, 65, 85, 0.7);
+  }
+  .ask-user-echo[hidden] { display: none; }
+  .ask-reply-text {
+    font-size: clamp(1rem, 2vw, 1.18rem);
+    line-height: 1.62;
     color: #E2E8F0;
-    border-bottom-left-radius: 4px;
+    font-weight: 400;
+    max-height: 28vh;
+    overflow-y: auto;
   }
-  .ask-bubble strong { color: #FFFFFF; font-weight: 600; }
-  .ask-bubble a {
+  .ask-reply-text strong { color: #FFFFFF; font-weight: 600; }
+  .ask-reply-text a {
     color: #93C5FD !important;
     text-decoration: none !important;
     font-weight: 600 !important;
   }
-  .ask-bubble a:hover { color: #BFDBFE !important; }
-
-  .ask-meta {
-    font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
-    font-size: 0.6rem;
-    color: #64748B;
-    padding: 0 4px;
-  }
-  .ask-chips {
+  .ask-reply-text a:hover { color: #BFDBFE !important; }
+  .ask-reply-cites {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 10px;
-  }
-  .ask-chip {
-    padding: 4px 9px;
-    border-radius: 999px;
-    border: 1px solid #334155;
-    background: #0B1120;
-    color: #CBD5E1;
-    font-size: 0.72rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
-  }
-  .ask-chip:hover {
-    border-color: #60A5FA;
-    color: #FFFFFF;
-    background: rgba(37, 99, 235, 0.16);
-  }
-  .ask-cites {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px solid #1E293B;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 14px;
   }
   .ask-cite {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 2px 8px;
-    border-radius: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
     background: rgba(37, 99, 235, 0.14);
-    border: 1px solid rgba(96, 165, 250, 0.28);
+    border: 1px solid rgba(96, 165, 250, 0.3);
     font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
-    font-size: 0.63rem;
+    font-size: 0.65rem;
     color: #93C5FD !important;
     text-decoration: none !important;
   }
   .ask-cite:hover {
-    background: rgba(37, 99, 235, 0.26);
+    background: rgba(37, 99, 235, 0.28);
     color: #FFFFFF !important;
   }
+  .ask-reply-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+    font-size: 0.64rem;
+    color: #64748B;
+  }
+  .ask-listen-btn {
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(52, 211, 153, 0.38);
+    background: rgba(16, 185, 129, 0.12);
+    color: #6EE7B7;
+    font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+    font-size: 0.63rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+  .ask-listen-btn:hover,
+  .ask-listen-btn.speaking {
+    background: rgba(16, 185, 129, 0.28);
+    color: #FFFFFF;
+  }
+  .ask-listen-btn[hidden] { display: none; }
 
-  .ask-form {
+  /* Bottom Input Dock */
+  .ask-stage-dock {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 12px 20px 26px;
+  }
+  .ask-dock-form {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 12px;
-    border-top: 1px solid #1E293B;
-    background: #0F172A;
+    padding: 8px 8px 8px 14px;
+    border-radius: 16px;
+    border: 1px solid #1E293B;
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 48px -20px rgba(0, 0, 0, 0.85);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
-  .ask-input {
+  .ask-dock-form:focus-within {
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: 0 20px 48px -20px rgba(37, 99, 235, 0.45);
+  }
+  .ask-dock-input {
     flex: 1;
-    padding: 9px 12px;
-    border-radius: 10px;
-    border: 1px solid #334155;
-    background: #0B1120;
-    color: #F8FAFC;
-    font-family: 'Inter', -apple-system, sans-serif;
-    font-size: 0.85rem;
+    background: transparent;
+    border: none;
     outline: none;
-    transition: border-color 0.14s ease;
+    color: #FFFFFF;
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 0.98rem;
+    padding: 8px 4px;
   }
-  .ask-input::placeholder { color: #64748B; }
-  .ask-input:focus { border-color: #3B82F6; }
-  .ask-send {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    border: 1px solid #2563EB;
-    background: #2563EB;
+  .ask-dock-input::placeholder { color: #64748B; }
+  .ask-mic-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    border: 1px solid #1E293B;
+    background: rgba(30, 41, 59, 0.55);
+    color: #CBD5E1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .ask-mic-btn[hidden] { display: none; }
+  .ask-mic-btn:hover { color: #FFFFFF; border-color: #334155; }
+  .ask-mic-btn.recording {
+    color: #FFFFFF;
+    border-color: #10B981;
+    background: rgba(16, 185, 129, 0.28);
+    animation: askPulse 0.9s ease-in-out infinite;
+  }
+  .ask-dock-send {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #2563EB, #10B981);
     color: #FFFFFF;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     flex-shrink: 0;
-    transition: background-color 0.14s ease;
+    transition: transform 0.14s ease, opacity 0.14s ease;
   }
-  .ask-send:hover { background: #1D4ED8; }
-  .ask-send:disabled { opacity: 0.5; cursor: default; }
+  .ask-dock-send:hover { transform: scale(1.04); }
+  .ask-dock-send:disabled { opacity: 0.5; cursor: default; }
 
-  @media (max-width: 520px) {
+  .ask-dock-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 12px;
+  }
+  .ask-chip {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid #1E293B;
+    background: rgba(15, 23, 42, 0.6);
+    color: #94A3B8;
+    font-size: 0.74rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+  }
+  .ask-chip:hover {
+    border-color: rgba(96, 165, 250, 0.5);
+    color: #FFFFFF;
+    background: rgba(37, 99, 235, 0.18);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ask-nudge, .ask-fab::before, .ask-stage, .ask-head-dot.loading { animation: none; }
+    .ask-fab::before { display: none; }
+  }
+  @media (max-width: 560px) {
     .ask-fab { right: 14px; bottom: 14px; width: 62px; height: 62px; }
     .ask-fab svg { width: 44px; height: 44px; }
-    .ask-fab.is-open { width: 40px; height: 40px; }
-    .ask-fab.is-open svg { width: 26px; height: 26px; }
     .ask-nudge { right: 14px; bottom: 86px; font-size: 0.75rem; }
-    .ask-drawer {
-      right: 12px;
-      bottom: 64px;
-      width: calc(100vw - 24px);
-      height: min(520px, calc(100vh - 90px));
-    }
+    .ask-stage-top { padding: 14px 16px; flex-wrap: wrap; }
+    .ask-voice-select { display: none; }
+    .ask-stage-close kbd { display: none; }
+    .ask-stage-dock { padding: 10px 14px 20px; }
+    .ask-reply-text { font-size: 0.96rem; max-height: 32vh; }
   }
 </style>
 
 <script>
 (function () {
   var fab = document.getElementById('ask-fab');
-  var drawer = document.getElementById('ask-drawer');
+  var stage = document.getElementById('ask-stage');
   var closeBtn = document.getElementById('ask-close');
   var form = document.getElementById('ask-form');
   var input = document.getElementById('ask-input');
   var sendBtn = document.getElementById('ask-send');
-  var messagesEl = document.getElementById('ask-messages');
+  var micBtn = document.getElementById('ask-mic');
   var loadBtn = document.getElementById('ask-load-llm');
   var llmText = document.getElementById('ask-llm-text');
   var progressWrap = document.getElementById('ask-progress');
   var progressFill = document.getElementById('ask-progress-fill');
+  var statusNote = document.getElementById('ask-status-note');
   var modeLbl = document.getElementById('ask-mode-lbl');
   var statusDot = document.getElementById('ask-status-dot');
   var voiceToggle = document.getElementById('ask-voice-toggle');
   var voiceIconOff = document.getElementById('ask-voice-icon-off');
   var voiceIconOn = document.getElementById('ask-voice-icon-on');
+  var voiceSelect = document.getElementById('ask-voice-select');
   var nudge = document.getElementById('ask-nudge');
   var nudgeBtn = document.getElementById('ask-nudge-btn');
   var nudgeClose = document.getElementById('ask-nudge-close');
-  if (!fab || !drawer) return;
+  var userEcho = document.getElementById('ask-user-echo');
+  var replyText = document.getElementById('ask-reply-text');
+  var replyCites = document.getElementById('ask-reply-cites');
+  var replyBadge = document.getElementById('ask-reply-badge');
+  var listenBtn = document.getElementById('ask-reply-listen');
+  var startersEl = document.getElementById('ask-starters');
+  var stageCanvas = document.getElementById('ask-stage-canvas');
+  if (!fab || !stage) return;
 
-  // Friendly one-time greeting bubble popping above the robot button
+  // Stage avatar animation state (reacts live to idle, thinking, listening, speaking!)
+  var avatarState = 'idle'; // 'idle' | 'listening' | 'thinking' | 'speaking'
+  var stageRAF = null;
+  var sGazeX = 0, sGazeY = 0, sTargetX = 0, sTargetY = 0;
+  var sBlink = 0, sBlinkStart = 0, sNextBlink = 3200;
+
+  function renderStageAvatar(t) {
+    if (!stageCanvas || !stageCanvas.getContext || stage.hidden) {
+      stageRAF = null;
+      return;
+    }
+    var ctx = stageCanvas.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 320, H = 240, CX = 160;
+    if (stageCanvas.width !== W * dpr) {
+      stageCanvas.width = W * dpr;
+      stageCanvas.height = H * dpr;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    sGazeX += (sTargetX - sGazeX) * 0.09;
+    sGazeY += (sTargetY - sGazeY) * 0.09;
+    if (sBlinkStart === 0 && t > sNextBlink) sBlinkStart = t;
+    if (sBlinkStart > 0) {
+      var bt = (t - sBlinkStart) / 160;
+      if (bt >= 1) { sBlink = 0; sBlinkStart = 0; sNextBlink = t + 3200 + Math.random() * 2800; }
+      else sBlink = Math.sin(bt * Math.PI);
+    }
+
+    var isSpeak = avatarState === 'speaking';
+    var isThink = avatarState === 'thinking';
+    var isListen = avatarState === 'listening';
+    var bobY = Math.sin(t * (isSpeak ? 0.005 : 0.0018)) * (isSpeak ? 3.5 : 2.5);
+    var accent = (isSpeak || isListen) ? '#34D399' : (isThink ? '#60A5FA' : '#38BDF8');
+    var accentRgb = (isSpeak || isListen) ? '52, 211, 153' : '56, 189, 248';
+
+    // Outer ambient ring reacting to AI state
+    var ringR = 88 + (isSpeak ? Math.sin(t * 0.018) * 6 + 6 : (isListen ? Math.sin(t * 0.01) * 5 + 4 : 0));
+    var halo = ctx.createRadialGradient(CX, 114, 18, CX, 114, ringR + 30);
+    halo.addColorStop(0, 'rgba(' + accentRgb + ', ' + (isSpeak ? '0.28' : (isListen ? '0.24' : '0.14')) + ')');
+    halo.addColorStop(1, 'rgba(6, 11, 22, 0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(CX, 114, ringR + 30, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Rotating orbital calibration ring
+    ctx.save();
+    ctx.translate(CX, 114);
+    ctx.rotate(t * (isThink ? 0.0022 : 0.0003));
+    ctx.strokeStyle = 'rgba(' + accentRgb + ', 0.25)';
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([6, 10]);
+    ctx.beginPath();
+    ctx.arc(0, 0, ringR + 10, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(sGazeX * 3.5, sGazeY * 2 + bobY);
+
+    function rr(x, y, w, h, r) {
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
+      else ctx.rect(x, y, w, h);
+    }
+
+    // Side sensor pods
+    [-1, 1].forEach(function (side) {
+      var px = side < 0 ? 64 : 234;
+      rr(px, 98, 22, 50, 9);
+      ctx.fillStyle = '#1E293B';
+      ctx.fill();
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.fillStyle = accent;
+      rr(px + 9.5, 112, 3, 22, 1.5);
+      ctx.fill();
+    });
+
+    // Sculpted ceramic-titanium dome
+    ctx.beginPath();
+    ctx.moveTo(CX, 26);
+    ctx.bezierCurveTo(214, 26, 238, 56, 236, 104);
+    ctx.bezierCurveTo(234, 146, 222, 178, 198, 192);
+    ctx.bezierCurveTo(182, 200, 172, 202, CX, 202);
+    ctx.bezierCurveTo(148, 202, 138, 200, 122, 192);
+    ctx.bezierCurveTo(98, 178, 86, 146, 84, 104);
+    ctx.bezierCurveTo(82, 56, 106, 26, CX, 26);
+    ctx.closePath();
+    var fg = ctx.createRadialGradient(CX - 22, 56, 10, CX, 120, 120);
+    fg.addColorStop(0, '#F8FAFC');
+    fg.addColorStop(0.55, '#CBD5E1');
+    fg.addColorStop(1, '#64748B');
+    ctx.fillStyle = fg;
+    ctx.fill();
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Exposed glass crown neural core
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(106, 98);
+    ctx.bezierCurveTo(102, 64, 124, 38, CX, 38);
+    ctx.bezierCurveTo(196, 38, 218, 64, 214, 98);
+    ctx.closePath();
+    ctx.fillStyle = '#070D1B';
+    ctx.fill();
+    ctx.strokeStyle = isThink ? '#60A5FA' : '#475569';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.clip();
+
+    var nodes = [[132, 60], [160, 50], [188, 60], [122, 82], [160, 74], [198, 82]];
+    ctx.strokeStyle = 'rgba(' + accentRgb + ', 0.45)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(132, 60); ctx.lineTo(160, 50); ctx.lineTo(188, 60);
+    ctx.moveTo(132, 60); ctx.lineTo(122, 82); ctx.lineTo(160, 74); ctx.lineTo(198, 82); ctx.lineTo(188, 60);
+    ctx.moveTo(160, 50); ctx.lineTo(160, 74);
+    ctx.stroke();
+    nodes.forEach(function (pt, idx) {
+      var pulse = 0.5 + 0.5 * Math.sin(t * (isThink ? 0.012 : 0.004) + idx * 1.1);
+      ctx.fillStyle = 'rgba(' + accentRgb + ', ' + (0.35 + pulse * 0.65).toFixed(2) + ')';
+      ctx.beginPath();
+      ctx.arc(pt[0], pt[1], 3.2 + (isThink ? pulse * 1.8 : pulse * 0.8), 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+
+    // Curved OLED Visor
+    rr(95, 106, 130, 44, 21);
+    ctx.fillStyle = '#020617';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(' + accentRgb + ', ' + (isSpeak ? '0.9' : '0.45') + ')';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    ctx.save();
+    rr(95, 106, 130, 44, 21);
+    ctx.clip();
+    // Moving scan sweep when thinking
+    if (isThink) {
+      var sx = 95 + ((t * 0.16) % 130);
+      var sg = ctx.createLinearGradient(sx - 24, 0, sx + 24, 0);
+      sg.addColorStop(0, 'rgba(96, 165, 250, 0)');
+      sg.addColorStop(0.5, 'rgba(96, 165, 250, 0.35)');
+      sg.addColorStop(1, 'rgba(96, 165, 250, 0)');
+      ctx.fillStyle = sg;
+      ctx.fillRect(95, 106, 130, 44);
+    }
+
+    // Cursor-tracking glowing eyes
+    var ox = sGazeX * 8, oy = sGazeY * 3;
+    var eyeScaleY = Math.max(0.14, 1 - sBlink * 0.88);
+    [134, 186].forEach(function (ex) {
+      var px = ex + ox, py = 124 + oy;
+      var eg = ctx.createRadialGradient(px, py, 2, px, py, 20);
+      eg.addColorStop(0, 'rgba(' + accentRgb + ', 0.45)');
+      eg.addColorStop(1, 'rgba(2, 6, 23, 0)');
+      ctx.fillStyle = eg;
+      ctx.beginPath(); ctx.arc(px, py, 20, 0, Math.PI * 2); ctx.fill();
+
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.scale(1, eyeScaleY);
+      ctx.fillStyle = accent;
+      rr(-9, -4.5, 18, 9, 4.5);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(sGazeX * 2, -0.5, 1.8, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    });
+
+    // Dynamic voice waveform inside bottom edge of visor
+    var bars = 13;
+    var bx0 = CX - ((bars - 1) * 6.5) / 2;
+    for (var bi = 0; bi < bars; bi++) {
+      var wave = Math.abs(Math.sin(t * (isSpeak ? 0.018 : (isListen ? 0.012 : 0.004)) + bi * 0.72));
+      var midBoost = 1 - Math.abs(bi - 6) / 7;
+      var bh = isSpeak ? (3 + wave * 11 * midBoost) : (isListen ? (2.5 + wave * 7.5 * midBoost) : (2 + wave * 3 * midBoost));
+      ctx.fillStyle = accent;
+      ctx.fillRect(bx0 + bi * 6.5 - 1.2, 146 - bh, 2.4, bh);
+    }
+    ctx.restore();
+
+    // Chin status bar
+    ctx.fillStyle = accent;
+    rr(CX - 18, 174, 36, 4.5, 2.25);
+    ctx.fill();
+    ctx.restore();
+
+    stageRAF = requestAnimationFrame(renderStageAvatar);
+  }
+
+  stage.addEventListener('pointermove', function (e) {
+    var rect = stageCanvas.getBoundingClientRect();
+    var cx = rect.left + rect.width / 2;
+    var cy = rect.top + rect.height / 2;
+    sTargetX = Math.max(-1, Math.min(1, (e.clientX - cx) / 280));
+    sTargetY = Math.max(-1, Math.min(1, (e.clientY - cy) / 220));
+  });
+  stageCanvas.addEventListener('click', function () { sBlinkStart = performance.now(); });
+
+  // Nudge bubble
   function hideNudge(persist) {
     if (nudge) nudge.hidden = true;
-    if (persist) {
-      try { sessionStorage.setItem('ask_surjit_nudge_dismissed', '1'); } catch (e) {}
-    }
+    if (persist) { try { sessionStorage.setItem('ask_surjit_nudge_dismissed', '1'); } catch (e) {} }
   }
   var nudgeDismissed = false;
   try { nudgeDismissed = sessionStorage.getItem('ask_surjit_nudge_dismissed') === '1'; } catch (e) {}
   if (nudge && !nudgeDismissed) {
-    setTimeout(function () {
-      if (drawer.hidden) nudge.hidden = false;
-    }, 1100);
+    setTimeout(function () { if (stage.hidden) nudge.hidden = false; }, 1100);
   }
-  if (nudgeBtn) nudgeBtn.addEventListener('click', function () { hideNudge(true); openDrawer(); });
+  if (nudgeBtn) nudgeBtn.addEventListener('click', function () { hideNudge(true); openStage(); });
   if (nudgeClose) nudgeClose.addEventListener('click', function () { hideNudge(true); });
 
-  // In-browser Neural TTS via Kokoro-82M (kokoro-js, WebGPU with automatic WASM fallback)
-  // Opt-in lazy load (~90 MB q8, cached in browser Cache API / IndexedDB). Muted by default.
-  var hasSpeech = true;
-  var voiceEnabled = false;
-  var activeSpeakBtn = null;
+  // Voice Output: Kokoro-82M Neural TTS (WebGPU fp32 / WASM q8 fallback, auto-enabled)
+  var voiceEnabled = true;
   var activeAudio = null;
   var kokoroTTS = null;
   var kokoroLoading = false;
+  var kokoroPromise = null;
   var kokoroDevice = '';
   var speakRunId = 0;
-  var baseModeText = 'LOCAL RAG \u00b7 0ms \u00b7 GROUNDED';
+  var lastSpeakText = '';
+  var lastAudioUrl = '';
+  var baseModeText = 'READY \u00b7 LOCAL RAG \u00b7 VERIFIED';
   var KOKORO_MODEL = 'onnx-community/Kokoro-82M-v1.0-ONNX';
-  var KOKORO_VOICE = 'am_michael';
+  var KOKORO_VOICE = 'am_fenrir'; // Default expressive male voice
+  var autoWarmStarted = false;
 
-  function resetSpeakUI() {
-    if (activeSpeakBtn) {
-      activeSpeakBtn.classList.remove('speaking');
-      activeSpeakBtn.textContent = '\u25b6 Listen';
-      activeSpeakBtn = null;
-    }
-    if (!llmLoading && !kokoroLoading) {
-      statusDot.classList.remove('loading');
-      modeLbl.textContent = baseModeText;
-    }
+  if (voiceSelect) {
+    voiceSelect.addEventListener('change', function () {
+      KOKORO_VOICE = voiceSelect.value || 'am_fenrir';
+      lastAudioUrl = ''; // force re-synthesis in the newly picked voice
+      stopSpeaking();
+      statusNote.textContent = 'Voice switched to ' + KOKORO_VOICE;
+      statusNote.hidden = false;
+    });
+  }
+
+  function setStatus(state, label) {
+    avatarState = state;
+    modeLbl.textContent = label || baseModeText;
+    statusDot.classList.toggle('loading', state === 'thinking' || state === 'speaking' || state === 'listening' || llmLoading || kokoroLoading);
   }
 
   function stopSpeaking() {
     speakRunId++;
     if (activeAudio) {
-      try {
-        activeAudio.pause();
-        activeAudio.currentTime = 0;
-      } catch (e) {}
+      try { activeAudio.pause(); activeAudio.currentTime = 0; } catch (e) {}
       activeAudio = null;
     }
-    resetSpeakUI();
+    if (listenBtn) {
+      listenBtn.classList.remove('speaking');
+      listenBtn.textContent = '\u25b6 Listen';
+    }
+    if (!llmLoading && !kokoroLoading) setStatus('idle', baseModeText);
   }
 
   async function hasRealWebGPU() {
@@ -706,19 +990,17 @@
         new Promise(function (resolve) { setTimeout(function () { resolve(null); }, 2000); })
       ]);
       return !!adapter;
-    } catch (e) {
-      return false;
-    }
+    } catch (e) { return false; }
   }
 
-  async function ensureKokoro() {
-    if (kokoroTTS) return kokoroTTS;
-    if (kokoroLoading) return null;
+  function ensureKokoro() {
+    if (kokoroTTS) return Promise.resolve(kokoroTTS);
+    if (kokoroPromise) return kokoroPromise;
     kokoroLoading = true;
-    statusDot.classList.add('loading');
     progressWrap.hidden = false;
+    statusNote.hidden = true;
     progressFill.style.width = '4%';
-    modeLbl.textContent = 'LOADING KOKORO-82M NEURAL VOICE';
+    setStatus('thinking', 'LOADING KOKORO-82M NEURAL VOICE');
 
     function onProg(p) {
       var pct = 0;
@@ -730,271 +1012,192 @@
       }
     }
 
-    try {
-      var mod = await import('https://esm.run/kokoro-js');
-      var useGPU = await hasRealWebGPU();
-      if (useGPU) {
-        try {
-          llmText.textContent = 'Loading Kokoro-82M (WebGPU fp32, cached locally)...';
-          kokoroTTS = await mod.KokoroTTS.from_pretrained(KOKORO_MODEL, {
-            dtype: 'fp32',
-            device: 'webgpu',
-            progress_callback: onProg
-          });
-          kokoroDevice = 'webgpu';
-        } catch (gpuErr) {
-          console.warn('[Ask Surjit TTS] WebGPU init failed, falling back to WASM q8:', gpuErr);
-          llmText.textContent = 'Switching to WASM q8 (~90 MB)...';
-          kokoroTTS = await mod.KokoroTTS.from_pretrained(KOKORO_MODEL, {
-            dtype: 'q8',
-            device: 'wasm',
-            progress_callback: onProg
-          });
+    kokoroPromise = (async function () {
+      try {
+        var mod = await import('https://esm.run/kokoro-js');
+        var useGPU = await hasRealWebGPU();
+        if (useGPU) {
+          try {
+            llmText.textContent = 'Loading Kokoro-82M (WebGPU fp32, cached locally)...';
+            kokoroTTS = await mod.KokoroTTS.from_pretrained(KOKORO_MODEL, { dtype: 'fp32', device: 'webgpu', progress_callback: onProg });
+            kokoroDevice = 'webgpu';
+          } catch (gpuErr) {
+            console.warn('[Ask Surjit TTS] WebGPU failed, falling back to WASM q8:', gpuErr);
+            llmText.textContent = 'Switching to WASM q8 (~90 MB)...';
+            kokoroTTS = await mod.KokoroTTS.from_pretrained(KOKORO_MODEL, { dtype: 'q8', device: 'wasm', progress_callback: onProg });
+            kokoroDevice = 'wasm';
+          }
+        } else {
+          llmText.textContent = 'Loading Kokoro-82M (WASM q8, ~90 MB cached)...';
+          kokoroTTS = await mod.KokoroTTS.from_pretrained(KOKORO_MODEL, { dtype: 'q8', device: 'wasm', progress_callback: onProg });
           kokoroDevice = 'wasm';
         }
-      } else {
-        llmText.textContent = 'Loading Kokoro-82M (WASM q8, ~90 MB cached)...';
-        kokoroTTS = await mod.KokoroTTS.from_pretrained(KOKORO_MODEL, {
-          dtype: 'q8',
-          device: 'wasm',
-          progress_callback: onProg
-        });
-        kokoroDevice = 'wasm';
+        progressFill.style.width = '100%';
+        setTimeout(function () { if (!llmLoading) progressWrap.hidden = true; }, 600);
+        statusNote.textContent = 'Kokoro-82M voice ready (' + kokoroDevice.toUpperCase() + ', cached locally)';
+        statusNote.hidden = false;
+        return kokoroTTS;
+      } catch (err) {
+        console.warn('[Ask Surjit TTS] Load failed:', err);
+        if (!llmLoading) progressWrap.hidden = true;
+        statusNote.textContent = 'Neural voice failed to load — try again or stay in text mode.';
+        statusNote.hidden = false;
+        kokoroTTS = null;
+        return null;
+      } finally {
+        kokoroLoading = false;
+        kokoroPromise = null;
+        if (!llmLoading) setStatus('idle', baseModeText);
       }
-      progressFill.style.width = '100%';
-      setTimeout(function () { if (!llmLoading) progressWrap.hidden = true; }, 600);
-      llmText.innerHTML = '<strong>Kokoro-82M</strong> voice ready (' + kokoroDevice.toUpperCase() + ', cached).';
-      return kokoroTTS;
-    } catch (err) {
-      console.warn('[Ask Surjit TTS] Load failed:', err);
-      progressWrap.hidden = true;
-      llmText.innerHTML = 'Neural voice failed to load &mdash; try again or keep text mode.';
-      kokoroTTS = null;
-      return null;
-    } finally {
-      kokoroLoading = false;
-      if (!llmLoading) {
-        statusDot.classList.remove('loading');
-        modeLbl.textContent = baseModeText;
-      }
-    }
+    })();
+    return kokoroPromise;
   }
 
-  function playBlobUrl(url, btn, myRun) {
+  function playBlobUrl(url, myRun) {
     if (myRun !== speakRunId) return;
     var audio = new Audio(url);
     activeAudio = audio;
-    if (btn) {
-      activeSpeakBtn = btn;
-      btn.classList.add('speaking');
-      btn.textContent = '\u25a0 Stop';
+    if (listenBtn) {
+      listenBtn.classList.add('speaking');
+      listenBtn.textContent = '\u25a0 Stop';
     }
-    if (!llmLoading && !kokoroLoading) {
-      statusDot.classList.add('loading');
-      modeLbl.textContent = 'SPEAKING \u00b7 KOKORO-82M (' + (kokoroDevice || 'local').toUpperCase() + ')';
-    }
+    setStatus('speaking', 'SPEAKING \u00b7 KOKORO-82M (' + (kokoroDevice || 'LOCAL').toUpperCase() + ')');
     audio.onended = audio.onerror = function () {
       if (activeAudio === audio) activeAudio = null;
-      if (myRun === speakRunId) resetSpeakUI();
+      if (myRun === speakRunId) {
+        if (listenBtn) { listenBtn.classList.remove('speaking'); listenBtn.textContent = '\u25b6 Listen'; }
+        setStatus('idle', baseModeText);
+      }
     };
     audio.play().catch(function () {
-      if (myRun === speakRunId) resetSpeakUI();
+      if (myRun === speakRunId) {
+        if (listenBtn) { listenBtn.classList.remove('speaking'); listenBtn.textContent = '\u25b6 Listen'; }
+        setStatus('idle', baseModeText);
+      }
     });
   }
 
-  async function speakText(rawText, btn) {
-    var clean = (rawText || '')
-      .replace(/https?:\/\/\S+/g, '')
-      .replace(/\s+/g, ' ')
-      .trim();
+  async function speakText(rawText) {
+    var clean = (rawText || '').replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim();
     if (clean.length > 220) {
       var cut = clean.slice(0, 220);
       var lastDot = Math.max(cut.lastIndexOf('.'), cut.lastIndexOf('!'), cut.lastIndexOf('?'));
       clean = lastDot > 90 ? cut.slice(0, lastDot + 1) : cut;
     }
     if (!clean) return;
-
-    if (btn && activeSpeakBtn === btn) {
-      stopSpeaking();
-      return;
-    }
+    if (activeAudio && listenBtn.classList.contains('speaking')) { stopSpeaking(); return; }
     stopSpeaking();
     var myRun = speakRunId;
 
-    // Instant replay if already synthesized for this message
-    if (btn && btn._audioUrl) {
-      playBlobUrl(btn._audioUrl, btn, myRun);
+    if (lastAudioUrl && rawText === lastSpeakText) {
+      playBlobUrl(lastAudioUrl, myRun);
       return;
     }
-
-    if (btn) {
-      activeSpeakBtn = btn;
-      btn.classList.add('speaking');
-      btn.textContent = kokoroTTS ? 'Synthesizing\u2026' : 'Loading voice\u2026';
-    }
+    listenBtn.classList.add('speaking');
+    listenBtn.textContent = kokoroTTS ? 'Synthesizing\u2026' : 'Loading voice\u2026';
 
     var tts = await ensureKokoro();
     if (!tts || myRun !== speakRunId) {
-      if (myRun === speakRunId) resetSpeakUI();
+      if (myRun === speakRunId) { listenBtn.classList.remove('speaking'); listenBtn.textContent = '\u25b6 Listen'; }
       return;
     }
-
-    if (btn) btn.textContent = 'Synthesizing\u2026';
-    statusDot.classList.add('loading');
-    modeLbl.textContent = 'SYNTHESIZING \u00b7 KOKORO (' + (kokoroDevice || 'local').toUpperCase() + ')';
+    listenBtn.textContent = 'Synthesizing\u2026';
+    setStatus('thinking', 'SYNTHESIZING \u00b7 KOKORO (' + (kokoroDevice || 'LOCAL').toUpperCase() + ')');
 
     try {
-      // Yield 1 frame so UI updates immediately before heavy inference starts
       await new Promise(function (r) { setTimeout(r, 20); });
-      var genStart = performance.now();
+      var t0 = performance.now();
       var audioOut = await Promise.race([
         tts.generate(clean, { voice: KOKORO_VOICE }),
-        new Promise(function (_, reject) {
-          setTimeout(function () { reject(new Error('Synthesis timed out after 25s')); }, 25000);
-        })
+        new Promise(function (_, reject) { setTimeout(function () { reject(new Error('Synthesis timed out after 25s')); }, 25000); })
       ]);
       if (myRun !== speakRunId) return;
-      var blobUrl = URL.createObjectURL(audioOut.toBlob());
-      if (btn) btn._audioUrl = blobUrl;
-      llmText.innerHTML = '<strong>Kokoro-82M</strong> (' + kokoroDevice.toUpperCase() + ') &middot; synthesized in ' + ((performance.now() - genStart) / 1000).toFixed(1) + 's.';
-      playBlobUrl(blobUrl, btn, myRun);
+      lastAudioUrl = URL.createObjectURL(audioOut.toBlob());
+      statusNote.textContent = 'Kokoro-82M (' + kokoroDevice.toUpperCase() + ') · synthesized in ' + ((performance.now() - t0) / 1000).toFixed(1) + 's';
+      statusNote.hidden = false;
+      playBlobUrl(lastAudioUrl, myRun);
     } catch (e) {
       console.warn('[Ask Surjit TTS] Synthesis failed:', e);
-      llmText.innerHTML = 'Voice timed out on ' + (kokoroDevice || 'device').toUpperCase() + ' &mdash; check console or retry.';
-      if (myRun === speakRunId) resetSpeakUI();
+      statusNote.textContent = 'Voice timed out — check console or retry.';
+      statusNote.hidden = false;
+      if (myRun === speakRunId) { listenBtn.classList.remove('speaking'); listenBtn.textContent = '\u25b6 Listen'; setStatus('idle', baseModeText); }
     }
   }
 
-  if (voiceToggle) {
-    voiceToggle.title = 'Neural voice: Kokoro-82M (off)';
-    voiceToggle.addEventListener('click', async function () {
-      voiceEnabled = !voiceEnabled;
-      voiceToggle.setAttribute('aria-pressed', voiceEnabled ? 'true' : 'false');
-      voiceToggle.classList.toggle('active', voiceEnabled);
-      voiceToggle.title = voiceEnabled ? 'Auto-speak with Kokoro-82M (on)' : 'Neural voice: Kokoro-82M (off)';
-      voiceIconOff.style.display = voiceEnabled ? 'none' : '';
-      voiceIconOn.style.display = voiceEnabled ? '' : 'none';
-      if (!voiceEnabled) {
-        stopSpeaking();
-      } else {
-        // Silently pre-warm Kokoro-82M without speaking an announcement
-        ensureKokoro();
-      }
+  listenBtn.addEventListener('click', function () {
+    if (listenBtn.classList.contains('speaking')) { stopSpeaking(); return; }
+    if (lastSpeakText) speakText(lastSpeakText);
+  });
+
+  voiceToggle.addEventListener('click', function () {
+    voiceEnabled = !voiceEnabled;
+    voiceToggle.setAttribute('aria-pressed', voiceEnabled ? 'true' : 'false');
+    voiceToggle.classList.toggle('active', voiceEnabled);
+    voiceToggle.title = voiceEnabled ? 'Auto-speak with Kokoro-82M (on)' : 'Auto-speak with Kokoro-82M (off)';
+    voiceIconOff.style.display = voiceEnabled ? 'none' : '';
+    voiceIconOn.style.display = voiceEnabled ? '' : 'none';
+    if (!voiceEnabled) stopSpeaking();
+    else ensureKokoro();
+  });
+
+  // Voice Input: browser SpeechRecognition (optional mic button)
+  var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SpeechRec && micBtn) {
+    micBtn.hidden = false;
+    var rec = null;
+    micBtn.addEventListener('click', function () {
+      if (rec) { rec.stop(); return; }
+      stopSpeaking();
+      rec = new SpeechRec();
+      rec.lang = 'en-US';
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+      micBtn.classList.add('recording');
+      setStatus('listening', 'LISTENING\u2026 SPEAK NOW');
+      input.value = '';
+      var finalTranscript = '';
+      rec.onresult = function (ev) {
+        var txt = '';
+        for (var i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript;
+        input.value = txt;
+        if (ev.results[ev.results.length - 1].isFinal) finalTranscript = txt.trim();
+      };
+      rec.onend = function () {
+        micBtn.classList.remove('recording');
+        rec = null;
+        setStatus('idle', baseModeText);
+        if (finalTranscript || input.value.trim()) answerQuestion(finalTranscript || input.value.trim());
+      };
+      rec.onerror = function () {
+        micBtn.classList.remove('recording');
+        rec = null;
+        setStatus('idle', baseModeText);
+      };
+      rec.start();
     });
   }
 
-  // Grounded knowledge base (100% factual from portfolio, resume, and published posts)
+  // Grounded Knowledge Base (auto-indexes all site.posts too)
   var KB = [
-    {
-      id: 'bio',
-      title: 'About Surjit Singh',
-      url: '{{ "/" | relative_url }}',
-      keywords: 'who is surjit about bio summary overview experience years role ai systems engineer python backend',
-      text: 'Surjit Singh is an AI Engineer / AI Systems Engineer and Senior Python Backend Engineer based in Mohali, India with 5+ years of experience. He specializes in self-hosted LLM platforms (vLLM on private H200 GPUs), distributed Python microservices, Kubernetes infrastructure, zero-trust identity systems, and cost/latency optimization.'
-    },
-    {
-      id: 'metrics',
-      title: 'Production Impact & Metrics',
-      url: '{{ "/" | relative_url }}',
-      keywords: 'metrics impact numbers scale latency ttft opex requests rag throughput daily h200 vllm',
-      text: 'Surjit operates a private H200 vLLM fleet handling 200k+ daily self-hosted LLM requests with zero external egress. Key results include ~20 ms TTFT using chunked prefill and prefix caching, P99 RAG latency reduced from 8.0s to 3.5s (56% faster), 27% cloud AI OpEx reduction via KEDA autoscaling and right-sized GPUs, and 120k+ daily event-driven messages via FastAPI + Kafka.'
-    },
-    {
-      id: 'bjs',
-      title: 'BJS Home Delivery (2023–Present)',
-      url: '{{ "/experience/" | relative_url }}',
-      keywords: 'job work current company bjs home delivery experience mohali lead team platform engineer',
-      text: 'AI Platform Engineer & Senior Backend Engineer at BJS Home Delivery (Jan 2023 – Present, Mohali, hybrid). Built the Enterprise AI Platform (300+ internal employees, FastAPI, LangChain, vLLM, ChromaDB, RBAC), a custom OAuth2/OIDC Identity Provider (600+ users), AMT Concrete & Scaler (zero-touch K8s appliance on Azure Marketplace with ArgoCD, Vault auto-unseal, KEDA), and the Notify FastAPI+Kafka microservice (120k+ msgs/day). Also leads a team of 4 junior engineers.'
-    },
-    {
-      id: 'rchilli',
-      title: 'Connoisseur Infotech / RChilli (2021–2022)',
-      url: '{{ "/experience/" | relative_url }}',
-      keywords: 'previous job rchilli connoisseur infotech bert nlp ner pytorch t4 gpu flask resume parser',
-      text: 'Software Engineer (ML) at Connoisseur Infotech / RChilli Inc. (Oct 2021 – Nov 2022, Mohali). Modernized legacy Regex/Bi-LSTM resume parsing to Transformers, led a 14-person team curating a 5,000+ NER dataset, fine-tuned custom BERT models lifting accuracy from 71% to 94.6%, and migrated CPU inference to NVIDIA T4 GPUs via Flask, cutting latency by 40%.'
-    },
-    {
-      id: 'proj-ai',
-      title: 'Enterprise AI Platform',
-      url: '{{ "/projects/" | relative_url }}',
-      keywords: 'project enterprise ai platform rag vllm chromadb langchain agents rbac 300 users',
-      text: 'Enterprise AI Platform: Self-hosted conversational AI and RAG platform serving 300+ internal employees on bare-metal GPUs using vLLM, FastAPI, LangChain, ChromaDB, PostgreSQL, and Redis. Features 15k-token RAG context pipelines (P99 cut from 8.0s to 3.5s), reusable agent workflows, department-scoped OAuth2 RBAC, and 27% lower AI OpEx than frontier APIs.'
-    },
-    {
-      id: 'proj-k8s',
-      title: 'AMT Concrete & Scaler (K8s Platform)',
-      url: '{{ "/projects/" | relative_url }}',
-      keywords: 'project kubernetes amt concrete scaler azure marketplace argocd vault keda nginx',
-      text: 'Kubernetes Hosting Platform (AMT Concrete & Scaler): Zero-touch Kubernetes appliance listed on Microsoft Azure Marketplace. Automates bare-metal and Azure VMSS cluster bootstrapping with ArgoCD GitOps, HashiCorp Vault auto-init/unseal, NGINX Ingress, Kafka, Redis, PostgreSQL, and KEDA autoscaling—no managed-K8s dependency.'
-    },
-    {
-      id: 'proj-idp',
-      title: 'Enterprise Identity Platform (Open Source)',
-      url: 'https://github.com/surjit7/enterprise-identity-platform',
-      keywords: 'project identity idp oauth2 oidc pkce jwt rs256 totp 2fa django sso open source github',
-      text: 'Enterprise Identity Platform: Open-source OAuth 2.0 & OIDC Identity Provider supporting 600+ users. Implements Authorization Code (PKCE), Device Code, and Client Credentials flows, stateless RS256 JWT verification via JWKS, Redis-backed _sso_sid revocation, and Just-In-Time TOTP 2FA enrollment.'
-    },
-    {
-      id: 'proj-notify',
-      title: 'Notification Service Platform',
-      url: '{{ "/projects/" | relative_url }}',
-      keywords: 'project notify notification kafka protobuf fastapi twilio whatsapp email sms microservices',
-      text: 'Notification Service Platform: Stateless FastAPI microservice backed by Kafka consumers and binary Protocol Buffers schemas delivering 120k+ daily emails, SMS, and WhatsApp notifications with idempotent processing and exponential retries.'
-    },
-    {
-      id: 'proj-zt',
-      title: 'K8s Zero-Trust & More Open Source',
-      url: 'https://github.com/surjit7/k8s-zero-trust-architecture',
-      keywords: 'open source github zero trust cilium ebpf networkpolicy celery rabbitmq webauthn passkey cache topologies',
-      text: 'Additional open-source repositories by Surjit: Kubernetes Zero-Trust Architecture (Cilium eBPF replacing kube-proxy, default-deny NetworkPolicies, TLS PKI, ArgoCD), Enterprise Celery & RabbitMQ Suite, Identity WebAuthn Service (FIDO2 passkeys), and Cache Topologies (stampede protection & jittered TTLs).'
-    },
-    {
-      id: 'skills',
-      title: 'Technical Skills & Stack',
-      url: '{{ "/resume/" | relative_url }}',
-      keywords: 'skills tech stack languages tools python fastapi django flask pytorch vllm kubernetes docker kafka postgres redis',
-      text: 'AI & LLM: vLLM, PyTorch, LangChain, Ollama, Hugging Face, BERT/NER, Agentic RAG, ChromaDB, Fine-tuning. Backend: Python, FastAPI, Django, Flask, gRPC, Protobuf, Celery. Cloud & K8s: Kubernetes, Azure VMs/VMSS, Bare-Metal GPU (H200, T4), ArgoCD, KEDA, Docker, Helm, Linux/Bash. Security: OAuth2, OIDC, PKCE, RS256 JWT, WebAuthn, TOTP 2FA, RBAC, Vault. Data: PostgreSQL, Redis, Kafka, RabbitMQ, ChromaDB, MongoDB, MySQL. Networking: Cilium (eBPF), NGINX Ingress, NetworkPolicy, TLS/PKI, Prometheus.'
-    },
-    {
-      id: 'education',
-      title: 'Education',
-      url: '{{ "/resume/" | relative_url }}',
-      keywords: 'education degree college university mca bca chandigarh graduation study',
-      text: 'Master of Computer Applications (MCA) with specialization in Machine Learning from Chandigarh University, Punjab (2019–2021). Bachelor of Computer Applications (BCA) from Chandigarh Group of Colleges, Punjab (2016–2019).'
-    },
-    {
-      id: 'contact',
-      title: 'Contact & Work Preferences',
-      url: '{{ "/contact/" | relative_url }}',
-      keywords: 'contact hire email linkedin github location remote hybrid delhi gurugram noida bengaluru mohali availability role',
-      text: 'Open to AI Infrastructure, LLM Platform, AI Systems Engineer, and Senior Python Backend roles. Email: singhsurjit7@outlook.com | GitHub: github.com/surjit7 | LinkedIn: linkedin.com/in/surjitsingh7. Based in Mohali, India. Work preferences: Hybrid in Delhi / Gurugram / Noida, or Remote (Bengaluru or anywhere).'
-    },
-    {
-      id: 'resume',
-      title: 'Resume & CV',
-      url: '{{ "/resume/" | relative_url }}',
-      keywords: 'resume cv pdf download print',
-      text: 'You can view Surjit\'s full interactive resume or download the PDF directly from the Resume page (/resume/).'
-    },
-    {
-      id: 'books',
-      title: 'Recommended Bookshelf',
-      url: '{{ "/bookshelf/" | relative_url }}',
-      keywords: 'books bookshelf reading read recommend martin kleppmann staff engineer will larson microservices alex xu clean code',
-      text: 'Books on Surjit\'s shelf: Designing Data-Intensive Applications (Martin Kleppmann), Staff Engineer (Will Larson), Building Microservices (Sam Newman), System Design Interview (Alex Xu), and Clean Code (Robert C. Martin).'
-    }
+    { id: 'bio', title: 'About Surjit Singh', url: '{{ "/" | relative_url }}', keywords: 'who is surjit about bio summary overview experience years role ai systems engineer python backend', text: 'Surjit Singh is an AI Systems Engineer and Senior Python Backend Engineer based in Mohali, India with 5+ years of experience. He specializes in self-hosted LLM platforms (vLLM on private H200 GPUs), distributed Python microservices, Kubernetes infrastructure, zero-trust identity systems, and cost/latency optimization.' },
+    { id: 'metrics', title: 'Production Impact & Metrics', url: '{{ "/" | relative_url }}', keywords: 'metrics impact numbers scale latency ttft opex requests rag throughput daily h200 vllm', text: 'Surjit operates a private H200 vLLM fleet handling 200k+ daily self-hosted LLM requests with zero external egress. Key results include ~20 ms TTFT using chunked prefill and prefix caching, P99 RAG latency reduced from 8.0s to 3.5s (56% faster), 27% cloud AI OpEx reduction via KEDA autoscaling and right-sized GPUs, and 120k+ daily event-driven messages via FastAPI + Kafka.' },
+    { id: 'bjs', title: 'BJS Home Delivery (2023–Present)', url: '{{ "/experience/" | relative_url }}', keywords: 'job work current company bjs home delivery experience mohali lead team platform engineer', text: 'AI Platform Engineer & Senior Backend Engineer at BJS Home Delivery (Jan 2023 – Present, Mohali, hybrid). Built the Enterprise AI Platform (300+ internal employees, FastAPI, LangChain, vLLM, ChromaDB, RBAC), a custom OAuth2/OIDC Identity Provider (600+ users), AMT Concrete & Scaler (zero-touch K8s appliance on Azure Marketplace with ArgoCD, Vault auto-unseal, KEDA), and the Notify FastAPI+Kafka microservice (120k+ msgs/day). Also leads a team of 4 junior engineers.' },
+    { id: 'rchilli', title: 'Connoisseur Infotech / RChilli (2021–2022)', url: '{{ "/experience/" | relative_url }}', keywords: 'previous job rchilli connoisseur infotech bert nlp ner pytorch t4 gpu flask resume parser', text: 'Software Engineer (ML) at Connoisseur Infotech / RChilli Inc. (Oct 2021 – Nov 2022, Mohali). Modernized legacy Regex/Bi-LSTM resume parsing to Transformers, led a 14-person team curating a 5,000+ NER dataset, fine-tuned custom BERT models lifting accuracy from 71% to 94.6%, and migrated CPU inference to NVIDIA T4 GPUs via Flask, cutting latency by 40%.' },
+    { id: 'proj-ai', title: 'Enterprise AI Platform', url: '{{ "/projects/" | relative_url }}', keywords: 'project enterprise ai platform rag vllm chromadb langchain agents rbac 300 users', text: 'Enterprise AI Platform: Self-hosted conversational AI and RAG platform serving 300+ internal employees on bare-metal GPUs using vLLM, FastAPI, LangChain, ChromaDB, PostgreSQL, and Redis. Features 15k-token RAG context pipelines (P99 cut from 8.0s to 3.5s), reusable agent workflows, department-scoped OAuth2 RBAC, and 27% lower AI OpEx than frontier APIs.' },
+    { id: 'proj-k8s', title: 'AMT Concrete & Scaler (K8s Platform)', url: '{{ "/projects/" | relative_url }}', keywords: 'project kubernetes amt concrete scaler azure marketplace argocd vault keda nginx', text: 'Kubernetes Hosting Platform (AMT Concrete & Scaler): Zero-touch Kubernetes appliance listed on Microsoft Azure Marketplace. Automates bare-metal and Azure VMSS cluster bootstrapping with ArgoCD GitOps, HashiCorp Vault auto-init/unseal, NGINX Ingress, Kafka, Redis, PostgreSQL, and KEDA autoscaling.' },
+    { id: 'proj-idp', title: 'Enterprise Identity Platform (OSS)', url: 'https://github.com/surjit7/enterprise-identity-platform', keywords: 'project identity idp oauth2 oidc pkce jwt rs256 totp 2fa django sso open source github', text: 'Enterprise Identity Platform: Open-source OAuth 2.0 & OIDC Identity Provider supporting 600+ users. Implements Authorization Code (PKCE), Device Code, and Client Credentials flows, stateless RS256 JWT verification via JWKS, Redis-backed _sso_sid revocation, and Just-In-Time TOTP 2FA enrollment.' },
+    { id: 'proj-notify', title: 'Notification Service Platform', url: '{{ "/projects/" | relative_url }}', keywords: 'project notify notification kafka protobuf fastapi twilio whatsapp email sms microservices', text: 'Notification Service Platform: Stateless FastAPI microservice backed by Kafka consumers and binary Protocol Buffers schemas delivering 120k+ daily emails, SMS, and WhatsApp notifications with idempotent processing and exponential retries.' },
+    { id: 'proj-zt', title: 'K8s Zero-Trust & More Open Source', url: 'https://github.com/surjit7/k8s-zero-trust-architecture', keywords: 'open source github zero trust cilium ebpf networkpolicy celery rabbitmq webauthn passkey cache topologies', text: 'Additional open-source repositories by Surjit: Kubernetes Zero-Trust Architecture (Cilium eBPF replacing kube-proxy, default-deny NetworkPolicies, TLS PKI, ArgoCD), Enterprise Celery & RabbitMQ Suite, Identity WebAuthn Service (FIDO2 passkeys), and Cache Topologies (stampede protection & jittered TTLs).' },
+    { id: 'skills', title: 'Technical Skills & Stack', url: '{{ "/resume/" | relative_url }}', keywords: 'skills tech stack languages tools python fastapi django flask pytorch vllm kubernetes docker kafka postgres redis', text: 'AI & LLM: vLLM, PyTorch, LangChain, Ollama, Hugging Face, BERT/NER, Agentic RAG, ChromaDB, Fine-tuning. Backend: Python, FastAPI, Django, Flask, gRPC, Protobuf, Celery. Cloud & K8s: Kubernetes, Azure VMs/VMSS, Bare-Metal GPU (H200, T4), ArgoCD, KEDA, Docker, Helm, Linux/Bash. Security: OAuth2, OIDC, PKCE, RS256 JWT, WebAuthn, TOTP 2FA, RBAC, Vault. Data: PostgreSQL, Redis, Kafka, RabbitMQ, ChromaDB, MongoDB, MySQL. Networking: Cilium (eBPF), NGINX Ingress, NetworkPolicy, TLS/PKI, Prometheus.' },
+    { id: 'education', title: 'Education', url: '{{ "/resume/" | relative_url }}', keywords: 'education degree college university mca bca chandigarh graduation study', text: 'Master of Computer Applications (MCA) with specialization in Machine Learning from Chandigarh University, Punjab (2019–2021). Bachelor of Computer Applications (BCA) from Chandigarh Group of Colleges, Punjab (2016–2019).' },
+    { id: 'contact', title: 'Contact & Work Preferences', url: '{{ "/contact/" | relative_url }}', keywords: 'contact hire email linkedin github location remote hybrid delhi gurugram noida bengaluru mohali availability role', text: 'Open to AI Infrastructure, LLM Platform, AI Systems Engineer, and Senior Python Backend roles. Email: singhsurjit7@outlook.com | GitHub: github.com/surjit7 | LinkedIn: linkedin.com/in/surjitsingh7. Based in Mohali, India. Work preferences: Hybrid in Delhi / Gurugram / Noida, or Remote (Bengaluru or anywhere).' },
+    { id: 'resume', title: 'Resume & CV', url: '{{ "/resume/" | relative_url }}', keywords: 'resume cv pdf download print', text: 'You can view Surjit\'s full interactive resume or download the PDF directly from the Resume page (/resume/).' },
+    { id: 'books', title: 'Recommended Bookshelf', url: '{{ "/bookshelf/" | relative_url }}', keywords: 'books bookshelf reading read recommend martin kleppmann staff engineer will larson microservices alex xu clean code', text: 'Books on Surjit\'s shelf: Designing Data-Intensive Applications (Martin Kleppmann), Staff Engineer (Will Larson), Building Microservices (Sam Newman), System Design Interview (Alex Xu), and Clean Code (Robert C. Martin).' }
     {% for post in site.posts %},
-    {
-      id: 'post-{{ forloop.index }}',
-      title: {{ post.title | jsonify }},
-      url: '{{ post.url | relative_url }}',
-      keywords: {{ post.topic | append: " " | append: post.tags | join: " " | downcase | jsonify }},
-      text: {{ post.excerpt | strip_html | strip_newlines | jsonify }}
-    }
+    { id: 'post-{{ forloop.index }}', title: {{ post.title | jsonify }}, url: '{{ post.url | relative_url }}', keywords: {{ post.topic | append: " " | append: post.tags | join: " " | downcase | jsonify }}, text: {{ post.excerpt | strip_html | strip_newlines | jsonify }} }
     {% endfor %}
   ];
 
-  // Lightweight synonym expansion for sharper local RAG recall
   var SYNONYMS = {
     hire: ['contact', 'role', 'email', 'remote', 'availability'],
     hiring: ['contact', 'role', 'email', 'remote'],
@@ -1027,97 +1230,39 @@
     lead: ['team', 'bjs', 'rchilli'],
     mentor: ['team', 'bjs']
   };
-
   var STOP_WORDS = ['the','and','for','with','what','does','how','can','his','her','you','your','are','about','tell','from','that','this','was','were','who','has','have','more','some','give','show','know','really','me','my','is','of','to','in','on','at','it','be','do','an'];
 
   function tokenize(s) {
-    return (s || '')
-      .toLowerCase()
-      .replace(/[^a-z0-9+.#-]+/g, ' ')
-      .split(/\s+/)
-      .filter(function (w) { return w.length > 1 && STOP_WORDS.indexOf(w) === -1; });
+    return (s || '').toLowerCase().replace(/[^a-z0-9+.#-]+/g, ' ').split(/\s+/).filter(function (w) { return w.length > 1 && STOP_WORDS.indexOf(w) === -1; });
+  }
+  function escapeRegex(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function hasWord(hay, tok) { return !!(tok && hay && new RegExp('(^|[^a-z0-9])' + escapeRegex(tok) + '([^a-z0-9]|$)').test(hay)); }
+  function getDoc(id) { return KB.find(function (d) { return d.id === id; }); }
+  function escapeHtml(s) { return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function renderCites(docs) {
+    if (!docs || !docs.length) return '';
+    return docs.map(function (d) {
+      var ext = /^https?:/.test(d.url);
+      var lbl = d.title.length > 30 ? d.title.slice(0, 28) + '\u2026' : d.title;
+      return '<a class="ask-cite" href="' + d.url + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + escapeHtml(lbl) + (ext ? ' \u2197' : ' \u2192') + '</a>';
+    }).join('');
   }
 
-  function escapeRegex(s) {
-    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  }
-
-  function hasWord(hay, tok) {
-    if (!tok || !hay) return false;
-    var re = new RegExp('(^|[^a-z0-9])' + escapeRegex(tok) + '([^a-z0-9]|$)');
-    return re.test(hay);
-  }
-
-  function getDoc(id) {
-    return KB.find(function (d) { return d.id === id; });
-  }
-
-  // High-precision intent router so common direct questions get crisp, accurate answers
   function matchDirectIntent(q) {
     var s = (q || '').toLowerCase().trim();
-    var c = [];
-
     if (/^(hi|hey|hello|yo|hola|namaste|sup|good (morning|afternoon|evening))\b[!. ]*$/.test(s)) {
       return {
-        text: 'Hey! I\'m Surjit AI. Ask me about Surjit\'s vLLM & H200 work, BJS / RChilli experience, projects, tech stack, education, books, or how to hire him.',
+        text: 'Hey! I&rsquo;m <strong>Surjit AI</strong>. Ask me about Surjit&rsquo;s vLLM &amp; H200 work, companies, projects, tech stack, education, books, or how to hire him.',
         speech: 'Hey! I am Surjit AI. Ask me about Surjit\'s experience, vLLM work, projects, tech stack, or how to reach him.',
         cites: [getDoc('bio'), getDoc('resume')].filter(Boolean)
       };
     }
     if (/\b(your name|his name|who are you|who is surjit|introduce|about surjit|tell me about (him|surjit|yourself))\b/.test(s)) {
       return {
-        text: 'I\'m Surjit AI, the portfolio assistant for <strong>Surjit Singh</strong> — an AI Systems Engineer &amp; Senior Python Backend Engineer based in Mohali, India with <strong>5+ years of experience</strong> building self-hosted LLM platforms (vLLM on private H200 GPUs), distributed Python backends, and Kubernetes infrastructure.',
+        text: '<strong>Surjit Singh</strong> is an AI Systems Engineer &amp; Senior Python Backend Engineer based in Mohali, India with <strong>5+ years of experience</strong> building self-hosted LLM platforms (vLLM on private H200 GPUs), distributed Python backends, and Kubernetes infrastructure.',
         speech: 'Surjit Singh is an AI Systems Engineer and Senior Python Backend Engineer based in Mohali, India, with over five years of experience building self-hosted LLM platforms, Python backends, and Kubernetes infrastructure.',
         cites: [getDoc('bio'), getDoc('metrics'), getDoc('resume')].filter(Boolean)
-      };
-    }
-    if (/\b(book|books|bookshelf|reading|read anything|recommend)\b/.test(s)) {
-      return {
-        text: 'On Surjit\'s bookshelf: <strong>Designing Data-Intensive Applications</strong> (Martin Kleppmann), <strong>Staff Engineer</strong> (Will Larson), <strong>Building Microservices</strong> (Sam Newman), <strong>System Design Interview</strong> (Alex Xu), and <strong>Clean Code</strong> (Robert C. Martin).',
-        speech: 'Surjit recommends Designing Data-Intensive Applications, Staff Engineer by Will Larson, Building Microservices, System Design Interview, and Clean Code.',
-        cites: [getDoc('books')].filter(Boolean)
-      };
-    }
-    if (/\b(education|degree|college|university|mca|bca|study|studied|graduation|graduated|school)\b/.test(s)) {
-      return {
-        text: '<strong>MCA (Machine Learning)</strong> — Chandigarh University, Punjab (2019–2021).<br><strong>BCA</strong> — Chandigarh Group of Colleges, Punjab (2016–2019).',
-        speech: 'Surjit holds a Master of Computer Applications specializing in Machine Learning from Chandigarh University, and a Bachelor of Computer Applications from Chandigarh Group of Colleges.',
-        cites: [getDoc('education'), getDoc('resume')].filter(Boolean)
-      };
-    }
-    if (/\b(email|contact|hire|hiring|reach|linkedin|location|remote|hybrid|delhi|gurugram|noida|bengaluru|bangalore|mohali|relocate|availability|open to|looking for)\b/.test(s)) {
-      return {
-        text: 'Open to <strong>AI Infrastructure, LLM Platform, AI Systems Engineer,</strong> and <strong>Senior Python Backend</strong> roles.<br>&bull; <strong>Email:</strong> singhsurjit7@outlook.com<br>&bull; <strong>Work mode:</strong> Hybrid (Delhi / Gurugram / Noida) or Remote (Bengaluru / Anywhere)<br>&bull; <strong>Base:</strong> Mohali, India',
-        speech: 'Surjit is open to AI Infrastructure, LLM Platform, and Senior Python Backend roles. You can email him at singhsurjit7 at outlook dot com. He prefers hybrid in Delhi NCR, or remote from anywhere.',
-        cites: [getDoc('contact'), getDoc('resume')].filter(Boolean)
-      };
-    }
-    if (/\b(resume|cv|pdf|download)\b/.test(s)) {
-      return {
-        text: 'You can view Surjit\'s full interactive resume or download the PDF directly on the <strong>Resume</strong> page.',
-        speech: 'You can view Surjit\'s full resume or download the PDF directly from the Resume page.',
-        cites: [getDoc('resume')].filter(Boolean)
-      };
-    }
-    if (/\b(lead|leader|leadership|team|mentor|junior|manage|managed)\b/.test(s)) {
-      return {
-        text: 'At <strong>BJS Home Delivery</strong>, Surjit leads a team of <strong>4 junior engineers</strong> — overseeing sprint execution, code reviews, and distributed systems mentoring. Earlier at <strong>RChilli</strong>, he coordinated a <strong>14-person</strong> cross-functional annotation team to build a 5,000+ NER dataset.',
-        speech: 'At BJS Home Delivery, Surjit leads a team of four junior engineers. Earlier at RChilli, he coordinated a fourteen-person team to curate a five-thousand-sample NER dataset.',
-        cites: [getDoc('bjs'), getDoc('rchilli')].filter(Boolean)
-      };
-    }
-    if (/\b(rchilli|connoisseur|previous job|past job|first job|bert|ner|resume parser|t4)\b/.test(s)) {
-      return {
-        text: 'At <strong>Connoisseur Infotech / RChilli Inc.</strong> (Oct 2021 – Nov 2022, Mohali), Surjit modernized legacy Regex/Bi-LSTM resume parsing to Transformers, led a 14-person team on a 5,000+ NER dataset, fine-tuned BERT lifting accuracy from <strong>71% &rarr; 94.6%</strong>, and moved CPU inference to <strong>NVIDIA T4 GPUs</strong> via Flask (<strong>40% lower latency</strong>).',
-        speech: 'At RChilli, Surjit replaced legacy resume parsing with custom BERT models, lifting accuracy from 71 to 94.6 percent, and migrated inference to NVIDIA T4 GPUs for 40 percent lower latency.',
-        cites: [getDoc('rchilli'), getDoc('resume')].filter(Boolean)
-      };
-    }
-    if (/\b(bjs|current job|current company|working now|where does he work|where do you work)\b/.test(s)) {
-      return {
-        text: 'Surjit works at <strong>BJS Home Delivery</strong> (Jan 2023 – Present, Mohali, hybrid) as <strong>AI Platform Engineer &amp; Senior Backend Engineer</strong>. He built the Enterprise AI Platform (300+ users, vLLM + ChromaDB), a custom OAuth2/OIDC IdP (600+ users), AMT Concrete &amp; Scaler (K8s appliance on Azure Marketplace), and the Notify FastAPI+Kafka service (120k+ msgs/day).',
-        speech: 'Surjit currently works at BJS Home Delivery as an AI Platform Engineer and Senior Backend Engineer, leading their self-hosted LLM platform, custom identity provider, Kubernetes appliance, and Kafka notification service.',
-        cites: [getDoc('bjs'), getDoc('proj-ai'), getDoc('proj-k8s')].filter(Boolean)
       };
     }
     if (/\b(how many (companies|jobs|employers|organizations|organisations|places)|number of (companies|jobs)|which companies|list (his |the )?companies)\b/.test(s)) {
@@ -1127,39 +1272,87 @@
         cites: [getDoc('bjs'), getDoc('rchilli'), getDoc('resume')].filter(Boolean)
       };
     }
+    if (/\b(book|books|bookshelf|reading|read anything|recommend)\b/.test(s)) {
+      return {
+        text: 'On Surjit&rsquo;s bookshelf: <strong>Designing Data-Intensive Applications</strong>, <strong>Staff Engineer</strong>, <strong>Building Microservices</strong>, <strong>System Design Interview</strong>, and <strong>Clean Code</strong>.',
+        speech: 'Surjit recommends Designing Data-Intensive Applications, Staff Engineer by Will Larson, Building Microservices, System Design Interview, and Clean Code.',
+        cites: [getDoc('books')].filter(Boolean)
+      };
+    }
+    if (/\b(education|degree|college|university|mca|bca|study|studied|graduation|graduated|school)\b/.test(s)) {
+      return {
+        text: '<strong>MCA (Machine Learning)</strong> &mdash; Chandigarh University, Punjab (2019&ndash;2021).<br><strong>BCA</strong> &mdash; Chandigarh Group of Colleges, Punjab (2016&ndash;2019).',
+        speech: 'Surjit holds a Master of Computer Applications specializing in Machine Learning from Chandigarh University, and a Bachelor of Computer Applications from Chandigarh Group of Colleges.',
+        cites: [getDoc('education'), getDoc('resume')].filter(Boolean)
+      };
+    }
+    if (/\b(email|contact|hire|hiring|reach|linkedin|location|remote|hybrid|delhi|gurugram|noida|bengaluru|bangalore|mohali|relocate|availability|open to|looking for)\b/.test(s)) {
+      return {
+        text: 'Open to <strong>AI Infrastructure, LLM Platform, AI Systems Engineer</strong> &amp; <strong>Senior Python Backend</strong> roles.<br><strong>Email:</strong> singhsurjit7@outlook.com &middot; Hybrid (Delhi NCR) or Remote (Bengaluru / Anywhere)',
+        speech: 'Surjit is open to AI Infrastructure, LLM Platform, and Senior Python Backend roles. You can email him at singhsurjit7 at outlook dot com. He prefers hybrid in Delhi NCR, or remote from anywhere.',
+        cites: [getDoc('contact'), getDoc('resume')].filter(Boolean)
+      };
+    }
+    if (/\b(resume|cv|pdf|download)\b/.test(s)) {
+      return {
+        text: 'View Surjit&rsquo;s full interactive resume or download the PDF directly on the <strong>Resume</strong> page.',
+        speech: 'You can view Surjit\'s full resume or download the PDF directly from the Resume page.',
+        cites: [getDoc('resume')].filter(Boolean)
+      };
+    }
+    if (/\b(lead|leader|leadership|team|mentor|junior|manage|managed)\b/.test(s)) {
+      return {
+        text: 'At <strong>BJS Home Delivery</strong>, Surjit leads <strong>4 junior engineers</strong>. Earlier at <strong>RChilli</strong>, he coordinated a <strong>14-person</strong> team to curate a 5,000+ NER dataset.',
+        speech: 'At BJS Home Delivery, Surjit leads a team of four junior engineers. Earlier at RChilli, he coordinated a fourteen-person team to curate a five-thousand-sample NER dataset.',
+        cites: [getDoc('bjs'), getDoc('rchilli')].filter(Boolean)
+      };
+    }
+    if (/\b(rchilli|connoisseur|previous job|past job|first job|bert|ner|resume parser|t4)\b/.test(s)) {
+      return {
+        text: 'At <strong>Connoisseur Infotech / RChilli Inc.</strong> (Oct 2021 &ndash; Nov 2022), Surjit modernized resume parsing to BERT (<strong>71% &rarr; 94.6%</strong> accuracy) and moved inference to <strong>NVIDIA T4 GPUs</strong> via Flask (<strong>&minus;40% latency</strong>).',
+        speech: 'At RChilli, Surjit replaced legacy resume parsing with custom BERT models, lifting accuracy from 71 to 94.6 percent, and migrated inference to NVIDIA T4 GPUs for 40 percent lower latency.',
+        cites: [getDoc('rchilli'), getDoc('resume')].filter(Boolean)
+      };
+    }
+    if (/\b(bjs|current job|current company|working now|where does he work|where do you work)\b/.test(s)) {
+      return {
+        text: 'Currently at <strong>BJS Home Delivery</strong> (Jan 2023 &ndash; Present, Mohali, hybrid) as <strong>AI Platform &amp; Senior Backend Engineer</strong> &mdash; leading their vLLM AI platform (300+ users), OAuth2/OIDC IdP (600+ users), K8s Marketplace appliance, and Kafka Notify service (120k+ msgs/day).',
+        speech: 'Surjit currently works at BJS Home Delivery as an AI Platform Engineer and Senior Backend Engineer, leading their self-hosted LLM platform, custom identity provider, Kubernetes appliance, and Kafka notification service.',
+        cites: [getDoc('bjs'), getDoc('proj-ai'), getDoc('proj-k8s')].filter(Boolean)
+      };
+    }
     if (/\b(experience|years|career|companies|background|history)\b/.test(s)) {
       return {
-        text: '<strong>5+ years of production experience:</strong><br>1. <strong>BJS Home Delivery</strong> (Jan 2023 – Present) &mdash; AI Platform &amp; Senior Backend Engineer (vLLM, FastAPI, K8s, Kafka, OAuth2 IdP, leads 4 engineers).<br>2. <strong>Connoisseur Infotech / RChilli</strong> (Oct 2021 – Nov 2022) &mdash; Software Engineer (ML) (BERT/NER 71%&rarr;94.6%, T4 GPU migration, &minus;40% latency).',
-        speech: 'Surjit has over five years of experience. He is currently an AI Platform and Senior Backend Engineer at BJS Home Delivery, and previously worked as an ML Software Engineer at RChilli.',
+        text: '<strong>5+ years across 2 companies:</strong><br>1. <strong>BJS Home Delivery</strong> (Jan 2023 &ndash; Present) &mdash; AI Platform &amp; Senior Backend Engineer<br>2. <strong>Connoisseur Infotech / RChilli</strong> (Oct 2021 &ndash; Nov 2022) &mdash; Software Engineer (ML)',
+        speech: 'Surjit has over five years of experience across two companies: currently at BJS Home Delivery, and previously at RChilli.',
         cites: [getDoc('bjs'), getDoc('rchilli'), getDoc('resume')].filter(Boolean)
       };
     }
     if (/\b(stack|skill|skills|tech|technologies|language|languages|tools|framework|frameworks)\b/.test(s)) {
       return {
-        text: '<strong>AI &amp; LLM:</strong> vLLM, PyTorch, LangChain, Ollama, Hugging Face, BERT/NER, Agentic RAG, ChromaDB.<br><strong>Backend:</strong> Python, FastAPI, Django, Flask, gRPC, Protobuf, Celery.<br><strong>Cloud &amp; K8s:</strong> Kubernetes, Azure VMSS, H200/T4 GPUs, ArgoCD, KEDA, Docker, Helm.<br><strong>Security &amp; Data:</strong> OAuth2/OIDC, PKCE, RS256 JWT, Vault, PostgreSQL, Redis, Kafka, Cilium (eBPF).',
+        text: '<strong>AI/LLM:</strong> vLLM, PyTorch, LangChain, Hugging Face, BERT, RAG, ChromaDB.<br><strong>Backend &amp; Infra:</strong> Python, FastAPI, Django, Kafka, Kubernetes, ArgoCD, KEDA, H200/T4 GPUs, PostgreSQL, Redis, OAuth2/OIDC.',
         speech: 'Surjit\'s core stack is Python, FastAPI, Django, PyTorch, and vLLM on bare-metal H200 GPUs, plus Kubernetes, ArgoCD, KEDA, PostgreSQL, Redis, Kafka, and OAuth2 zero-trust security.',
         cites: [getDoc('skills'), getDoc('resume')].filter(Boolean)
       };
     }
     if (/\b(all projects|projects|what does (he|surjit) build|what (did|has) (he|surjit) (build|built)|portfolio|github|open source|repos)\b/.test(s)) {
       return {
-        text: '<strong>Core systems built by Surjit:</strong><br>&bull; <strong>Enterprise AI Platform</strong> &mdash; vLLM + RAG serving 300+ users (200k+ daily fleet requests, &minus;27% OpEx).<br>&bull; <strong>AMT Concrete &amp; Scaler</strong> &mdash; Zero-touch K8s appliance on Azure Marketplace.<br>&bull; <strong>Enterprise Identity Platform</strong> (OSS) &mdash; OAuth2/OIDC IdP for 600+ users.<br>&bull; <strong>Notify</strong> &mdash; FastAPI + Kafka + Protobuf (120k+ msgs/day).<br>&bull; <strong>K8s Zero-Trust Architecture</strong> (OSS) &mdash; Cilium eBPF, NetworkPolicies, TLS PKI.',
+        text: '<strong>Key systems:</strong> <strong>Enterprise AI Platform</strong> (vLLM + RAG, 300+ users), <strong>AMT Concrete &amp; Scaler</strong> (Azure Marketplace K8s appliance), <strong>Enterprise Identity Platform</strong> (OSS OAuth2 IdP, 600+ users), <strong>Notify</strong> (Kafka + Protobuf, 120k+/day), and <strong>K8s Zero-Trust</strong> (Cilium eBPF).',
         speech: 'Surjit built the Enterprise AI Platform on vLLM, the AMT Concrete and Scaler Kubernetes appliance on Azure Marketplace, an open-source OAuth2 Identity Provider, a Kafka notification service, and a Kubernetes zero-trust guide.',
         cites: [getDoc('proj-ai'), getDoc('proj-k8s'), getDoc('proj-idp'), getDoc('proj-notify')].filter(Boolean)
       };
     }
     if (/\b(blog|blogs|post|posts|article|articles|write|writing|engineering log)\b/.test(s)) {
       var posts = KB.filter(function (d) { return d.id.indexOf('post-') === 0; });
-      var listHtml = posts.slice(0, 5).map(function (p) { return '&bull; <a href="' + p.url + '">' + escapeHtml(p.title) + '</a>'; }).join('<br>');
       return {
-        text: 'Surjit writes deep dives in the <strong>Engineering Log</strong> (' + posts.length + ' published notes):<br>' + listHtml,
+        text: 'Surjit writes deep dives in the <strong>Engineering Log</strong> (' + posts.length + ' notes) covering Qwen 27B on Dual H200s, a 2027 AI Application stack, Request Flow, Load Balancers, Caching, and gRPC.',
         speech: 'Surjit publishes deep dives in his Engineering Log covering Qwen 27B on dual H200s, building a 2027 AI application with React, FastAPI, PostgreSQL and vLLM, request flow, load balancers, caching, and gRPC.',
         cites: posts.slice(0, 3)
       };
     }
     if (/\b(metric|metrics|numbers|impact|scale|ttft|latency|opex|200k|how fast|benchmark|performance)\b/.test(s) || (/\b(vllm|h200)\b/.test(s) && !/\b(qwen|blog|post|dual)\b/.test(s))) {
       return {
-        text: '<strong>Key production numbers:</strong><br>&bull; <strong>200k+ / day</strong> self-hosted LLM requests on a private H200 vLLM fleet (zero egress)<br>&bull; <strong>20 ms TTFT</strong> with chunked prefill &amp; prefix caching<br>&bull; <strong>8.0s &rarr; 3.5s</strong> P99 RAG latency (56% faster)<br>&bull; <strong>&minus;27% OpEx</strong> via KEDA autoscaling &amp; right-sized GPUs<br>&bull; <strong>120k+ / day</strong> event-driven Kafka + FastAPI messages',
+        text: '<strong>200k+ / day</strong> LLM requests on a private H200 vLLM fleet &middot; <strong>20 ms TTFT</strong> (chunked prefill + prefix cache) &middot; <strong>8.0s &rarr; 3.5s</strong> P99 RAG latency &middot; <strong>&minus;27% OpEx</strong> &middot; <strong>120k+ / day</strong> Kafka messages.',
         speech: 'Surjit runs a private H200 vLLM fleet handling over 200 thousand daily requests with 20 millisecond time to first token, P99 RAG latency cut from 8 to 3.5 seconds, and 27 percent lower cloud AI cost.',
         cites: [getDoc('metrics'), getDoc('post-2'), getDoc('proj-ai')].filter(Boolean)
       };
@@ -1170,87 +1363,31 @@
   function retrieve(query, topK) {
     var baseTokens = tokenize(query);
     var expanded = baseTokens.slice();
-    baseTokens.forEach(function (tok) {
-      if (SYNONYMS[tok]) expanded = expanded.concat(SYNONYMS[tok]);
-    });
+    baseTokens.forEach(function (tok) { if (SYNONYMS[tok]) expanded = expanded.concat(SYNONYMS[tok]); });
     if (!expanded.length) return [];
-
     var qLow = query.toLowerCase();
     var scored = KB.map(function (doc) {
-      var hayTitle = doc.title.toLowerCase();
-      var hayKey = (doc.keywords || '').toLowerCase();
-      var hayText = doc.text.toLowerCase();
-      var score = 0;
-
-      if (qLow.length > 4 && (hayTitle.indexOf(qLow) !== -1 || hayText.indexOf(qLow) !== -1)) {
-        score += 10;
-      }
+      var ht = doc.title.toLowerCase(), hk = (doc.keywords || '').toLowerCase(), hx = doc.text.toLowerCase();
+      var score = (qLow.length > 4 && (ht.indexOf(qLow) !== -1 || hx.indexOf(qLow) !== -1)) ? 10 : 0;
       baseTokens.forEach(function (tok) {
-        if (hasWord(hayTitle, tok)) score += 6;
-        if (hasWord(hayKey, tok)) score += 4;
-        if (hasWord(hayText, tok)) score += 2.2;
+        if (hasWord(ht, tok)) score += 6;
+        if (hasWord(hk, tok)) score += 4;
+        if (hasWord(hx, tok)) score += 2.2;
       });
       expanded.forEach(function (tok) {
         if (baseTokens.indexOf(tok) === -1) {
-          if (hasWord(hayTitle, tok)) score += 2;
-          if (hasWord(hayKey, tok)) score += 1.4;
-          if (hasWord(hayText, tok)) score += 0.9;
+          if (hasWord(ht, tok)) score += 2;
+          if (hasWord(hk, tok)) score += 1.4;
+          if (hasWord(hx, tok)) score += 0.9;
         }
       });
       return { doc: doc, score: score };
     });
-
     scored.sort(function (a, b) { return b.score - a.score; });
     return scored.filter(function (s) { return s.score >= 2.2; }).slice(0, topK || 3).map(function (h) { return h.doc; });
   }
 
-  function escapeHtml(s) {
-    return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  }
-
-  function renderCites(docs) {
-    if (!docs || !docs.length) return '';
-    return '<div class="ask-cites">' + docs.map(function (d) {
-      var ext = /^https?:/.test(d.url);
-      return '<a class="ask-cite" href="' + d.url + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + escapeHtml(d.title.length > 30 ? d.title.slice(0, 28) + '\u2026' : d.title) + (ext ? ' \u2197' : ' \u2192') + '</a>';
-    }).join('') + '</div>';
-  }
-
-  function addMessage(role, html, meta, speakableText) {
-    var wrap = document.createElement('div');
-    wrap.className = 'ask-msg ' + role;
-    var bubble = document.createElement('div');
-    bubble.className = 'ask-bubble';
-    bubble.innerHTML = html;
-    wrap.appendChild(bubble);
-    if (meta || (role === 'bot' && hasSpeech && speakableText)) {
-      var row = document.createElement('div');
-      row.className = 'ask-meta-row';
-      if (meta) {
-        var m = document.createElement('span');
-        m.className = 'ask-meta';
-        m.style.padding = '0';
-        m.textContent = meta;
-        row.appendChild(m);
-      }
-      if (role === 'bot' && hasSpeech && speakableText) {
-        var sb = document.createElement('button');
-        sb.type = 'button';
-        sb.className = 'ask-speak-btn';
-        sb.textContent = '\u25b6 Listen';
-        sb.addEventListener('click', function () { speakText(sb.getAttribute('data-speech') || speakableText, sb); });
-        sb.setAttribute('data-speech', speakableText);
-        row.appendChild(sb);
-        bubble._speakBtn = sb;
-      }
-      wrap.appendChild(row);
-    }
-    messagesEl.appendChild(wrap);
-    messagesEl.scrollTop = messagesEl.scrollHeight;
-    return bubble;
-  }
-
-  // Opt-in WebGPU LLM engine state
+  // Opt-in WebGPU Qwen2.5-0.5B
   var engine = null;
   var llmLoading = false;
   var MODEL_ID = 'Qwen2.5-0.5B-Instruct-q4f16_1-MLC';
@@ -1258,17 +1395,19 @@
   async function loadWebGPUModel() {
     if (engine || llmLoading) return;
     if (!('gpu' in navigator)) {
-      llmText.innerHTML = 'No <strong>WebGPU</strong> in this browser &mdash; staying on instant Local RAG.';
-      loadBtn.textContent = 'Unavailable';
+      statusNote.textContent = 'No WebGPU in this browser — staying on instant Local RAG.';
+      statusNote.hidden = false;
+      loadBtn.textContent = 'No WebGPU';
       loadBtn.disabled = true;
       return;
     }
     llmLoading = true;
     loadBtn.disabled = true;
-    loadBtn.textContent = 'Loading...';
+    loadBtn.textContent = 'Loading…';
     progressWrap.hidden = false;
-    statusDot.classList.add('loading');
-    modeLbl.textContent = 'LOADING QWEN2.5-0.5B · WEBGPU';
+    progressFill.style.width = '4%';
+    statusNote.hidden = true;
+    setStatus('thinking', 'LOADING QWEN2.5-0.5B · WEBGPU');
     llmText.textContent = 'Downloading & caching Qwen2.5-0.5B (~380 MB)...';
 
     try {
@@ -1277,61 +1416,72 @@
         initProgressCallback: function (report) {
           var pct = Math.round((report.progress || 0) * 100);
           progressFill.style.width = Math.max(4, pct) + '%';
-          if (report.text) {
-            llmText.textContent = report.text.length > 52 ? report.text.slice(0, 50) + '...' : report.text;
-          }
+          if (report.text) llmText.textContent = report.text.length > 58 ? report.text.slice(0, 56) + '...' : report.text;
         }
       });
       progressFill.style.width = '100%';
-      setTimeout(function () { progressWrap.hidden = true; }, 700);
-      statusDot.classList.remove('loading');
+      setTimeout(function () { if (!kokoroLoading) progressWrap.hidden = true; }, 700);
       baseModeText = 'QWEN2.5-0.5B \u00b7 WEBGPU \u00b7 ON-DEVICE';
-      modeLbl.textContent = baseModeText;
-      llmText.innerHTML = '<strong>Qwen2.5-0.5B</strong> ready &mdash; running 100% locally in your browser.';
       loadBtn.textContent = 'WebGPU Active';
       loadBtn.classList.add('ready');
+      statusNote.textContent = 'Qwen2.5-0.5B ready on-device (verified facts bypass hallucination)';
+      statusNote.hidden = false;
     } catch (err) {
-      statusDot.classList.remove('loading');
       progressWrap.hidden = true;
-      baseModeText = 'LOCAL RAG \u00b7 0ms \u00b7 GROUNDED';
-      modeLbl.textContent = baseModeText;
-      llmText.innerHTML = 'WebGPU load skipped &mdash; using instant Local RAG.';
+      baseModeText = 'READY \u00b7 LOCAL RAG \u00b7 VERIFIED';
+      statusNote.textContent = 'WebGPU load skipped — using instant Local RAG.';
+      statusNote.hidden = false;
       loadBtn.textContent = 'Retry WebGPU';
       loadBtn.disabled = false;
       engine = null;
     } finally {
       llmLoading = false;
+      setStatus('idle', baseModeText);
     }
   }
-
   loadBtn.addEventListener('click', loadWebGPUModel);
 
+  function showReply(q, html, speechText, cites, badgeText) {
+    userEcho.textContent = q;
+    userEcho.hidden = false;
+    replyText.innerHTML = html;
+    replyCites.innerHTML = renderCites(cites || []);
+    replyBadge.textContent = badgeText;
+    lastSpeakText = speechText || '';
+    lastAudioUrl = '';
+    listenBtn.hidden = !lastSpeakText;
+    listenBtn.classList.remove('speaking');
+    listenBtn.textContent = '\u25b6 Listen';
+    if (voiceEnabled && lastSpeakText) speakText(lastSpeakText);
+  }
+
   async function answerQuestion(q) {
-    var cleanQ = q.trim();
+    var cleanQ = (q || '').trim();
     if (!cleanQ) return;
     stopSpeaking();
-    addMessage('user', escapeHtml(cleanQ));
     input.value = '';
     sendBtn.disabled = true;
+    sBlinkStart = performance.now();
 
     var t0 = performance.now();
     var direct = matchDirectIntent(cleanQ);
     var docs = direct && direct.cites && direct.cites.length ? direct.cites : retrieve(cleanQ, 3);
 
-    // Always return verified exact facts directly (prevents 0.5B LLM from hallucinating counts like "5 companies")
+    // Always return verified exact facts directly (prevents 0.5B LLM from hallucinating counts)
     if (direct) {
       var dElapsed = Math.max(1, Math.round(performance.now() - t0));
-      var dHtml = direct.text + renderCites(direct.cites);
-      var dBubble = addMessage('bot', dHtml, 'verified fact · ' + dElapsed + 'ms · ' + direct.cites.length + ' sources', direct.speech);
-      if (voiceEnabled && dBubble && dBubble._speakBtn) {
-        speakText(direct.speech, dBubble._speakBtn);
-      }
+      showReply(cleanQ, direct.text, direct.speech, direct.cites, 'verified fact \u00b7 ' + dElapsed + 'ms \u00b7 ' + direct.cites.length + ' sources');
       sendBtn.disabled = false;
       return;
     }
 
     if (engine) {
-      var bubble = addMessage('bot', 'Thinking on WebGPU&hellip;', 'qwen2.5-0.5b · webgpu · streaming');
+      userEcho.textContent = cleanQ;
+      userEcho.hidden = false;
+      replyCites.innerHTML = '';
+      listenBtn.hidden = true;
+      replyText.innerHTML = 'Thinking&hellip;';
+      setStatus('thinking', 'THINKING \u00b7 QWEN2.5-0.5B WEBGPU');
       var groundBlock = docs.length
         ? docs.map(function (d, i) { return '[' + (i + 1) + '] ' + d.title + ': ' + d.text; }).join('\n')
         : 'Only answer questions about Surjit Singh\'s public portfolio: 2 companies (BJS Home Delivery Jan 2023-Present, Connoisseur Infotech/RChilli Oct 2021-Nov 2022), 5+ years experience, vLLM/H200/FastAPI/K8s, MCA Chandigarh University, Mohali, singhsurjit7@outlook.com.';
@@ -1341,101 +1491,78 @@
           temperature: 0.1,
           max_tokens: 180,
           messages: [
-            {
-              role: 'system',
-              content: 'You are Surjit AI, answering questions about Surjit Singh strictly from CONTEXT. Never invent facts, salaries, phone numbers, or exact GPU counts. If CONTEXT does not answer the question, say you only know Surjit\'s public portfolio. Keep it to 2-3 clear sentences.\n\nCONTEXT:\n' + groundBlock
-            },
+            { role: 'system', content: 'You are Surjit AI. Answer strictly from CONTEXT. Never invent numbers, counts, salaries, or phone numbers. If CONTEXT lacks the answer, say you only know Surjit\'s public portfolio. Keep it to 2-3 clear sentences.\n\nCONTEXT:\n' + groundBlock },
             { role: 'user', content: cleanQ }
           ]
         });
         var reply = '';
         for await (var chunk of stream) {
-          var delta = (chunk.choices && chunk.choices[0] && chunk.choices[0].delta && chunk.choices[0].delta.content) || '';
-          reply += delta;
-          bubble.innerHTML = escapeHtml(reply).replace(/\n/g, '<br>');
-          messagesEl.scrollTop = messagesEl.scrollHeight;
+          reply += (chunk.choices && chunk.choices[0] && chunk.choices[0].delta && chunk.choices[0].delta.content) || '';
+          replyText.innerHTML = escapeHtml(reply).replace(/\n/g, '<br>');
         }
-        var finalText = reply.trim() || (direct ? direct.speech : (docs[0] ? docs[0].text : 'Ask me about Surjit\'s work, stack, projects, or contact details.'));
-        bubble.innerHTML = escapeHtml(finalText).replace(/\n/g, '<br>') + renderCites(docs);
-        var metaEl = bubble.parentNode.querySelector('.ask-meta');
-        if (metaEl) metaEl.textContent = 'qwen2.5-0.5b · webgpu · ' + Math.round(performance.now() - t0) + 'ms · ' + docs.length + ' sources';
-        if (hasSpeech) {
-          var rowEl = bubble.parentNode.querySelector('.ask-meta-row');
-          if (rowEl) {
-            var sbtn = document.createElement('button');
-            sbtn.type = 'button';
-            sbtn.className = 'ask-speak-btn';
-            sbtn.textContent = '\u25b6 Listen';
-            sbtn.setAttribute('data-speech', finalText);
-            sbtn.addEventListener('click', function () { speakText(finalText, sbtn); });
-            rowEl.appendChild(sbtn);
-            if (voiceEnabled) speakText(finalText, sbtn);
-          }
-        }
+        var finalText = reply.trim() || (docs[0] ? docs[0].text : 'Ask me about Surjit\'s work, stack, projects, or contact details.');
+        showReply(cleanQ, escapeHtml(finalText).replace(/\n/g, '<br>'), finalText, docs, 'qwen2.5-0.5b \u00b7 webgpu \u00b7 ' + Math.round(performance.now() - t0) + 'ms');
       } catch (e) {
-        bubble.innerHTML = (direct ? direct.text : (docs[0] ? escapeHtml(docs[0].text) : 'Ask me about Surjit\'s work, stack, projects, or contact details.')) + renderCites(docs);
+        var fb = docs[0] ? docs[0].text : 'Ask me about Surjit\'s work, stack, projects, or contact details.';
+        showReply(cleanQ, escapeHtml(fb), fb, docs, 'local rag fallback');
       }
+      setStatus('idle', baseModeText);
       sendBtn.disabled = false;
       return;
     }
 
-    // Instant Grounded Local RAG / Direct Intent synthesis
     var elapsed = Math.max(1, Math.round(performance.now() - t0));
-    var html, speechOut, metaText;
-    if (direct) {
-      html = direct.text + renderCites(direct.cites);
-      speechOut = direct.speech;
-      metaText = 'local rag · ' + elapsed + 'ms · ' + direct.cites.length + ' sources';
-    } else if (docs.length) {
-      speechOut = docs[0].text;
-      html = '<strong>' + escapeHtml(docs[0].title) + '</strong><br>' + escapeHtml(docs[0].text) + renderCites(docs);
-      metaText = 'local rag · ' + elapsed + 'ms · ' + docs.length + ' sources';
+    if (docs.length) {
+      showReply(cleanQ, '<strong>' + escapeHtml(docs[0].title) + '</strong><br>' + escapeHtml(docs[0].text), docs[0].text, docs, 'local rag \u00b7 ' + elapsed + 'ms \u00b7 ' + docs.length + ' sources');
     } else {
-      html = 'I only have facts from Surjit&rsquo;s public portfolio. Try asking about his <strong>experience</strong>, <strong>vLLM &amp; H200 work</strong>, <strong>projects</strong>, <strong>tech stack</strong>, <strong>education</strong>, <strong>books</strong>, or <strong>contact info</strong>.';
-      speechOut = 'I only know facts from Surjit\'s public portfolio. Try asking about his experience, projects, tech stack, or how to contact him.';
-      metaText = 'local rag · out of scope';
-    }
-    var botBubble = addMessage('bot', html, metaText, speechOut);
-    if (voiceEnabled && botBubble && botBubble._speakBtn) {
-      speakText(speechOut, botBubble._speakBtn);
+      showReply(cleanQ, 'I only know facts from Surjit&rsquo;s public portfolio. Try asking about his <strong>experience</strong>, <strong>companies</strong>, <strong>vLLM &amp; H200 work</strong>, <strong>projects</strong>, <strong>stack</strong>, <strong>education</strong>, or <strong>contact info</strong>.', 'I only know facts from Surjit\'s public portfolio. Try asking about his experience, projects, tech stack, or how to contact him.', [], 'local rag \u00b7 out of scope');
     }
     sendBtn.disabled = false;
   }
 
-  function openDrawer(prefill) {
+  function openStage(prefill) {
     hideNudge(true);
-    drawer.hidden = false;
-    fab.classList.add('is-open');
+    stage.hidden = false;
+    document.body.classList.add('ask-stage-open');
     fab.setAttribute('aria-expanded', 'true');
-    setTimeout(function () { input.focus(); }, 20);
+    if (!stageRAF) stageRAF = requestAnimationFrame(renderStageAvatar);
+    setTimeout(function () { input.focus(); }, 60);
     if (prefill) answerQuestion(prefill);
+
+    // Automatically download & warm models sequentially when stage opens (no click required)
+    if (!autoWarmStarted) {
+      autoWarmStarted = true;
+      (async function () {
+        await ensureKokoro();
+        var hasGPU = await hasRealWebGPU();
+        if (hasGPU && !engine && !llmLoading) {
+          await loadWebGPUModel();
+        }
+      })();
+    }
   }
-  function closeDrawer() {
+  function closeStage() {
     stopSpeaking();
-    drawer.hidden = true;
-    fab.classList.remove('is-open');
+    stage.hidden = true;
+    document.body.classList.remove('ask-stage-open');
     fab.setAttribute('aria-expanded', 'false');
+    if (stageRAF) { cancelAnimationFrame(stageRAF); stageRAF = null; }
   }
 
-  fab.addEventListener('click', function () {
-    drawer.hidden ? openDrawer() : closeDrawer();
-  });
-  closeBtn.addEventListener('click', closeDrawer);
+  fab.addEventListener('click', function () { openStage(); });
+  closeBtn.addEventListener('click', closeStage);
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     answerQuestion(input.value);
   });
-  messagesEl.addEventListener('click', function (e) {
+  startersEl.addEventListener('click', function (e) {
     var chip = e.target.closest('.ask-chip');
-    if (chip && chip.getAttribute('data-q')) {
-      answerQuestion(chip.getAttribute('data-q'));
-    }
+    if (chip && chip.getAttribute('data-q')) answerQuestion(chip.getAttribute('data-q'));
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !drawer.hidden) closeDrawer();
+    if (e.key === 'Escape' && !stage.hidden) closeStage();
   });
 
-  // Expose hook so Cmd+K command palette can open Ask Surjit directly
-  window.openAskSurjit = openDrawer;
+  window.openAskSurjit = openStage;
 })();
 </script>
