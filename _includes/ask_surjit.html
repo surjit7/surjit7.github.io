@@ -677,11 +677,15 @@
     .ask-fab { right: 14px; bottom: 14px; width: 62px; height: 62px; }
     .ask-fab svg { width: 44px; height: 44px; }
     .ask-nudge { right: 14px; bottom: 86px; font-size: 0.75rem; }
-    .ask-stage-top { padding: 14px 16px; flex-wrap: wrap; }
+    .ask-stage-top { padding: 12px 14px; flex-wrap: wrap; gap: 8px; }
     .ask-voice-select { display: none; }
     .ask-stage-close kbd { display: none; }
-    .ask-stage-dock { padding: 10px 14px 20px; }
-    .ask-reply-text { font-size: 0.96rem; max-height: 32vh; }
+    .ask-stage-center { padding: 4px 14px 10px; gap: 6px; }
+    .ask-stage-canvas { width: min(210px, 56vw); }
+    .ask-stage-dock { padding: 8px 12px max(18px, env(safe-area-inset-bottom)); }
+    .ask-dock-chips { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+    .ask-chip { flex-shrink: 0; }
+    .ask-reply-text { font-size: 0.94rem; max-height: 28vh; }
   }
 </style>
 
@@ -938,8 +942,18 @@
   if (nudgeBtn) nudgeBtn.addEventListener('click', function () { hideNudge(true); openStage(); });
   if (nudgeClose) nudgeClose.addEventListener('click', function () { hideNudge(true); });
 
-  // Voice Output: Kokoro-82M Neural TTS (WebGPU fp32 / WASM q8 fallback, auto-enabled)
-  var voiceEnabled = true;
+  // Mobile detection: mobile browsers (especially iOS Safari) kill tabs when loading 300-700MB WebGPU/WASM models
+  var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') || (window.matchMedia && window.matchMedia('(max-width: 768px) and (pointer: coarse)').matches);
+
+  // Voice Output: Kokoro-82M Neural TTS (WebGPU fp32 on desktop / WASM q8 fallback; opt-in on mobile to prevent OOM crashes)
+  var voiceEnabled = !isMobile;
+  if (isMobile && voiceToggle) {
+    voiceToggle.classList.remove('active');
+    voiceToggle.setAttribute('aria-pressed', 'false');
+    voiceToggle.title = 'Auto-speak replies with Kokoro-82M (off on mobile to save memory)';
+    if (voiceIconOff) voiceIconOff.style.display = '';
+    if (voiceIconOn) voiceIconOn.style.display = 'none';
+  }
   var activeAudio = null;
   var kokoroTTS = null;
   var kokoroLoading = false;
@@ -974,6 +988,9 @@
     if (activeAudio) {
       try { activeAudio.pause(); activeAudio.currentTime = 0; } catch (e) {}
       activeAudio = null;
+    }
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
     }
     if (listenBtn) {
       listenBtn.classList.remove('speaking');
@@ -1015,7 +1032,7 @@
     kokoroPromise = (async function () {
       try {
         var mod = await import('https://esm.run/kokoro-js');
-        var useGPU = await hasRealWebGPU();
+        var useGPU = !isMobile && (await hasRealWebGPU());
         if (useGPU) {
           try {
             llmText.textContent = 'Loading Kokoro-82M (WebGPU fp32, cached locally)...';
@@ -1077,6 +1094,35 @@
     });
   }
 
+  function speakNative(clean, myRun) {
+    if (!('speechSynthesis' in window)) {
+      statusNote.textContent = 'Voice playback not supported in this browser.';
+      statusNote.hidden = false;
+      return;
+    }
+    var utter = new SpeechSynthesisUtterance(clean);
+    utter.rate = 1.02;
+    utter.pitch = 1.0;
+    try {
+      var voices = window.speechSynthesis.getVoices() || [];
+      var pref = voices.find(function (v) { return /^en[-_]/i.test(v.lang) && /(enhanced|premium|natural|google us|samantha|daniel|aaron)/i.test(v.name); })
+        || voices.find(function (v) { return /^en[-_]/i.test(v.lang); });
+      if (pref) utter.voice = pref;
+    } catch (e) {}
+    if (listenBtn) {
+      listenBtn.classList.add('speaking');
+      listenBtn.textContent = '\u25a0 Stop';
+    }
+    setStatus('speaking', 'SPEAKING \u00b7 OS VOICE (0 MB)');
+    utter.onend = utter.onerror = function () {
+      if (myRun === speakRunId) {
+        if (listenBtn) { listenBtn.classList.remove('speaking'); listenBtn.textContent = '\u25b6 Listen'; }
+        setStatus('idle', baseModeText);
+      }
+    };
+    window.speechSynthesis.speak(utter);
+  }
+
   async function speakText(rawText) {
     var clean = (rawText || '').replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim();
     if (clean.length > 220) {
@@ -1085,9 +1131,15 @@
       clean = lastDot > 90 ? cut.slice(0, lastDot + 1) : cut;
     }
     if (!clean) return;
-    if (activeAudio && listenBtn.classList.contains('speaking')) { stopSpeaking(); return; }
+    if (listenBtn.classList.contains('speaking')) { stopSpeaking(); return; }
     stopSpeaking();
     var myRun = speakRunId;
+
+    // On mobile: use instant zero-memory native OS voice to prevent OOM tab crashes
+    if (isMobile) {
+      speakNative(clean, myRun);
+      return;
+    }
 
     if (lastAudioUrl && rawText === lastSpeakText) {
       playBlobUrl(lastAudioUrl, myRun);
@@ -1137,7 +1189,7 @@
     voiceIconOff.style.display = voiceEnabled ? 'none' : '';
     voiceIconOn.style.display = voiceEnabled ? '' : 'none';
     if (!voiceEnabled) stopSpeaking();
-    else ensureKokoro();
+    else if (!isMobile) ensureKokoro();
   });
 
   // Voice Input: browser SpeechRecognition (optional mic button)
@@ -1529,16 +1581,21 @@
     setTimeout(function () { input.focus(); }, 60);
     if (prefill) answerQuestion(prefill);
 
-    // Automatically download & warm models sequentially when stage opens (no click required)
+    // Automatically download & warm models sequentially on desktop (skip on mobile to avoid OOM tab crashes)
     if (!autoWarmStarted) {
       autoWarmStarted = true;
-      (async function () {
-        await ensureKokoro();
-        var hasGPU = await hasRealWebGPU();
-        if (hasGPU && !engine && !llmLoading) {
-          await loadWebGPUModel();
-        }
-      })();
+      if (isMobile) {
+        statusNote.textContent = 'Mobile mode \u00b7 0 MB Local RAG + instant OS voice';
+        statusNote.hidden = false;
+      } else {
+        (async function () {
+          await ensureKokoro();
+          var hasGPU = await hasRealWebGPU();
+          if (hasGPU && !engine && !llmLoading) {
+            await loadWebGPUModel();
+          }
+        })();
+      }
     }
   }
   function closeStage() {
