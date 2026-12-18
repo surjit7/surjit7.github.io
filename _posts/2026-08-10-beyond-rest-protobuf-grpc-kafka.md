@@ -1,9 +1,14 @@
 ---
 layout: post
 title: "Scaling Internal APIs: Moving from REST to gRPC and Kafka"
-date: 2026-08-10
-categories: [System Design, Microservices, Architecture]
-tags: [gRPC, Protobuf, Kafka, REST, Engineering]
+date: 2026-08-10 10:00:00 +0530
+excerpt: "Why implicit JSON/REST contracts silently break microservice fleets—and how strict Protobuf schemas, gRPC, and Kafka decoupling replace assumptions with guarantees."
+topic: "Distributed Systems"
+format: "Architecture"
+series: "Internal APIs at Scale"
+series_order: 1
+categories: [system-design, microservices]
+tags: [grpc, protobuf, kafka, rest, architecture]
 ---
 
 Every microservice architecture starts the exact same way: a handful of services happily speaking JSON over HTTP. It feels like freedom. The internet runs on REST, the tooling is ubiquitous, and debugging is as simple as opening a browser tab. 

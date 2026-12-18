@@ -35,7 +35,7 @@ collections:
 markdown: kramdown
 kramdown:
   input: GFM
-permalink: /:categories/:year/:month/:day/:title/
+permalink: /blog/:title/
 exclude:
   - node_modules
   - vendor

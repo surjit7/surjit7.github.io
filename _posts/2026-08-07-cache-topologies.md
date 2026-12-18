@@ -2,9 +2,10 @@
 layout: post
 title: "Why Your Caching Strategy Will Fail Under Load (And How to Fix It)"
 date: 2026-08-07 10:00:00 +0530
-excerpt: "The easiest thing to do in software engineering is to wrap a database query in a cache.set(). Here is why that fails in production, and how to build a resilient, Staff-level cache topology."
+excerpt: "Wrapping a database query in cache.set() breaks under traffic spikes. Here are the failure modes—stampedes, avalanches, penetration—and resilient cache topologies."
+topic: "Distributed Systems"
+format: "Architecture"
 tags: [architecture, caching, redis, python, system-design]
-reading_time: 8
 ---
 
 The easiest thing to do in software engineering is to wrap a database query in a `cache.set()` and call it a day. In a low-traffic environment, this works perfectly. 

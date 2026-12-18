@@ -78,6 +78,11 @@
       background: #FFFFFF;
       border-color: rgba(37, 99, 235, 0.35);
       box-shadow: 0 14px 30px -18px rgba(37, 99, 235, 0.18);
+      text-decoration: none !important;
+    }
+    .blog-2026-card:hover *,
+    .blog-2026-all-link:hover {
+      text-decoration: none !important;
     }
     .blog-2026-meta {
       display: flex;
@@ -162,19 +167,34 @@
   <div class="blog-2026-inner">
     <div class="blog-2026-header">
       <div>
-        <h2 class="blog-2026-title">Latest Writing</h2>
+        <div class="blog-2026-kicker">04 // Field Notes</div>
+        <h2 class="blog-2026-title">Engineering Log</h2>
         <p class="blog-2026-subtitle">Deep dives on self-hosted LLM infrastructure, distributed systems, and backend engineering.</p>
       </div>
-      <a href="{{ '/blog/' | relative_url }}" class="blog-2026-all-link">All Articles &rarr;</a>
+      <a href="{{ '/blog/' | relative_url }}" class="blog-2026-all-link">All Entries &rarr;</a>
     </div>
 
     <div class="blog-2026-grid">
-      {% for post in site.posts limit:3 %}
+      {% assign featured_home = site.posts | where: "featured", true | first %}
+      {% assign home_posts = "" | split: "" %}
+      {% if featured_home %}
+        {% assign home_posts = home_posts | push: featured_home %}
+      {% endif %}
+      {% for p in site.posts %}
+        {% if home_posts.size < 3 %}
+          {% unless featured_home and p.url == featured_home.url %}
+            {% assign home_posts = home_posts | push: p %}
+          {% endunless %}
+        {% endif %}
+      {% endfor %}
+      {% for post in home_posts %}
         {% assign words = post.content | number_of_words %}
-        {% assign mins = words | divided_by: 200 | plus: 1 %}
+        {% assign mins = words | divided_by: 200 %}
+        {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
+        {% assign mins = post.reading_time | default: mins %}
         <a href="{{ post.url | relative_url }}" class="blog-2026-card">
           <div class="blog-2026-meta">
-            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>
+            <span>{% if post.topic %}{{ post.topic }}{% else %}{{ post.date | date: "%b %d, %Y" }}{% endif %}</span>
             <span>{{ mins }} min read</span>
           </div>
           <h3 class="blog-2026-card-title">{{ post.title }}</h3>
@@ -187,7 +207,7 @@
           </div>
           {% endif %}
           <div class="blog-2026-cta">
-            <span>Read article</span>
+            <span>Read note</span>
             <span aria-hidden="true">&rarr;</span>
           </div>
         </a>

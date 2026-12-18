@@ -2,160 +2,1370 @@
 layout: default
 ---
 
-<article class="premium-blog-post">
-  
-  <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
-    <div class="post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
-      <span>•</span>
-      <span>{{ page.reading_time }} min read</span>
-    </div>
-  </header>
+{% assign words = page.content | number_of_words %}
+{% assign mins = words | divided_by: 200 %}
+{% if mins < 1 %}{% assign mins = 1 %}{% endif %}
+{% assign mins = page.reading_time | default: mins %}
 
-  <div class="post-content">
-    <style>
-      .premium-blog-post {
-        max-width: 1000px;
-        margin: 100px auto 80px auto;
-        padding: 0 24px;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        color: #374151;
-        font-size: 1.05rem;
-        line-height: 1.7;
+<div class="elog-progress-track" aria-hidden="true">
+  <div id="elog-progress-bar" class="elog-progress-bar"></div>
+</div>
+
+<article class="elog-post-page">
+  <style>
+    /* Reading progress bar pinned under sticky header */
+    .elog-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 101;
+      background: transparent;
+      pointer-events: none;
+    }
+    .elog-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563EB, #3B82F6);
+      transition: width 0.08s linear;
+    }
+
+    .elog-post-page {
+      background: #FFFFFF;
+      padding: 40px 0 88px;
+    }
+    .elog-post-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Breadcrumb / Top Bar */
+    .elog-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .elog-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #52525B !important;
+      text-decoration: none !important;
+      padding: 6px 10px;
+      margin-left: -10px;
+      border-radius: 7px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .elog-back-link:hover {
+      color: #09090B !important;
+      background: #F4F4F5;
+    }
+    .elog-share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #3F3F46;
+      background: #FAFAFA;
+      border: 1px solid #E4E4E7;
+      border-radius: 7px;
+      padding: 6px 11px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .elog-share-btn:hover {
+      border-color: #A1A1AA;
+      background: #F4F4F5;
+      color: #09090B;
+    }
+    .elog-share-btn.copied {
+      border-color: rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.08);
+      color: #047857;
+    }
+
+    /* Article Header */
+    .elog-post-header {
+      max-width: 780px;
+      padding-bottom: 32px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid #E4E4E7;
+    }
+    .elog-post-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .elog-post-pill {
+      font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .elog-post-pill-accent {
+      background: rgba(37, 99, 235, 0.1);
+      color: #1D4ED8;
+      border: 1px solid rgba(37, 99, 235, 0.2);
+    }
+    .elog-post-pill-neutral {
+      background: #F4F4F5;
+      color: #3F3F46;
+      border: 1px solid #E4E4E7;
+    }
+    .elog-post-pill-series {
+      background: rgba(16, 185, 129, 0.08);
+      color: #047857;
+      border: 1px solid rgba(16, 185, 129, 0.22);
+    }
+    .elog-post-title {
+      font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+      font-weight: 800;
+      color: #09090B;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      margin: 0 0 16px 0;
+    }
+    .elog-post-dek {
+      font-size: 1.12rem;
+      line-height: 1.58;
+      color: #52525B;
+      margin: 0 0 22px 0;
+      max-width: 700px;
+    }
+    .elog-post-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+      font-size: 0.78rem;
+      color: #71717A;
+    }
+    .elog-post-meta-strong {
+      color: #27272A;
+      font-weight: 600;
+    }
+    .elog-post-meta-dot {
+      color: #D4D4D8;
+    }
+    .elog-post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 16px;
+    }
+    .elog-post-tag {
+      font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: #F4F4F5;
+      color: #52525B;
+    }
+    .elog-cover-figure {
+      margin: -8px 0 36px 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #E4E4E7;
+      background: #FAFAFA;
+    }
+    .elog-cover-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .elog-cover-caption {
+      padding: 10px 14px;
+      font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+      font-size: 0.7rem;
+      color: #71717A;
+      border-top: 1px solid #E4E4E7;
+      background: #FFFFFF;
+    }
+
+    /* 2-Column Reader Grid */
+    .elog-reader-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 740px) 220px;
+      gap: 56px;
+      align-items: start;
+    }
+
+    /* Mobile Collapsible ToC */
+    .elog-mobile-toc {
+      display: none;
+      margin-bottom: 28px;
+      border: 1px solid #E4E4E7;
+      border-radius: 10px;
+      background: #F8FAFC;
+      padding: 12px 16px;
+    }
+    .elog-mobile-toc summary {
+      cursor: pointer;
+      font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #27272A;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .elog-mobile-toc summary::-webkit-details-marker { display: none; }
+    .elog-mobile-toc[open] summary { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #E2E8F0; }
+
+    /* Desktop Sticky ToC Sidebar */
+    .elog-toc-aside {
+      position: sticky;
+      top: 84px;
+      border-left: 1px solid #E4E4E7;
+      padding-left: 18px;
+    }
+    .elog-toc-title {
+      font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #71717A;
+      margin: 0 0 12px 0;
+    }
+    .elog-toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      max-height: calc(100vh - 200px);
+      overflow-y: auto;
+    }
+    .elog-toc-list a {
+      display: block;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      color: #71717A !important;
+      text-decoration: none !important;
+      padding: 4px 0 4px 10px;
+      margin-left: -19px;
+      border-left: 2px solid transparent;
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+    .elog-toc-list a.toc-h3 {
+      padding-left: 22px;
+      font-size: 0.76rem;
+    }
+    .elog-toc-list a:hover {
+      color: #09090B !important;
+    }
+    .elog-toc-list a.active {
+      color: #2563EB !important;
+      border-left-color: #2563EB;
+      font-weight: 600;
+    }
+    .elog-toc-footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #F4F4F5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+      font-size: 0.7rem;
+      color: #71717A;
+    }
+    .elog-top-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: inherit;
+      color: #3F3F46;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .elog-top-btn:hover { color: #2563EB; }
+
+    /* Prose Typography */
+    .elog-prose {
+      color: #27272A;
+      font-size: 1.03rem;
+      line-height: 1.72;
+      min-width: 0;
+    }
+    .elog-prose > *:first-child { margin-top: 0; }
+    .elog-prose h1, .elog-prose h2, .elog-prose h3, .elog-prose h4 {
+      color: #09090B;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.28;
+      scroll-margin-top: 86px;
+      position: relative;
+    }
+    .elog-prose h2 {
+      font-size: 1.5rem;
+      margin: 2.3em 0 0.75em;
+      padding-bottom: 0.35em;
+      border-bottom: 1px solid #E4E4E7;
+    }
+    .elog-prose h3 {
+      font-size: 1.2rem;
+      margin: 1.85em 0 0.55em;
+    }
+    .elog-prose h4 {
+      font-size: 1.02rem;
+      margin: 1.4em 0 0.4em;
+    }
+    .elog-heading-anchor {
+      position: absolute;
+      left: -22px;
+      top: 0;
+      color: #A1A1AA !important;
+      text-decoration: none !important;
+      opacity: 0;
+      font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+      font-weight: 500;
+      font-size: 0.85em;
+      transition: opacity 0.14s ease, color 0.14s ease;
+      padding-right: 6px;
+    }
+    .elog-prose h2:hover .elog-heading-anchor,
+    .elog-prose h3:hover .elog-heading-anchor,
+    .elog-heading-anchor:focus {
+      opacity: 1;
+    }
+    .elog-heading-anchor:hover {
+      color: #2563EB !important;
+    }
+    .elog-prose p {
+      margin: 1.2em 0;
+      color: #3F3F46;
+    }
+    .elog-prose strong {
+      color: #09090B;
+      font-weight: 600;
+    }
+    .elog-prose a {
+      color: #2563EB;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(37, 99, 235, 0.25);
+      transition: border-color 0.15s ease;
+    }
+    .elog-prose a:hover {
+      border-bottom-color: #2563EB;
+    }
+    .elog-prose hr {
+      border: none;
+      border-top: 1px solid #E4E4E7;
+      margin: 2.2em 0;
+    }
+    .elog-prose ul, .elog-prose ol {
+      padding-left: 1.45em;
+      margin: 1.15em 0;
+      color: #3F3F46;
+    }
+    .elog-prose li {
+      margin-bottom: 0.48em;
+    }
+    .elog-prose li::marker {
+      color: #71717A;
+    }
+    .elog-prose img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid #E4E4E7;
+      margin: 1.5em 0;
+    }
+
+    /* Callouts & Blockquotes */
+    .elog-prose blockquote {
+      margin: 1.75em 0;
+      padding: 16px 20px;
+      border-left: 3px solid #A1A1AA;
+      border-radius: 0 10px 10px 0;
+      background: #F8FAFC;
+      color: #27272A;
+      font-style: normal;
+      font-size: 0.97rem;
+      line-height: 1.65;
+    }
+    .elog-prose blockquote p {
+      margin: 0.4em 0;
+      color: #27272A;
+    }
+    .elog-prose blockquote p:first-child { margin-top: 0; }
+    .elog-prose blockquote p:last-child { margin-bottom: 0; }
+    .elog-prose blockquote.callout-blue {
+      border-left-color: #2563EB;
+      background: rgba(37, 99, 235, 0.045);
+    }
+    .elog-prose blockquote.callout-amber {
+      border-left-color: #D97706;
+      background: rgba(245, 158, 11, 0.06);
+    }
+    .elog-prose blockquote.callout-emerald {
+      border-left-color: #059669;
+      background: rgba(16, 185, 129, 0.055);
+    }
+
+    /* Inline Code */
+    .elog-prose code {
+      font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+      font-size: 0.84em;
+      font-weight: 500;
+      background: #F4F4F5;
+      color: #0F172A;
+      padding: 0.16em 0.42em;
+      border-radius: 5px;
+      border: 1px solid #E4E4E7;
+    }
+
+    /* Enhanced Code Block Frame */
+    .elog-code-frame {
+      margin: 1.65em 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #1E293B;
+      background: #0B1120;
+      box-shadow: 0 12px 28px -18px rgba(15, 23, 42, 0.35);
+    }
+    .elog-code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 14px;
+      background: #0F172A;
+      border-bottom: 1px solid #1E293B;
+    }
+    .elog-code-lang {
+      font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94A3B8;
+    }
+    .elog-copy-btn {
+      font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #CBD5E1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 5px;
+      padding: 3px 9px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .elog-copy-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+    .elog-copy-btn.copied {
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #6EE7B7;
+      background: rgba(16, 185, 129, 0.14);
+    }
+    .elog-code-frame pre,
+    .elog-prose pre {
+      margin: 0;
+      padding: 16px 18px;
+      background: #0B1120;
+      color: #E2E8F0;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      line-height: 1.58;
+      border-radius: 10px;
+    }
+    .elog-code-frame pre {
+      border-radius: 0;
+    }
+    .elog-prose pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+      font-weight: 400;
+    }
+    .elog-prose div.highlighter-rouge {
+      margin: 1.65em 0;
+    }
+    .elog-prose div.highlighter-rouge .elog-code-frame {
+      margin: 0;
+    }
+
+    /* Tables */
+    .elog-table-wrap {
+      margin: 1.75em 0;
+      overflow-x: auto;
+      border: 1px solid #E4E4E7;
+      border-radius: 10px;
+      background: #FFFFFF;
+    }
+    .elog-prose table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+      margin: 0;
+      min-width: 520px;
+    }
+    .elog-prose th {
+      font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #52525B;
+      background: #F8FAFC;
+      padding: 11px 14px;
+      border-bottom: 1px solid #E4E4E7;
+    }
+    .elog-prose td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #F4F4F5;
+      color: #3F3F46;
+      vertical-align: top;
+    }
+    .elog-prose tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Mermaid Diagram Figure Card */
+    .elog-diagram-card {
+      margin: 2em 0;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      background: #F8FAFC;
+      overflow: hidden;
+    }
+    .elog-diagram-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      border-bottom: 1px solid #E2E8F0;
+      background: #FFFFFF;
+    }
+    .elog-diagram-label {
+      font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #64748B;
+    }
+    .elog-diagram-zoom {
+      font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #334155;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 5px;
+      padding: 3px 9px;
+      cursor: pointer;
+    }
+    .elog-diagram-zoom:hover {
+      border-color: #94A3B8;
+      color: #09090B;
+    }
+    .elog-diagram-inner {
+      padding: 20px 16px;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+    .elog-diagram-inner .mermaid {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+    .mermaid {
+      margin: 2em 0;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    /* Diagram Lightbox Modal */
+    .elog-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(9, 9, 11, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .elog-lightbox[hidden] { display: none; }
+    .elog-lightbox-card {
+      width: min(1180px, 100%);
+      max-height: 90vh;
+      background: #FFFFFF;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+    }
+    .elog-lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      border-bottom: 1px solid #E4E4E7;
+      font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #3F3F46;
+    }
+    .elog-lightbox-body {
+      padding: 24px;
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      background: #F8FAFC;
+    }
+    .elog-lightbox-body svg {
+      max-width: none !important;
+      height: auto;
+    }
+
+    /* Series Box */
+    .elog-series-box {
+      margin-top: 44px;
+      padding: 22px 24px;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      background: #F8FAFC;
+    }
+    .elog-series-box-kicker {
+      font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #047857;
+      margin-bottom: 6px;
+    }
+    .elog-series-box-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #09090B;
+      margin: 0 0 14px 0;
+    }
+    .elog-series-box-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .elog-series-box-item {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .elog-series-box-item.current {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      font-weight: 600;
+      color: #09090B;
+    }
+    .elog-series-box-item a {
+      color: #2563EB !important;
+      text-decoration: none !important;
+      font-weight: 500;
+    }
+    .elog-series-box-item a:hover,
+    .elog-related-card:hover,
+    .elog-related-card:hover *,
+    .elog-pn-link:hover,
+    .elog-pn-link:hover *,
+    .elog-back-link:hover,
+    .elog-author-btn:hover {
+      text-decoration: none !important;
+    }
+
+    /* Post Footer: Author + Related + Prev/Next */
+    .elog-post-footer {
+      max-width: 740px;
+      margin-top: 52px;
+      padding-top: 32px;
+      border-top: 1px solid #E4E4E7;
+    }
+    .elog-author-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 20px 22px;
+      border-radius: 12px;
+      background: #FAFAFA;
+      border: 1px solid #E4E4E7;
+      margin-bottom: 32px;
+    }
+    .elog-author-id {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .elog-author-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 15%;
+      border: 1px solid #E4E4E7;
+      flex-shrink: 0;
+    }
+    .elog-author-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #09090B;
+      margin: 0 0 4px 0;
+    }
+    .elog-author-bio {
+      font-size: 0.86rem;
+      color: #52525B;
+      margin: 0;
+      max-width: 460px;
+    }
+    .elog-author-links {
+      display: flex;
+      gap: 8px;
+    }
+    .elog-author-btn {
+      font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 7px;
+      border: 1px solid #E4E4E7;
+      background: #FFFFFF;
+      color: #09090B !important;
+      text-decoration: none !important;
+    }
+    .elog-author-btn:hover {
+      border-color: #A1A1AA;
+      background: #F4F4F5;
+    }
+
+    .elog-related-heading {
+      font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #71717A;
+      margin: 0 0 14px 0;
+    }
+    .elog-related-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .elog-related-card {
+      display: flex;
+      flex-direction: column;
+      padding: 18px 20px;
+      border-radius: 10px;
+      border: 1px solid #E4E4E7;
+      background: #FFFFFF;
+      text-decoration: none !important;
+      color: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .elog-related-card:hover {
+      border-color: rgba(37, 99, 235, 0.35);
+      box-shadow: 0 12px 24px -18px rgba(37, 99, 235, 0.25);
+    }
+    .elog-related-meta {
+      font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #2563EB;
+      margin-bottom: 6px;
+    }
+    .elog-related-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #09090B;
+      margin: 0 0 6px 0;
+    }
+    .elog-related-read {
+      margin-top: auto;
+      font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+      font-size: 0.7rem;
+      color: #71717A;
+    }
+
+    .elog-prevnext {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .elog-pn-link {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid #F4F4F5;
+      background: #FAFAFA;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .elog-pn-link:hover {
+      border-color: #E4E4E7;
+      background: #FFFFFF;
+    }
+    .elog-pn-link.next { text-align: right; }
+    .elog-pn-label {
+      font-family: var(--log-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #71717A;
+    }
+    .elog-pn-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #09090B;
+      line-height: 1.35;
+    }
+
+    /* Responsive */
+    @media (max-width: 1040px) {
+      .elog-reader-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
       }
-      .post-header {
-        margin-bottom: 40px;
-        border-bottom: 1px solid #E5E7EB;
-        padding-bottom: 24px;
+      .elog-toc-aside {
+        display: none;
       }
-      .post-title {
-        font-size: clamp(1.75rem, 5vw, 2.5rem);
-        font-weight: 800;
-        color: #111827;
-        line-height: 1.25;
-        letter-spacing: -0.02em;
-        margin-bottom: 12px;
+      .elog-mobile-toc {
+        display: block;
       }
-      .post-meta {
-        font-family: ui-monospace, SFMono-Regular, monospace;
-        font-size: 0.85rem;
-        color: #6B7280;
-        display: flex;
-        gap: 12px;
-        align-items: center;
-        flex-wrap: wrap;
+      .elog-post-footer {
+        max-width: 100%;
       }
-      .post-content h1, .post-content h2, .post-content h3 {
-        color: #111827;
-        font-weight: 700;
-        margin-top: 2em;
-        margin-bottom: 0.8em;
-        line-height: 1.3;
-        letter-spacing: -0.01em;
+      .elog-heading-anchor {
+        display: none;
       }
-      .post-content h1 { font-size: 1.8rem; }
-      .post-content h2 { font-size: 1.5rem; border-bottom: 1px solid #F3F4F6; padding-bottom: 0.3em; }
-      .post-content h3 { font-size: 1.25rem; }
-      .post-content p { margin-top: 1.25em; margin-bottom: 1.25em; }
-      .post-content a { color: #2563EB; text-decoration: none; font-weight: 500; }
-      .post-content a:hover { text-decoration: underline; }
-      .post-content strong { color: #111827; font-weight: 600; }
-      .post-content blockquote {
-        font-weight: 500;
-        font-style: italic;
-        color: #4B5563;
-        border-left: 4px solid #D1D5DB;
-        margin: 1.6em 0;
-        padding-left: 1em;
-        background: #F9FAFB;
-        padding: 1em;
-        border-radius: 0 8px 8px 0;
+    }
+    @media (max-width: 640px) {
+      .elog-post-page {
+        padding: 24px 0 60px;
       }
-      .post-content pre {
-        background-color: #111827;
-        color: #E5E7EB;
-        overflow-x: auto;
-        font-size: 0.85rem;
-        line-height: 1.5;
-        margin: 1.5em 0;
-        border-radius: 8px;
-        padding: 1.25em;
+      .elog-post-shell {
+        padding: 0 16px;
       }
-      .post-content code {
-        color: #111827;
-        font-weight: 600;
-        font-size: 0.85em;
-        background-color: #F3F4F6;
-        padding: 0.2em 0.4em;
-        border-radius: 4px;
-        font-family: ui-monospace, SFMono-Regular, monospace;
+      .elog-topbar {
+        margin-bottom: 20px;
       }
-      .post-content pre code {
-        background-color: transparent;
-        padding: 0;
-        font-weight: 400;
-        color: inherit;
-        font-size: inherit;
+      .elog-post-header {
+        padding-bottom: 22px;
+        margin-bottom: 24px;
       }
-      .post-content ul, .post-content ol {
-        padding-left: 1.5em;
-        margin: 1.25em 0;
+      .elog-post-dek {
+        font-size: 1rem;
       }
-      .post-content li { margin-bottom: 0.5em; }
-      .post-content table {
-        width: 100%;
+      .elog-prose {
+        font-size: 0.98rem;
+      }
+      .elog-related-grid,
+      .elog-prevnext {
+        grid-template-columns: 1fr;
+      }
+      .elog-pn-link.next {
         text-align: left;
-        margin: 2em 0;
-        font-size: 0.85rem;
-        border-collapse: collapse;
       }
-      .post-content th {
-        font-weight: 600;
-        padding: 12px;
-        border-bottom: 2px solid #D1D5DB;
-        background: #F9FAFB;
-      }
-      .post-content td {
-        padding: 12px;
-        border-bottom: 1px solid #E5E7EB;
-      }
-      
-      /* Mobile Responsiveness */
-      @media (max-width: 640px) {
-        .premium-blog-post {
-          margin-top: 80px; /* Reduce massive top gap on mobile */
-          margin-bottom: 40px;
-          padding: 0 16px;
-          font-size: 1rem; /* Smaller body text for mobile readability */
-        }
-        .post-title {
-          font-size: 1.75rem; /* Cap title size on mobile */
-          margin-bottom: 8px;
-        }
-        .post-header {
-          margin-bottom: 24px;
-          padding-bottom: 16px;
-        }
-        .post-content h2 { font-size: 1.35rem; }
-        .post-content h3 { font-size: 1.15rem; }
-        .post-content pre { padding: 1em; font-size: 0.8rem; }
-      }
-      
-      .mermaid {
-        text-align: center;
-        margin: 2em 0;
-        display: flex;
-        justify-content: center;
-      }
-    </style>
-    
-    {{ content }}
-    
+    }
+  </style>
+
+  <div class="elog-post-shell">
+    <!-- Top Breadcrumb Bar -->
+    <div class="elog-topbar">
+      <a href="{{ '/blog/' | relative_url }}" class="elog-back-link">
+        <span aria-hidden="true">&larr;</span> Engineering Log
+      </a>
+      <button type="button" id="elog-copy-url" class="elog-share-btn" aria-label="Copy article link">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span>Copy link</span>
+      </button>
+    </div>
+
+    <!-- Article Header -->
+    <header class="elog-post-header">
+      <div class="elog-post-pills">
+        {% if page.topic %}
+        <span class="elog-post-pill elog-post-pill-accent">{{ page.topic }}</span>
+        {% endif %}
+        {% if page.format %}
+        <span class="elog-post-pill elog-post-pill-neutral">{{ page.format }}</span>
+        {% endif %}
+        {% if page.series %}
+        <span class="elog-post-pill elog-post-pill-series">{{ page.series }} &middot; Part {{ page.series_order }}</span>
+        {% endif %}
+      </div>
+      <h1 class="elog-post-title">{{ page.title }}</h1>
+      {% if page.excerpt %}
+      <p class="elog-post-dek">{{ page.excerpt | strip_html }}</p>
+      {% endif %}
+      <div class="elog-post-meta">
+        <span class="elog-post-meta-strong">Surjit Singh</span>
+        <span class="elog-post-meta-dot">&bull;</span>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
+        <span class="elog-post-meta-dot">&bull;</span>
+        <span>{{ mins }} min read</span>
+        <span class="elog-post-meta-dot">&bull;</span>
+        <span>{{ words }} words</span>
+      </div>
+      {% if page.tags.size > 0 %}
+      <div class="elog-post-tags">
+        {% for tag in page.tags %}
+        <span class="elog-post-tag">#{{ tag }}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </header>
+
+    {% if page.image %}
+    <figure class="elog-cover-figure">
+      <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}" loading="eager">
+      {% if page.image_caption %}
+      <figcaption class="elog-cover-caption">{{ page.image_caption }}</figcaption>
+      {% endif %}
+    </figure>
+    {% endif %}
+
+    <!-- Mobile Collapsible ToC -->
+    <details id="elog-mobile-toc" class="elog-mobile-toc" hidden>
+      <summary>
+        <span>On this page</span>
+        <span aria-hidden="true">&#9662;</span>
+      </summary>
+      <ul id="elog-mobile-toc-list" class="elog-toc-list" style="margin-left:0;"></ul>
+    </details>
+
+    <!-- 2-Column Content & Sticky ToC -->
+    <div class="elog-reader-grid">
+      <div id="elog-prose" class="elog-prose">
+        {{ content }}
+
+        {% if page.series %}
+          {% assign series_posts = site.posts | where: "series", page.series | sort: "series_order" %}
+          <section class="elog-series-box" aria-label="Article series">
+            <div class="elog-series-box-kicker">Series &middot; {{ series_posts.size }} Parts</div>
+            <h2 class="elog-series-box-title" style="border:none;margin:0 0 12px;padding:0;font-size:1.05rem;">{{ page.series }}</h2>
+            <ol class="elog-series-box-list">
+              {% for sp in series_posts %}
+                <li class="elog-series-box-item{% if sp.url == page.url %} current{% endif %}">
+                  <span style="font-family:var(--log-mono, monospace);font-size:0.74rem;color:#71717A;flex-shrink:0;">0{{ forloop.index }}</span>
+                  {% if sp.url == page.url %}
+                    <span>{{ sp.title }} <span style="font-family:var(--log-mono, monospace);font-size:0.68rem;color:#71717A;font-weight:500;">(reading now)</span></span>
+                  {% else %}
+                    <a href="{{ sp.url | relative_url }}">{{ sp.title }}</a>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ol>
+          </section>
+        {% endif %}
+      </div>
+
+      <aside id="elog-toc-aside" class="elog-toc-aside" aria-label="Table of contents" hidden>
+        <h2 class="elog-toc-title">On this page</h2>
+        <ul id="elog-toc-list" class="elog-toc-list"></ul>
+        <div class="elog-toc-footer">
+          <span id="elog-read-pct">0% read</span>
+          <button type="button" id="elog-back-top" class="elog-top-btn">&uarr; Top</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Footer: Author + Related + Prev/Next -->
+    <footer class="elog-post-footer">
+      <div class="elog-author-card">
+        <div class="elog-author-id">
+          <img src="{{ '/assets/images/profile.jpg' | relative_url }}" alt="Surjit Singh" class="elog-author-avatar" width="46" height="46" loading="lazy">
+          <div>
+            <p class="elog-author-name">Written by Surjit Singh</p>
+            <p class="elog-author-bio">AI Infrastructure &amp; Senior Python Backend Engineer building self-hosted LLM platforms, Kubernetes GPU systems, and distributed backends.</p>
+          </div>
+        </div>
+        <div class="elog-author-links">
+          <a href="{{ '/projects/' | relative_url }}" class="elog-author-btn">Projects</a>
+          <a href="{{ '/feed.xml' | relative_url }}" class="elog-author-btn">RSS</a>
+        </div>
+      </div>
+
+      {% assign related_count = 0 %}
+      {% capture related_html %}
+        {% for candidate in site.posts %}
+          {% if candidate.url != page.url and related_count < 2 %}
+            {% assign match = false %}
+            {% if page.topic and candidate.topic == page.topic %}
+              {% assign match = true %}
+            {% endif %}
+            {% unless match %}
+              {% for tag in page.tags %}
+                {% if candidate.tags contains tag %}
+                  {% assign match = true %}
+                  {% break %}
+                {% endif %}
+              {% endfor %}
+            {% endunless %}
+            {% if match %}
+              {% assign rw = candidate.content | number_of_words %}
+              {% assign rm = rw | divided_by: 200 %}
+              {% if rm < 1 %}{% assign rm = 1 %}{% endif %}
+              {% assign rm = candidate.reading_time | default: rm %}
+              <a href="{{ candidate.url | relative_url }}" class="elog-related-card">
+                <span class="elog-related-meta">{{ candidate.topic | default: "Engineering" }}</span>
+                <span class="elog-related-title">{{ candidate.title }}</span>
+                <span class="elog-related-read">{{ rm }} min read &rarr;</span>
+              </a>
+              {% assign related_count = related_count | plus: 1 %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      {% endcapture %}
+
+      {% if related_count > 0 %}
+        <div class="elog-related-heading">Continue Reading</div>
+        <div class="elog-related-grid">
+          {{ related_html }}
+        </div>
+      {% endif %}
+
+      {% if page.previous or page.next %}
+        <nav class="elog-prevnext" aria-label="Adjacent posts">
+          {% if page.previous %}
+            <a href="{{ page.previous.url | relative_url }}" class="elog-pn-link">
+              <span class="elog-pn-label">&larr; Previous Note</span>
+              <span class="elog-pn-title">{{ page.previous.title }}</span>
+            </a>
+          {% else %}
+            <div></div>
+          {% endif %}
+          {% if page.next %}
+            <a href="{{ page.next.url | relative_url }}" class="elog-pn-link next">
+              <span class="elog-pn-label">Next Note &rarr;</span>
+              <span class="elog-pn-title">{{ page.next.title }}</span>
+            </a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    </footer>
   </div>
 </article>
 
+<!-- Diagram Zoom Lightbox -->
+<div id="elog-lightbox" class="elog-lightbox" hidden role="dialog" aria-modal="true" aria-label="Expanded diagram view">
+  <div class="elog-lightbox-card">
+    <div class="elog-lightbox-bar">
+      <span>ARCHITECTURE DIAGRAM</span>
+      <button type="button" id="elog-lightbox-close" class="elog-share-btn" style="padding:4px 10px;">Close ESC</button>
+    </div>
+    <div id="elog-lightbox-body" class="elog-lightbox-body"></div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var prose = document.getElementById('elog-prose');
+    if (!prose) return;
+
+    // 1. Progress bar anchored directly beneath sticky header
+    var header = document.querySelector('.site-header');
+    var track = document.querySelector('.elog-progress-track');
+    var bar = document.getElementById('elog-progress-bar');
+    var pctEl = document.getElementById('elog-read-pct');
+
+    function syncProgressOffset() {
+      if (track && header) {
+        track.style.top = header.offsetHeight + 'px';
+      }
+    }
+    function updateProgress() {
+      var rect = prose.getBoundingClientRect();
+      var start = window.scrollY + rect.top - 120;
+      var total = Math.max(prose.offsetHeight - window.innerHeight * 0.6, 1);
+      var pct = Math.min(100, Math.max(0, ((window.scrollY - start) / total) * 100));
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      if (pctEl) pctEl.textContent = Math.round(pct) + '% read';
+    }
+    syncProgressOffset();
+    updateProgress();
+    window.addEventListener('resize', syncProgressOffset);
+    window.addEventListener('scroll', updateProgress, { passive: true });
+
+    // 2. Copy link button
+    var copyUrlBtn = document.getElementById('elog-copy-url');
+    if (copyUrlBtn) {
+      copyUrlBtn.addEventListener('click', function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(window.location.href);
+        copyUrlBtn.classList.add('copied');
+        copyUrlBtn.querySelector('span').textContent = 'Copied!';
+        setTimeout(function () {
+          copyUrlBtn.classList.remove('copied');
+          copyUrlBtn.querySelector('span').textContent = 'Copy link';
+        }, 1600);
+      });
+    }
+
+    // 3. Auto-generate Table of Contents & Heading Anchors
+    var headings = Array.prototype.slice.call(prose.querySelectorAll('h2, h3')).filter(function (h) {
+      return !h.closest('.elog-series-box');
+    });
+    var tocAside = document.getElementById('elog-toc-aside');
+    var tocList = document.getElementById('elog-toc-list');
+    var mobileToc = document.getElementById('elog-mobile-toc');
+    var mobileList = document.getElementById('elog-mobile-toc-list');
+
+    if (headings.length >= 2 && tocList) {
+      var tocLinks = [];
+      headings.forEach(function (h, idx) {
+        if (!h.id) {
+          h.id = h.textContent.toLowerCase().trim()
+            .replace(/[^a-z0-9\s-]/g, '')
+            .replace(/\s+/g, '-') || ('section-' + (idx + 1));
+        }
+
+        // Heading anchor link
+        var anchor = document.createElement('a');
+        anchor.className = 'elog-heading-anchor';
+        anchor.href = '#' + h.id;
+        anchor.setAttribute('aria-label', 'Copy link to section');
+        anchor.textContent = '#';
+        anchor.addEventListener('click', function () {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(window.location.origin + window.location.pathname + '#' + h.id);
+          }
+        });
+        h.insertBefore(anchor, h.firstChild);
+
+        var label = h.textContent.replace(/^#\s*/, '').trim();
+        var liD = document.createElement('li');
+        var aD = document.createElement('a');
+        aD.href = '#' + h.id;
+        aD.textContent = label;
+        if (h.tagName === 'H3') aD.className = 'toc-h3';
+        liD.appendChild(aD);
+        tocList.appendChild(liD);
+        tocLinks.push({ id: h.id, el: aD });
+
+        if (mobileList) {
+          var liM = document.createElement('li');
+          var aM = document.createElement('a');
+          aM.href = '#' + h.id;
+          aM.textContent = label;
+          aM.style.marginLeft = '0';
+          aM.style.borderLeft = 'none';
+          if (h.tagName === 'H3') aM.style.paddingLeft = '16px';
+          aM.addEventListener('click', function () { mobileToc.open = false; });
+          liM.appendChild(aM);
+          mobileList.appendChild(liM);
+        }
+      });
+
+      if (tocAside) tocAside.hidden = false;
+      if (mobileToc) mobileToc.hidden = false;
+
+      // Active section tracking via IntersectionObserver
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              tocLinks.forEach(function (item) {
+                item.el.classList.toggle('active', item.id === entry.target.id);
+              });
+            }
+          });
+        }, { rootMargin: '-80px 0px -70% 0px', threshold: 0 });
+        headings.forEach(function (h) { obs.observe(h); });
+      }
+    }
+
+    var backTop = document.getElementById('elog-back-top');
+    if (backTop) {
+      backTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    // 4. Semantic callout styling for blockquotes
+    prose.querySelectorAll('blockquote').forEach(function (bq) {
+      var txt = bq.textContent.toLowerCase();
+      if (txt.indexOf('core principle') !== -1 || txt.indexOf('key takeaway') !== -1 || txt.indexOf('engineering philosophy') !== -1) {
+        bq.classList.add('callout-blue');
+      } else if (txt.indexOf('staff insight') !== -1 || txt.indexOf('warning') !== -1 || txt.indexOf('gotcha') !== -1 || txt.indexOf('trap') !== -1) {
+        bq.classList.add('callout-amber');
+      } else if (txt.indexOf('tip') !== -1 || txt.indexOf('best practice') !== -1) {
+        bq.classList.add('callout-emerald');
+      }
+    });
+
+    // 5. Wrap tables for clean horizontal scrolling
+    prose.querySelectorAll('table').forEach(function (tbl) {
+      if (tbl.parentElement && tbl.parentElement.classList.contains('elog-table-wrap')) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'elog-table-wrap';
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+    });
+
+    // 6. Enhance code blocks with language badge & copy button
+    prose.querySelectorAll('pre').forEach(function (pre) {
+      if (pre.closest('.mermaid') || pre.closest('.elog-code-frame')) return;
+      var codeEl = pre.querySelector('code');
+      var container = pre.closest('.highlighter-rouge') || pre;
+
+      var lang = 'CODE';
+      var classSources = ((container.className || '') + ' ' + (codeEl ? codeEl.className : '')).toLowerCase();
+      var m = classSources.match(/language-([a-z0-9_+-]+)/);
+      if (m && m[1]) {
+        lang = m[1] === 'plaintext' ? 'TEXT' : m[1].toUpperCase();
+      }
+
+      var frame = document.createElement('div');
+      frame.className = 'elog-code-frame';
+      var topBar = document.createElement('div');
+      topBar.className = 'elog-code-bar';
+      var langSpan = document.createElement('span');
+      langSpan.className = 'elog-code-lang';
+      langSpan.textContent = lang;
+      var copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'elog-copy-btn';
+      copyBtn.textContent = 'Copy';
+      copyBtn.addEventListener('click', function () {
+        var text = codeEl ? codeEl.innerText : pre.innerText;
+        if (navigator.clipboard) navigator.clipboard.writeText(text);
+        copyBtn.classList.add('copied');
+        copyBtn.textContent = 'Copied';
+        setTimeout(function () {
+          copyBtn.classList.remove('copied');
+          copyBtn.textContent = 'Copy';
+        }, 1500);
+      });
+
+      topBar.appendChild(langSpan);
+      topBar.appendChild(copyBtn);
+
+      if (container !== pre && container.classList.contains('highlighter-rouge')) {
+        var highlightDiv = container.querySelector('.highlight') || pre;
+        container.insertBefore(frame, highlightDiv);
+        frame.appendChild(topBar);
+        frame.appendChild(highlightDiv);
+      } else {
+        pre.parentNode.insertBefore(frame, pre);
+        frame.appendChild(topBar);
+        frame.appendChild(pre);
+      }
+    });
+
+    // 7. Wrap Mermaid diagrams in styled figure cards with zoom lightbox
+    var lightbox = document.getElementById('elog-lightbox');
+    var lightboxBody = document.getElementById('elog-lightbox-body');
+    var lightboxClose = document.getElementById('elog-lightbox-close');
+
+    function closeLightbox() {
+      if (lightbox) lightbox.hidden = true;
+    }
+    if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+    if (lightbox) {
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && lightbox && !lightbox.hidden) closeLightbox();
+    });
+
+    prose.querySelectorAll('.mermaid').forEach(function (diagram) {
+      if (diagram.closest('.elog-diagram-card')) return;
+      var card = document.createElement('figure');
+      card.className = 'elog-diagram-card';
+      var dbar = document.createElement('div');
+      dbar.className = 'elog-diagram-bar';
+      var dlabel = document.createElement('span');
+      dlabel.className = 'elog-diagram-label';
+      dlabel.textContent = 'Architecture Diagram';
+      var dzoom = document.createElement('button');
+      dzoom.type = 'button';
+      dzoom.className = 'elog-diagram-zoom';
+      dzoom.textContent = 'Expand';
+      dzoom.addEventListener('click', function () {
+        if (!lightbox || !lightboxBody) return;
+        var svg = diagram.querySelector('svg');
+        lightboxBody.innerHTML = svg ? svg.outerHTML : diagram.innerHTML;
+        lightbox.hidden = false;
+      });
+      var dinner = document.createElement('div');
+      dinner.className = 'elog-diagram-inner';
+
+      dbar.appendChild(dlabel);
+      dbar.appendChild(dzoom);
+      diagram.parentNode.insertBefore(card, diagram);
+      card.appendChild(dbar);
+      card.appendChild(dinner);
+      dinner.appendChild(diagram);
+    });
+  })();
+</script>
+
 <script type="module">
   import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    themeVariables: {
+      fontFamily: 'Inter, -apple-system, sans-serif',
+      primaryColor: '#EFF6FF',
+      primaryTextColor: '#0F172A',
+      primaryBorderColor: '#93C5FD',
+      lineColor: '#64748B',
+      secondaryColor: '#F8FAFC',
+      tertiaryColor: '#FFFFFF'
+    }
+  });
 </script>
