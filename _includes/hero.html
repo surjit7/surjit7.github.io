@@ -303,11 +303,29 @@
       }
       .hero-2026-metrics {
         grid-template-columns: 1fr;
-        gap: 12px;
+        gap: 10px;
         text-align: left;
+      }
+      .hero-2026-metric {
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+      }
+      .hero-2026-metric-val {
+        font-size: 1.7rem;
       }
     }
     @media (max-width: 480px) {
+      .hero-2026-title {
+        font-size: clamp(1.85rem, 8.2vw, 2.25rem);
+        line-height: 1.1;
+      }
+      .hero-2026-eyebrow {
+        font-size: 0.7rem;
+        padding: 5px 10px;
+      }
+      .hero-2026-subtitle {
+        font-size: 0.96rem;
+      }
       .hero-2026-ctas {
         flex-direction: column;
         width: 100%;
@@ -315,6 +333,9 @@
       .btn-arch {
         width: 100%;
         justify-content: center;
+      }
+      .hero-2026-email-link {
+        padding: 10px 12px;
       }
     }
   </style>
@@ -330,7 +351,7 @@
 
         <h1 class="hero-2026-title">
           AI Engineer &amp;<br/>
-          <span class="hero-2026-title-accent">Senior Python Backend Engineer</span>
+          <span class="hero-2026-title-accent">Senior Backend Engineer</span>
         </h1>
 
         <p class="hero-2026-subtitle">
@@ -1245,17 +1266,17 @@
       <div class="hero-2026-metric">
         <div class="hero-2026-metric-val">200k+ / day</div>
         <div class="hero-2026-metric-lbl">Self-Hosted LLM Requests</div>
-        <div class="hero-2026-metric-sub">Private H200 fleet · vLLM · zero egress</div>
+        <div class="hero-2026-metric-sub">Private H200 fleet · vLLM · agents &amp; batch</div>
       </div>
       <div class="hero-2026-metric">
-        <div class="hero-2026-metric-val">20 ms TTFT</div>
+        <div class="hero-2026-metric-val">~20 ms TTFT</div>
         <div class="hero-2026-metric-lbl">Time to First Token (vLLM)</div>
-        <div class="hero-2026-metric-sub">Prefix cache · <span style="white-space:nowrap;">P99 RAG 8s &rarr; 3.5s</span></div>
+        <div class="hero-2026-metric-sub">Prefix cache · <span style="white-space:nowrap;">P99 RAG 8.0s &rarr; 3.5s</span></div>
       </div>
       <div class="hero-2026-metric">
         <div class="hero-2026-metric-val">&minus;27% OpEx</div>
-        <div class="hero-2026-metric-lbl">Cloud Cost Reduction</div>
-        <div class="hero-2026-metric-sub">KEDA autoscaling · right-sized GPUs</div>
+        <div class="hero-2026-metric-lbl">AI Cloud Cost Reduction</div>
+        <div class="hero-2026-metric-sub">Bare-metal H200 vs. APIs · KEDA scaling</div>
       </div>
     </div>
 

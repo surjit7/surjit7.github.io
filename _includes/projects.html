@@ -73,6 +73,8 @@
       padding: 28px;
       display: flex;
       flex-direction: column;
+      min-width: 0;
+      overflow-wrap: break-word;
       transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
     .proj-2026-card:hover {
@@ -302,12 +304,12 @@
           <span class="proj-2026-badge flagship">Flagship Architecture</span>
         </div>
         <h3 class="proj-2026-name">Enterprise AI Platform</h3>
-        <p class="proj-2026-desc">Self-hosted conversational AI and RAG platform serving 300+ internal employees on bare-metal GPUs via vLLM, ChromaDB vector retrieval, reusable agent workflows, and department-level RBAC.</p>
+        <p class="proj-2026-desc">Self-hosted conversational AI and RAG platform serving 300+ internal employees on bare-metal H200 GPUs via vLLM, ChromaDB vector retrieval, reusable agent workflows, and department-level RBAC.</p>
 
         <div class="proj-2026-section-lbl">Engineering Highlights</div>
         <ul class="proj-2026-points">
-          <li>Bare-metal vLLM inference serving 15k-token RAG context pipelines, cutting P99 latency from 8.0s to 3.5s</li>
-          <li>Reduced cloud AI OpEx by 27% versus external frontier API consumption</li>
+          <li>200k+ daily LLM requests (agents &amp; batch) with ~20 ms TTFT via prefix caching and P99 RAG cut from 8.0s to 3.5s</li>
+          <li>Reduced AI OpEx by 27% vs. external frontier APIs via bare-metal H200 hosting and KEDA right-sizing</li>
           <li>Agentic workflow engine with reusable prompt libraries and tool execution</li>
           <li>Multi-tenant isolation enforcing department-scoped RBAC via OAuth2</li>
         </ul>

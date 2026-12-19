@@ -1,8 +1,8 @@
 {
   "profile": {
     "name": "Surjit Singh",
-    "title": "AI Platform Engineer & Senior Backend Engineer",
-    "summary": "AI/ML Platform and Python Backend Engineer with 5 years of experience specializing in high-performance distributed systems, Kubernetes infrastructure, and production LLM deployments. Proven track record of architecting scalable identity providers, event-driven microservices, and bare-metal GPU clusters that drastically reduce inference latency and cloud costs. Strong focus on zero-trust security, resilient messaging, and agentic AI architectures.",
+    "title": "AI Engineer & Senior Backend Engineer",
+    "summary": "AI Engineer and Senior Python Backend Engineer with 5+ years of experience building self-hosted LLM platforms, Kubernetes infrastructure, and distributed microservices. Cut P99 RAG latency by 56% (8.0s to 3.5s) and AI OpEx by 27% on bare-metal H200 GPUs, built a custom OAuth2/OIDC IdP for 600+ employees, and shipped a zero-touch Kubernetes appliance to Azure Marketplace.",
     "location": "Mohali, India",
     "email": "singhsurjit7@outlook.com",
     "linkedin": "https://www.linkedin.com/in/surjitsingh7",
@@ -12,18 +12,18 @@
   "experience": [
     {
       "company": "BJS Home Delivery",
-      "role": "AI Platform Engineer & Senior Backend Engineer",
+      "role": "AI Engineer & Senior Backend Engineer",
       "duration": "Jan 2023 – Present",
-      "location": "Mohali, India",
+      "location": "Mohali, India (Hybrid)",
       "achievements": [
-        "Enterprise AI Platform: Architected a FastAPI and LangChain platform serving 300+ employees with department-level RBAC for identity-gated AI agents; powered inference via bare-metal vLLM and ChromaDB, optimizing 15k-token context pipelines to slash P99 latency from 8.0s to 3.5s and reduce OpEx by 27%.",
-        "Enterprise Identity Platform (IdP): Built a custom Python IdP (OAuth2, PKCE, TOTP) for 600+ employees; engineered a stateless authentication mesh using asymmetric JWTs (public-key) with 15-minute TTLs, enabling zero-network-hop token verification alongside secure Redis-backed session revocation.",
-        "AMT Concrete & Scaler: Engineered a zero-touch Kubernetes appliance for the Azure Marketplace; automated bare-metal cluster bootstrapping, dynamic node enrollment via KEDA, and human-free Vault auto-unsealing, delivering enterprise deployments without managed K8s dependencies.",
-        "Notify: Developed an event-driven Python FastAPI notification service utilizing Kafka consumers, Protocol Buffers, and idempotent processing for guaranteed delivery of 120k+ daily emails and messages across multi-channel APIs.",
-        "Enterprise AI Integration: Engineered lightweight completion API hooks connected to UI/bot buttons within legacy apps, automating critical workflows (such as delivery price predictions) and empowering Customer Service and Delivery Hub teams to execute backend operations and query knowledge bases instantly.",
-        "Technical Leadership: Directed a team of 4 junior engineers, overseeing sprint execution, enforcing code quality standards, and mentoring the team on modern Python architecture and system design best practices."
+        "Enterprise AI Platform: Architected a FastAPI and LangChain platform serving 300+ employees with department-level RBAC; powered 200k+ daily LLM requests (agents & batch) on bare-metal H200 GPUs via vLLM and ChromaDB, achieving ~20 ms TTFT with prefix caching, cutting P99 RAG latency from 8.0s to 3.5s (56%), and reducing AI OpEx by 27% vs. external APIs via KEDA right-sizing.",
+        "Enterprise Identity Platform (IdP): Built a custom Python/Django IdP (OAuth2, OIDC, PKCE, JIT TOTP 2FA) for 600+ employees; engineered stateless auth using asymmetric RS256 JWTs via JWKS (15-min TTLs) for zero-network-hop verification with Redis-backed session revocation.",
+        "AMT Concrete & Scaler: Shipped a zero-touch Kubernetes appliance on Azure Marketplace; automated bare-metal/VMSS cluster bootstrapping, ArgoCD GitOps delivery, KEDA autoscaling, and human-free HashiCorp Vault auto-unsealing without managed K8s dependencies.",
+        "Notify: Built an event-driven FastAPI notification service using Kafka consumers, Protocol Buffers, and idempotent retries for guaranteed delivery of 120k+ daily emails and messages across multi-channel APIs.",
+        "Enterprise AI Integration: Embedded lightweight completion API hooks into legacy apps (including delivery price predictions), letting Customer Service and Delivery Hub teams trigger backend actions and query internal knowledge bases directly.",
+        "Technical Leadership: Led a team of 4 junior engineers across sprint execution, code reviews, and distributed-systems architecture mentorship."
       ],
-      "techStack": ["FastAPI", "LangChain", "vLLM", "ChromaDB", "Kafka", "Protocol Buffers", "Kubernetes", "KEDA", "Vault", "OAuth2", "PKCE", "Redis"]
+      "techStack": ["FastAPI", "Django", "LangChain", "vLLM", "H200 GPUs", "ChromaDB", "Kafka", "Protobuf", "Kubernetes", "ArgoCD", "KEDA", "Vault", "OAuth2 / OIDC", "RS256 JWT", "Redis"]
     },
     {
       "company": "Connoisseur Infotech Pvt. Ltd. (RChilli Inc.)",
@@ -31,35 +31,51 @@
       "duration": "Oct 2021 – Nov 2022",
       "location": "Mohali, India",
       "achievements": [
-        "Spearheaded the modernization of the core resume parsing engine, replacing legacy rules-based Regex and Bi-LSTM models with state-of-the-art Transformer architectures.",
-        "Orchestrated a 14-person cross-functional team to curate a proprietary, high-quality annotation dataset of 5,000+ complex edge cases for Named Entity Recognition (NER).",
-        "Trained and fine-tuned custom BERT models on the proprietary dataset, surging extraction accuracy for highly variable fields from 71% to a production-ready 94.6%.",
-        "Engineered the inference migration from CPU-bound pipelines to NVIDIA T4 GPUs, achieving a 40% reduction in serving latency while increasing model parameter count.",
-        "Deployed the optimized NLP models via REST APIs utilizing Flask, enabling high-throughput ingestion for downstream enterprise clients."
+        "Modernized the core resume-parsing engine, replacing legacy Regex and Bi-LSTM pipelines with Transformer architectures.",
+        "Coordinated a 14-person cross-functional team to curate a proprietary 5,000+ edge-case Named Entity Recognition (NER) dataset.",
+        "Fine-tuned custom BERT models on the curated dataset, lifting extraction accuracy on highly variable fields from 71% to 94.6%.",
+        "Migrated inference from CPU-bound pipelines to NVIDIA T4 GPUs via Flask REST APIs, cutting serving latency by 40% while scaling model capacity."
       ],
       "techStack": ["Python", "PyTorch", "BERT", "Hugging Face", "NVIDIA T4", "Flask"]
+    }
+  ],
+  "publishedWork": [
+    {
+      "name": "AMT Concrete & AMT Scaler (Azure Marketplace)",
+      "description": "Published zero-touch Kubernetes platform appliance and VMSS autoscaler with ArgoCD, Vault auto-unseal, and KEDA.",
+      "url": "https://marketplace.microsoft.com/en-us/product/bjsallmyitlimited1759407982389.bjs-ml?tab=overview"
+    },
+    {
+      "name": "enterprise-identity-platform (GitHub)",
+      "description": "Open-source OAuth 2.0 / OIDC Identity Provider with PKCE, RS256 JWTs, multi-tenant RBAC, and JIT TOTP 2FA.",
+      "url": "https://github.com/surjit7/enterprise-identity-platform"
+    },
+    {
+      "name": "k8s-zero-trust-architecture (GitHub)",
+      "description": "Reference architecture for Cilium eBPF L4 routing, default-deny NetworkPolicies, TLS/PKI Ingress, and ArgoCD GitOps.",
+      "url": "https://github.com/surjit7/k8s-zero-trust-architecture"
     }
   ],
   "skills": {
     "Backend & Distributed Systems": {
       "title": "Backend & Distributed Systems",
-      "tags": ["Python", "FastAPI", "Flask", "Django", "Kafka", "Protocol Buffers (Protobuf)", "Redis"]
+      "tags": ["Python", "FastAPI", "Django", "Flask", "gRPC", "Celery", "Kafka", "RabbitMQ", "Protocol Buffers (Protobuf)", "Redis"]
     },
     "AI/ML & NLP": {
       "title": "AI/ML & NLP",
-      "tags": ["PyTorch", "Hugging Face", "BERT", "vLLM", "Ollama", "LangChain", "Agentic RAG", "ChromaDB", "Model Fine-tuning"]
+      "tags": ["vLLM", "PyTorch", "Hugging Face", "BERT / NER", "Ollama", "LangChain", "Agentic RAG", "ChromaDB", "Model Fine-tuning"]
     },
     "Infrastructure & Cloud": {
       "title": "Infrastructure & Cloud",
-      "tags": ["Kubernetes", "Docker", "Helm", "Azure VMs", "Bare-Metal GPU Provisioning (H200, T4)", "Linux", "Bash", "Git"]
+      "tags": ["Kubernetes", "Docker", "Helm", "ArgoCD", "KEDA", "Azure VMs / VMSS", "Bare-Metal GPUs (H200, T4)", "Cilium (eBPF)", "NGINX Ingress", "Linux", "Bash"]
     },
     "Security & Identity": {
       "title": "Security & Identity",
-      "tags": ["OAuth 2.0", "OpenID Connect (OIDC)", "PKCE", "JWT", "TOTP 2FA", "Role-Based Access Control (RBAC)"]
+      "tags": ["OAuth 2.0", "OpenID Connect (OIDC)", "PKCE", "RS256 JWT / JWKS", "WebAuthn", "TOTP 2FA", "RBAC", "HashiCorp Vault", "TLS / PKI"]
     },
-    "Databases": {
-      "title": "Databases",
-      "tags": ["PostgreSQL", "MySQL", "Redis", "ChromaDB"]
+    "Databases & Observability": {
+      "title": "Databases & Observability",
+      "tags": ["PostgreSQL", "MySQL", "MongoDB", "Redis", "ChromaDB", "Prometheus", "Git / CI-CD"]
     }
   },
   "education": [
