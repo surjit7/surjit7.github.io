@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Surjit Singh | AI/ML & Senior Python Backend Engineer | LLM Platform Expert"
+title: "Surjit Singh | AI Platform & Senior Backend Engineer"
 ---
 
 {% include hero.html %}

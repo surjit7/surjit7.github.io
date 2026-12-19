@@ -6,7 +6,7 @@
       color: #1E293B;
     }
     .resume-clean-container {
-      max-width: 860px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -214,7 +214,37 @@
         font-size: 0.96rem;
       }
     }
+    .secret-phone-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      line-height: inherit;
+      vertical-align: baseline;
+      border-radius: 2px;
+      transition: color 0.15s ease;
+    }
+    .secret-phone-btn:hover {
+      color: #2563EB;
+    }
+    .secret-phone-btn:focus-visible {
+      outline: 2px solid #2563EB;
+      outline-offset: 2px;
+    }
+    .resume-print-secret {
+      display: none;
+    }
+    .resume-print-secret.visible {
+      display: inline-flex;
+    }
     @media print {
+      @page {
+        size: letter;
+        margin: 0.4in 0.42in;
+      }
       .site-header, .footer-2026, .resume-clean-actions, .skip-link {
         display: none !important;
       }
@@ -225,34 +255,104 @@
         max-width: 100% !important;
         padding: 0 !important;
       }
+      .resume-clean-header {
+        padding-bottom: 14px !important;
+        margin-bottom: 18px !important;
+      }
+      .resume-clean-name {
+        font-size: 23pt !important;
+        margin-bottom: 4px !important;
+      }
+      .resume-clean-role {
+        font-size: 10.2pt !important;
+        margin-bottom: 3px !important;
+      }
+      .resume-clean-loc {
+        font-size: 9.2pt !important;
+        margin-bottom: 8px !important;
+      }
+      .resume-clean-links {
+        margin-bottom: 0 !important;
+        font-size: 8.8pt !important;
+        gap: 12px !important;
+      }
+      .resume-clean-section {
+        margin-bottom: 16px !important;
+      }
+      .resume-clean-h2 {
+        font-size: 10.2pt !important;
+        margin-bottom: 8px !important;
+        padding-bottom: 4px !important;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+      .resume-clean-summary {
+        font-size: 9.1pt !important;
+        line-height: 1.42 !important;
+        margin-bottom: 0 !important;
+      }
+      .resume-clean-job {
+        margin-bottom: 12px !important;
+        padding-bottom: 10px !important;
+      }
+      .resume-clean-job-title {
+        font-size: 10.2pt !important;
+      }
+      .resume-clean-job-date,
+      .resume-clean-job-company {
+        font-size: 8.8pt !important;
+      }
+      .resume-clean-job-company {
+        margin-bottom: 6px !important;
+      }
+      .resume-clean-list li {
+        font-size: 8.9pt !important;
+        line-height: 1.38 !important;
+        margin-bottom: 4.5px !important;
+      }
+      .resume-clean-skill-group {
+        font-size: 8.9pt !important;
+        line-height: 1.4 !important;
+        margin-bottom: 4px !important;
+      }
+      .resume-clean-edu {
+        margin-bottom: 8px !important;
+      }
+      .resume-clean-edu h3 {
+        font-size: 9.6pt !important;
+        margin-bottom: 1px !important;
+      }
+      .resume-clean-edu p {
+        font-size: 8.8pt !important;
+      }
     }
   </style>
 
   <div class="resume-clean-container">
     <div class="resume-clean-header">
       <h1 class="resume-clean-name">Surjit Singh</h1>
-      <p class="resume-clean-role">AI Platform Engineer &amp; Senior Backend Engineer</p>
-      <p class="resume-clean-loc">Mohali, India</p>
-      <div class="resume-clean-links">
+      <p class="resume-clean-role">AI Platform &amp; Senior Backend Engineer</p>
+      <p class="resume-clean-loc">Mohali<button type="button" id="secret-phone-btn" class="secret-phone-btn" aria-label="Toggle phone number" title="">,</button> India</p>
+      <div class="resume-clean-links" id="resume-clean-links">
         <a href="mailto:singhsurjit7@outlook.com">singhsurjit7@outlook.com</a>
         <a href="https://github.com/surjit7" target="_blank" rel="noopener">github.com/surjit7</a>
         <a href="https://www.linkedin.com/in/surjitsingh7" target="_blank" rel="noopener">linkedin.com/in/surjitsingh7</a>
         <a href="https://surjit7.github.io" target="_blank" rel="noopener">surjit7.github.io</a>
       </div>
       <div class="resume-clean-actions">
-        <a href="{{ '/resume.pdf' | relative_url }}" class="resume-clean-btn primary" download>Download PDF</a>
-        <button type="button" class="resume-clean-btn" onclick="window.print()">Print / Save PDF</button>
+        <a href="{{ '/resume.pdf' | relative_url }}" class="resume-clean-btn primary" id="download-pdf-btn" download>Download PDF</a>
         <button type="button" class="resume-clean-btn" id="copy-email-btn" data-email="singhsurjit7@outlook.com">
           Copy Email
           <span id="copy-email-feedback" class="copy-feedback" aria-live="polite">Copied</span>
         </button>
+        <button type="button" class="resume-clean-btn resume-print-secret" id="secret-print-btn" onclick="window.print()">Print Page</button>
       </div>
     </div>
 
     <div class="resume-clean-section">
       <h2 class="resume-clean-h2">Summary</h2>
       <p class="resume-clean-summary">
-        AI/ML Platform and Python Backend Engineer with 5 years of experience specializing in high-performance distributed systems, Kubernetes infrastructure, and production LLM deployments. Proven track record of architecting scalable identity providers, event-driven microservices, and bare-metal GPU clusters that drastically reduce inference latency and cloud costs. Strong focus on zero-trust security, resilient messaging, and agentic AI architectures.
+        AI Platform and Senior Python Backend Engineer with 5+ years of experience building self-hosted LLM platforms, Kubernetes infrastructure, and distributed microservices. Cut P99 RAG latency by 56% (8.0s to 3.5s) and AI OpEx by 27% on bare-metal H200 GPUs, built a custom OAuth2/OIDC IdP for 600+ employees, and shipped a zero-touch Kubernetes appliance to Azure Marketplace.
       </p>
     </div>
 
@@ -261,17 +361,17 @@
 
       <div class="resume-clean-job">
         <div class="resume-clean-job-head">
-          <h3 class="resume-clean-job-title">AI Platform Engineer &amp; Senior Backend Engineer</h3>
+          <h3 class="resume-clean-job-title">AI Platform &amp; Senior Backend Engineer</h3>
           <span class="resume-clean-job-date">Jan 2023 – Present</span>
         </div>
-        <div class="resume-clean-job-company">BJS Home Delivery &bull; Mohali, India</div>
+        <div class="resume-clean-job-company">BJS Home Delivery &bull; Mohali, India (Hybrid)</div>
         <ul class="resume-clean-list">
-          <li><strong>Enterprise AI Platform:</strong> Architected a FastAPI and LangChain platform serving 300+ employees with department-level RBAC for identity-gated AI agents; powered inference via bare-metal <strong>vLLM</strong> and <strong>ChromaDB</strong>, optimizing 15k-token context pipelines to slash P99 latency from 8.0s to 3.5s and reduce OpEx by 27%.</li>
-          <li><strong>Enterprise Identity Platform (IdP):</strong> Built a custom Python IdP (OAuth2, PKCE, TOTP) for 600+ employees; engineered a stateless authentication mesh using <strong>asymmetric JWTs (public-key)</strong> with 15-minute TTLs, enabling zero-network-hop token verification alongside secure Redis-backed session revocation.</li>
-          <li><strong>AMT Concrete &amp; Scaler:</strong> Engineered a zero-touch Kubernetes appliance for the Azure Marketplace; automated bare-metal cluster bootstrapping, dynamic node enrollment via <strong>KEDA</strong>, and human-free <strong>Vault</strong> auto-unsealing, delivering enterprise deployments without managed K8s dependencies.</li>
-          <li><strong>Notify:</strong> Developed an event-driven Python FastAPI notification service utilizing Kafka consumers, Protocol Buffers, and idempotent processing for guaranteed delivery of <strong>120k+ daily emails and messages</strong> across multi-channel APIs.</li>
-          <li><strong>Enterprise AI Integration:</strong> Engineered lightweight completion API hooks connected to UI/bot buttons within legacy apps, <strong>automating critical workflows</strong> (such as delivery price predictions) and empowering Customer Service and Delivery Hub teams to execute backend operations and query knowledge bases instantly.</li>
-          <li><strong>Technical Leadership:</strong> Directed a team of 4 junior engineers, overseeing sprint execution, enforcing code quality standards, and mentoring the team on modern Python architecture and system design best practices.</li>
+          <li><strong>Enterprise AI Platform:</strong> Architected a FastAPI and LangChain platform serving 300+ employees with department-level RBAC; powered <strong>200k+ daily LLM requests</strong> (agents &amp; batch) on bare-metal <strong>H200 GPUs</strong> via <strong>vLLM</strong> and <strong>ChromaDB</strong>, achieving <strong>~20 ms TTFT</strong> with prefix caching, cutting P99 RAG latency from 8.0s to 3.5s (56%), and reducing AI OpEx by <strong>27%</strong> vs. external APIs via KEDA right-sizing.</li>
+          <li><strong>Enterprise Identity Platform (IdP):</strong> Built a custom Python/Django IdP (OAuth2, OIDC, PKCE, JIT TOTP 2FA) for <strong>600+ employees</strong>; engineered stateless auth using asymmetric <strong>RS256 JWTs via JWKS</strong> (15-min TTLs) for zero-network-hop verification with Redis-backed session revocation.</li>
+          <li><strong>AMT Concrete &amp; Scaler:</strong> Shipped a zero-touch Kubernetes appliance on Azure Marketplace; automated bare-metal/VMSS cluster bootstrapping, <strong>ArgoCD</strong> GitOps delivery, <strong>KEDA</strong> autoscaling, and human-free <strong>HashiCorp Vault</strong> auto-unsealing without managed K8s dependencies.</li>
+          <li><strong>Notify:</strong> Built an event-driven FastAPI notification service using Kafka consumers, Protocol Buffers, and idempotent retries for guaranteed delivery of <strong>120k+ daily emails and messages</strong> across multi-channel APIs.</li>
+          <li><strong>Enterprise AI Integration:</strong> Embedded lightweight completion API hooks into legacy apps (including delivery price predictions), letting Customer Service and Delivery Hub teams trigger backend actions and query internal knowledge bases directly.</li>
+          <li><strong>Technical Leadership:</strong> Led a team of 4 junior engineers across sprint execution, code reviews, and distributed-systems architecture mentorship.</li>
         </ul>
       </div>
 
@@ -282,22 +382,30 @@
         </div>
         <div class="resume-clean-job-company">Connoisseur Infotech Pvt. Ltd. (RChilli Inc.) &bull; Mohali, India</div>
         <ul class="resume-clean-list">
-          <li>Spearheaded the modernization of the core resume parsing engine, replacing legacy rules-based Regex and Bi-LSTM models with state-of-the-art <strong>Transformer architectures</strong>.</li>
-          <li>Orchestrated a 14-person cross-functional team to curate a proprietary, high-quality annotation dataset of 5,000+ complex edge cases for Named Entity Recognition (NER).</li>
-          <li>Trained and fine-tuned custom <strong>BERT</strong> models on the proprietary dataset, surging extraction accuracy for highly variable fields from 71% to a production-ready <strong>94.6%</strong>.</li>
-          <li>Engineered the inference migration from CPU-bound pipelines to <strong>NVIDIA T4 GPUs</strong>, achieving a <strong>40% reduction</strong> in serving latency while increasing model parameter count.</li>
-          <li>Deployed the optimized NLP models via REST APIs utilizing <strong>Flask</strong>, enabling high-throughput ingestion for downstream enterprise clients.</li>
+          <li>Modernized the core resume-parsing engine, replacing legacy Regex and Bi-LSTM pipelines with <strong>Transformer architectures</strong>.</li>
+          <li>Coordinated a 14-person cross-functional team to curate a proprietary <strong>5,000+ edge-case</strong> Named Entity Recognition (NER) dataset.</li>
+          <li>Fine-tuned custom <strong>BERT</strong> models on the curated dataset, lifting extraction accuracy on highly variable fields from 71% to <strong>94.6%</strong>.</li>
+          <li>Migrated inference from CPU-bound pipelines to <strong>NVIDIA T4 GPUs</strong> via <strong>Flask</strong> REST APIs, cutting serving latency by <strong>40%</strong> while scaling model capacity.</li>
         </ul>
       </div>
     </div>
 
     <div class="resume-clean-section">
+      <h2 class="resume-clean-h2">Open Source &amp; Published Work</h2>
+      <ul class="resume-clean-list">
+        <li><a href="https://marketplace.microsoft.com/en-us/product/bjsallmyitlimited1759407982389.bjs-ml?tab=overview" target="_blank" rel="noopener" style="color:#2563EB;text-decoration:none;font-weight:600;">AMT Concrete</a> &amp; <a href="https://marketplace.microsoft.com/en-us/product/bjsallmyitlimited1759407982389.amt-scaler?tab=overview" target="_blank" rel="noopener" style="color:#2563EB;text-decoration:none;font-weight:600;">AMT Scaler</a> (Azure Marketplace) &mdash; Zero-touch Kubernetes appliance &amp; VMSS autoscaler with ArgoCD, Vault auto-unseal, and KEDA.</li>
+        <li><a href="https://github.com/surjit7/enterprise-identity-platform" target="_blank" rel="noopener" style="color:#2563EB;text-decoration:none;font-weight:600;">enterprise-identity-platform</a> (GitHub) &mdash; Open-source OAuth 2.0 / OIDC IdP with PKCE, RS256 JWTs, multi-tenant RBAC, and JIT TOTP 2FA.</li>
+        <li><a href="https://github.com/surjit7/k8s-zero-trust-architecture" target="_blank" rel="noopener" style="color:#2563EB;text-decoration:none;font-weight:600;">k8s-zero-trust-architecture</a> (GitHub) &mdash; Reference architecture for Cilium eBPF L4 routing, NetworkPolicies, TLS/PKI Ingress, and ArgoCD GitOps.</li>
+      </ul>
+    </div>
+
+    <div class="resume-clean-section">
       <h2 class="resume-clean-h2">Skills</h2>
-      <div class="resume-clean-skill-group"><strong>Backend &amp; Distributed Systems:</strong> Python, FastAPI, Flask, Django, Kafka, Protocol Buffers (Protobuf), Redis</div>
-      <div class="resume-clean-skill-group"><strong>AI/ML &amp; NLP:</strong> PyTorch, Hugging Face, BERT, vLLM, Ollama, LangChain, Agentic RAG, ChromaDB, Model Fine-tuning</div>
-      <div class="resume-clean-skill-group"><strong>Infrastructure &amp; Cloud:</strong> Kubernetes, Docker, Helm, Azure VMs, Bare-Metal GPU Provisioning (H200, T4), Linux, Bash, Git</div>
-      <div class="resume-clean-skill-group"><strong>Security &amp; Identity:</strong> OAuth 2.0, OpenID Connect (OIDC), PKCE, JWT, TOTP 2FA, Role-Based Access Control (RBAC)</div>
-      <div class="resume-clean-skill-group"><strong>Databases:</strong> PostgreSQL, MySQL, Redis, ChromaDB</div>
+      <div class="resume-clean-skill-group"><strong>Backend &amp; Distributed Systems:</strong> Python, FastAPI, Django, Flask, gRPC, Celery, Kafka, RabbitMQ, Protocol Buffers (Protobuf), Redis</div>
+      <div class="resume-clean-skill-group"><strong>AI/ML &amp; NLP:</strong> vLLM, PyTorch, Hugging Face, BERT / NER, Ollama, LangChain, Agentic RAG, ChromaDB, Model Fine-tuning</div>
+      <div class="resume-clean-skill-group"><strong>Infrastructure &amp; Cloud:</strong> Kubernetes, Docker, Helm, ArgoCD, KEDA, Azure VMs / VMSS, Bare-Metal GPUs (H200, T4), Cilium (eBPF), NGINX Ingress, Linux, Bash</div>
+      <div class="resume-clean-skill-group"><strong>Security &amp; Identity:</strong> OAuth 2.0, OpenID Connect (OIDC), PKCE, RS256 JWT / JWKS, WebAuthn, TOTP 2FA, RBAC, HashiCorp Vault, TLS / PKI</div>
+      <div class="resume-clean-skill-group"><strong>Databases &amp; Observability:</strong> PostgreSQL, MySQL, MongoDB, Redis, ChromaDB, Prometheus, Git / CI-CD</div>
     </div>
 
     <div class="resume-clean-section" style="margin-bottom: 0;">
@@ -320,6 +428,7 @@
   </div>
 </section>
 
+<script src="{{ '/assets/js/resume-pdf.js' | relative_url }}"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     const copyBtn = document.getElementById('copy-email-btn');
@@ -332,6 +441,73 @@
             feedback.classList.add('visible');
             setTimeout(function() { feedback.classList.remove('visible'); }, 2000);
           });
+        }
+      });
+    }
+
+    const PHONE_KEY = 'resume_private_phone';
+    const secretBtn = document.getElementById('secret-phone-btn');
+    const linksWrap = document.getElementById('resume-clean-links');
+    const secretPrintBtn = document.getElementById('secret-print-btn');
+    const downloadPdfBtn = document.getElementById('download-pdf-btn');
+    let activePhone = '';
+
+    function removePhoneLink() {
+      activePhone = '';
+      const existing = document.getElementById('resume-phone-link');
+      if (existing) existing.remove();
+      if (secretPrintBtn) secretPrintBtn.classList.remove('visible');
+      if (downloadPdfBtn) downloadPdfBtn.textContent = 'Download PDF';
+    }
+
+    function showPhoneLink(phone) {
+      if (!linksWrap || !phone) return;
+      removePhoneLink();
+      activePhone = phone;
+      const a = document.createElement('a');
+      a.id = 'resume-phone-link';
+      a.href = 'tel:' + phone.replace(/[^\d+]/g, '');
+      a.textContent = phone;
+      linksWrap.insertBefore(a, linksWrap.firstChild);
+      if (secretPrintBtn) secretPrintBtn.classList.add('visible');
+      if (downloadPdfBtn) downloadPdfBtn.textContent = 'Download PDF (+ Phone)';
+    }
+
+    if (downloadPdfBtn) {
+      downloadPdfBtn.addEventListener('click', function(e) {
+        if (activePhone && typeof window.downloadSurjitResumePdf === 'function') {
+          e.preventDefault();
+          window.downloadSurjitResumePdf(activePhone);
+        }
+      });
+    }
+
+    if (secretBtn) {
+      secretBtn.addEventListener('click', function(e) {
+        const existing = document.getElementById('resume-phone-link');
+        const saved = localStorage.getItem(PHONE_KEY) || '';
+
+        if (e.shiftKey || !saved) {
+          const input = window.prompt(
+            'Enter your phone number (stored only in this browser, never published):',
+            saved || '+91 '
+          );
+          if (input === null) return;
+          const cleaned = input.trim();
+          if (!cleaned) {
+            localStorage.removeItem(PHONE_KEY);
+            removePhoneLink();
+            return;
+          }
+          localStorage.setItem(PHONE_KEY, cleaned);
+          showPhoneLink(cleaned);
+          return;
+        }
+
+        if (existing) {
+          removePhoneLink();
+        } else {
+          showPhoneLink(saved);
         }
       });
     }
