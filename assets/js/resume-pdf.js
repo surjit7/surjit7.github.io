@@ -1,4 +1,4 @@
-/* Pure client-side PDF generator matching /resume.pdf layout verbatim.
+/* Pure client-side PDF generator with role-specific variants matching /resume.pdf layout.
  * Keeps any phone number strictly in the user's browser (never in git).
  */
 (function () {
@@ -35,6 +35,125 @@
     'h': 611, 'i': 278, 'j': 278, 'k': 556, 'l': 278, 'm': 889, 'n': 611, 'o': 611,
     'p': 611, 'q': 611, 'r': 389, 's': 556, 't': 333, 'u': 611, 'v': 556, 'w': 778,
     'x': 556, 'y': 556, 'z': 500, '{': 389, '|': 280, '}': 389, '~': 584
+  };
+
+  // Shared verified bullet library
+  var BULLETS = {
+    ai_platform: [
+      'Enterprise AI Platform:',
+      ' Architected a FastAPI and LangChain platform serving 300+ employees with department-level RBAC; powered 200k+ daily LLM requests (agents & batch) on bare-metal H200 GPUs via vLLM and ChromaDB, achieving ~20 ms TTFT via prefix caching, cutting P99 RAG latency from 8.0s to 3.5s (56%), and reducing AI OpEx by 27% vs. external APIs via KEDA.'
+    ],
+    ai_integration: [
+      'Enterprise AI Integration:',
+      ' Embedded lightweight completion API hooks into legacy apps (including delivery price predictions), letting Customer Service and Delivery Hub teams trigger backend actions and query internal knowledge bases directly.'
+    ],
+    idp: [
+      'Enterprise Identity Platform (IdP):',
+      ' Built a custom Python/Django IdP (OAuth2, OIDC, PKCE, JIT TOTP 2FA) for 600+ employees; engineered stateless auth with asymmetric RS256 JWTs via JWKS (15-min TTLs) for zero-hop verification and Redis-backed revocation.'
+    ],
+    amt: [
+      'AMT Concrete & Scaler:',
+      ' Shipped a zero-touch Kubernetes appliance on Azure Marketplace; automated bare-metal/VMSS bootstrapping, ArgoCD GitOps delivery, KEDA autoscaling, and HashiCorp Vault auto-unsealing with no managed K8s dependency.'
+    ],
+    notify: [
+      'Notify:',
+      ' Built an event-driven FastAPI notification service using Kafka consumers, Protocol Buffers, and idempotent retries for guaranteed delivery of 120k+ daily emails and messages across multi-channel APIs.'
+    ],
+    leadership: [
+      'Technical Leadership:',
+      ' Led 4 junior engineers across sprint execution, code reviews, and distributed-systems architecture mentorship.'
+    ]
+  };
+
+  var RCHILLI_BULLETS = {
+    modernize: 'Modernized the core resume-parsing engine, replacing legacy Regex and Bi-LSTM pipelines with Transformer architectures.',
+    dataset: 'Coordinated a 14-person cross-functional team to curate a proprietary 5,000+ edge-case Named Entity Recognition (NER) dataset.',
+    bert: 'Fine-tuned custom BERT models on the curated dataset, lifting extraction accuracy on highly variable fields from 71% to 94.6%.',
+    gpu: 'Migrated inference from CPU-bound pipelines to NVIDIA T4 GPUs via Flask REST APIs, cutting serving latency by 40%.'
+  };
+
+  var PUBLISHED = {
+    amt: {
+      label: 'AMT Concrete & AMT Scaler (Azure Marketplace)',
+      links: [
+        ['AMT Concrete', 'https://marketplace.microsoft.com/en-us/product/bjsallmyitlimited1759407982389.bjs-ml?tab=overview'],
+        ['AMT Scaler', 'https://marketplace.microsoft.com/en-us/product/bjsallmyitlimited1759407982389.amt-scaler?tab=overview']
+      ],
+      tail: ' (Azure Marketplace): Zero-touch K8s appliance & VMSS autoscaler with ArgoCD, Vault, and KEDA.'
+    },
+    idp: {
+      label: 'enterprise-identity-platform (GitHub)',
+      links: [
+        ['enterprise-identity-platform', 'https://github.com/surjit7/enterprise-identity-platform']
+      ],
+      tail: ' (GitHub): Open-source OAuth 2.0 / OIDC IdP with PKCE, RS256 JWTs, RBAC, and JIT TOTP 2FA.'
+    },
+    zt: {
+      label: 'k8s-zero-trust-architecture (GitHub)',
+      links: [
+        ['k8s-zero-trust-architecture', 'https://github.com/surjit7/k8s-zero-trust-architecture']
+      ],
+      tail: ' (GitHub): Cilium eBPF L4 routing, default-deny NetworkPolicies, TLS/PKI Ingress, and ArgoCD GitOps.'
+    }
+  };
+
+  var SKILL_ROWS = {
+    ai: ['AI/ML & NLP:', 'vLLM, PyTorch, Hugging Face, BERT / NER, Ollama, LangChain, Agentic RAG, ChromaDB, Model Fine-tuning'],
+    backend: ['Backend & Distributed Systems:', 'Python, FastAPI, Django, Flask, gRPC, Celery, Kafka, RabbitMQ, Protocol Buffers, Redis'],
+    infra: ['Infrastructure & Cloud:', 'Kubernetes, Docker, Helm, ArgoCD, KEDA, Azure VMs/VMSS, Bare-Metal GPUs (H200, T4), Cilium (eBPF), Linux'],
+    security: ['Security & Identity:', 'OAuth 2.0, OIDC, PKCE, RS256 JWT / JWKS, WebAuthn, TOTP 2FA, RBAC, HashiCorp Vault, TLS / PKI'],
+    data: ['Databases & Observability:', 'PostgreSQL, MySQL, MongoDB, Redis, ChromaDB, Prometheus, Git / CI-CD']
+  };
+
+  var VARIANTS = {
+    'default': {
+      key: 'default',
+      label: 'General',
+      filename: 'Surjit_Singh_Resume.pdf',
+      headline: 'AI Engineer & Senior Backend Engineer',
+      bjsRole: 'AI Engineer & Senior Backend Engineer',
+      summary: 'AI Engineer and Senior Python Backend Engineer with 5+ years of experience building self-hosted LLM platforms, Kubernetes infrastructure, and distributed microservices. Cut P99 RAG latency by 56% (8.0s to 3.5s) and AI OpEx by 27% on bare-metal H200 GPUs, built a custom OAuth2/OIDC IdP for 600+ employees, and shipped a zero-touch Kubernetes appliance to Azure Marketplace.',
+      bjsOrder: ['ai_platform', 'idp', 'amt', 'notify', 'ai_integration', 'leadership'],
+      rchilliOrder: ['modernize', 'dataset', 'bert', 'gpu'],
+      publishedOrder: ['amt', 'idp', 'zt'],
+      skillOrder: ['backend', 'ai', 'infra', 'security', 'data']
+    },
+    'ai': {
+      key: 'ai',
+      label: 'AI Engineer',
+      filename: 'Surjit_Singh_AI_Engineer_Resume.pdf',
+      headline: 'AI Engineer  |  LLMs, RAG & Production ML',
+      bjsRole: 'AI Engineer & Senior Backend Engineer',
+      summary: 'AI Engineer with 5+ years of experience building production LLM systems, agentic RAG pipelines, and fine-tuned NLP models. Serves 200k+ daily LLM requests on bare-metal H200 GPUs via vLLM (~20 ms TTFT), cut P99 RAG latency by 56% (8.0s to 3.5s) and AI OpEx by 27% vs. external APIs, and lifted BERT NER extraction accuracy from 71% to 94.6%.',
+      bjsOrder: ['ai_platform', 'ai_integration', 'idp', 'amt', 'notify', 'leadership'],
+      rchilliOrder: ['bert', 'dataset', 'gpu', 'modernize'],
+      publishedOrder: ['amt', 'idp', 'zt'],
+      skillOrder: ['ai', 'backend', 'infra', 'data', 'security']
+    },
+    'platform': {
+      key: 'platform',
+      label: 'AI Platform Engineer',
+      filename: 'Surjit_Singh_AI_Platform_Engineer_Resume.pdf',
+      headline: 'AI Platform Engineer  |  GPU Infra & Kubernetes',
+      bjsRole: 'AI Platform & Senior Backend Engineer',
+      summary: 'AI Platform Engineer with 5+ years of experience operating self-hosted LLM fleets, Kubernetes infrastructure, and zero-trust security systems. Runs 200k+ daily vLLM requests on bare-metal H200 GPUs (~20 ms TTFT, -27% AI OpEx via KEDA), shipped a zero-touch Kubernetes appliance to Azure Marketplace, and built an OAuth2/OIDC IdP for 600+ employees.',
+      bjsOrder: ['ai_platform', 'amt', 'idp', 'notify', 'ai_integration', 'leadership'],
+      rchilliOrder: ['gpu', 'modernize', 'bert', 'dataset'],
+      publishedOrder: ['amt', 'zt', 'idp'],
+      skillOrder: ['infra', 'ai', 'security', 'backend', 'data']
+    },
+    'backend': {
+      key: 'backend',
+      label: 'Senior Backend Engineer (Python)',
+      filename: 'Surjit_Singh_Senior_Backend_Python_Resume.pdf',
+      headline: 'Senior Backend Engineer (Python)  |  Distributed Systems',
+      bjsRole: 'Senior Backend & AI Engineer',
+      summary: 'Senior Python Backend Engineer with 5+ years of experience architecting distributed microservices, identity systems, and production AI backends. Built a custom OAuth2/OIDC IdP for 600+ employees (stateless RS256 JWTs), an event-driven FastAPI + Kafka service delivering 120k+ daily messages, and high-throughput vLLM APIs serving 200k+ daily requests.',
+      bjsOrder: ['idp', 'notify', 'ai_platform', 'amt', 'ai_integration', 'leadership'],
+      rchilliOrder: ['gpu', 'modernize', 'bert', 'dataset'],
+      publishedOrder: ['idp', 'amt', 'zt'],
+      skillOrder: ['backend', 'security', 'data', 'infra', 'ai']
+    }
   };
 
   function textWidth(s, size, bold) {
@@ -84,12 +203,10 @@
     return textWidth(s, size, bold);
   };
   PDFBuilder.prototype.textCentered = function (y, s, size, bold, color) {
-    var w = textWidth(s, size, bold);
-    this.text((PAGE_W - w) / 2.0, y, s, size, bold, color);
+    this.text((PAGE_W - textWidth(s, size, bold)) / 2.0, y, s, size, bold, color);
   };
   PDFBuilder.prototype.textRight = function (xRight, y, s, size, bold, color) {
-    var w = textWidth(s, size, bold);
-    this.text(xRight - w, y, s, size, bold, color);
+    this.text(xRight - textWidth(s, size, bold), y, s, size, bold, color);
   };
   PDFBuilder.prototype.linkText = function (x, y, s, url, size, bold, color) {
     var w = this.text(x, y, s, size, bold, color);
@@ -213,7 +330,35 @@
     return bytes;
   };
 
-  function buildResumePdfBytes(phone) {
+  function buildResumePdfBytes(phone, variantKey, custom) {
+    var v = VARIANTS[variantKey] || VARIANTS['default'];
+    var c = custom || {};
+    var headline = c.headline !== undefined ? c.headline : v.headline;
+    var summaryText = c.summary !== undefined ? c.summary : v.summary;
+    var bjsRole = c.bjsRole !== undefined ? c.bjsRole : v.bjsRole;
+    var bjsDate = c.bjsDate !== undefined ? c.bjsDate : 'Jan 2023 - Present';
+    var bjsCompany = c.bjsCompany !== undefined ? c.bjsCompany : 'BJS Home Delivery';
+    var bjsLoc = c.bjsLoc !== undefined ? c.bjsLoc : 'Mohali, India (Hybrid)';
+    var bjsBullets = Array.isArray(c.bjsBullets)
+      ? c.bjsBullets
+      : v.bjsOrder.map(function (k) { return BULLETS[k]; });
+    var rchilliRole = c.rchilliRole !== undefined ? c.rchilliRole : 'Software Engineer (ML)';
+    var rchilliDate = c.rchilliDate !== undefined ? c.rchilliDate : 'Oct 2021 - Nov 2022';
+    var rchilliCompany = c.rchilliCompany !== undefined ? c.rchilliCompany : 'Connoisseur Infotech Pvt. Ltd. (RChilli Inc.)';
+    var rchilliLoc = c.rchilliLoc !== undefined ? c.rchilliLoc : 'Mohali, India';
+    var rchilliBullets = Array.isArray(c.rchilliBullets)
+      ? c.rchilliBullets
+      : v.rchilliOrder.map(function (k) { return RCHILLI_BULLETS[k]; });
+    var skillRows = Array.isArray(c.skills)
+      ? c.skills
+      : v.skillOrder.map(function (k) { return SKILL_ROWS[k]; });
+    var education = Array.isArray(c.education)
+      ? c.education
+      : [
+          { school: 'Chandigarh University', loc: 'Punjab, India', degree: 'Master of Computer Applications (MCA), Specialization in Machine Learning', date: '2019 - 2021' },
+          { school: 'Chandigarh Group of Colleges', loc: 'Punjab, India', degree: 'Bachelor of Computer Applications (BCA)', date: '2016 - 2019' }
+        ];
+
     var pdf = new PDFBuilder();
     var DARK = [0.06, 0.09, 0.16];
     var BODY = [0.18, 0.22, 0.29];
@@ -222,9 +367,9 @@
     var SUB_RULE = [0.78, 0.82, 0.87];
 
     var y = 755.0;
-    pdf.textCentered(y, 'SURJIT SINGH', 21.5, true, DARK);
+    pdf.textCentered(y, c.name || 'SURJIT SINGH', 21.5, true, DARK);
     y -= 16.0;
-    pdf.textCentered(y, 'AI Platform & Senior Backend Engineer  |  Mohali, India', 9.6, false, MUTED);
+    pdf.textCentered(y, headline + '  |  ' + (c.location || 'Mohali, India'), 9.6, false, MUTED);
     y -= 14.0;
 
     var contactItems = [];
@@ -240,8 +385,8 @@
     var sep = contactItems.length > 4 ? '  |  ' : '   |   ';
     var linkSize = contactItems.length > 4 ? 8.6 : 9.0;
     var totalW = 0;
-    for (var c = 0; c < contactItems.length; c++) {
-      totalW += textWidth(contactItems[c][0], linkSize, false);
+    for (var ci0 = 0; ci0 < contactItems.length; ci0++) {
+      totalW += textWidth(contactItems[ci0][0], linkSize, false);
     }
     totalW += textWidth(sep, linkSize, false) * (contactItems.length - 1);
     if (totalW > CONTENT_W) {
@@ -279,120 +424,98 @@
     }
 
     section('SUMMARY');
-    y = pdf.drawWrapped(MARGIN_X, y, [
-      ['AI Platform and Senior Python Backend Engineer with 5+ years of experience building self-hosted LLM platforms, Kubernetes infrastructure, and distributed microservices. Cut P99 RAG latency by 56% (8.0s to 3.5s) and AI OpEx by 27% on bare-metal H200 GPUs, built a custom OAuth2/OIDC IdP for 600+ employees, and shipped a zero-touch Kubernetes appliance to Azure Marketplace.', false, BODY, null]
-    ], CONTENT_W, 9.0, 12.4);
+    y = pdf.drawWrapped(MARGIN_X, y, [[summaryText, false, BODY, null]], CONTENT_W, 9.0, 12.4);
     y -= 12.0;
 
     section('EXPERIENCE');
 
-    pdf.text(MARGIN_X, y, 'AI Platform & Senior Backend Engineer', 10.2, true, DARK);
-    pdf.textRight(PAGE_W - MARGIN_X, y, 'Jan 2023 - Present', 9.0, false, MUTED);
+    pdf.text(MARGIN_X, y, bjsRole, 10.2, true, DARK);
+    pdf.textRight(PAGE_W - MARGIN_X, y, bjsDate, 9.0, false, MUTED);
     y -= 12.2;
-    pdf.text(MARGIN_X, y, 'BJS Home Delivery', 9.1, false, MUTED);
-    pdf.textRight(PAGE_W - MARGIN_X, y, 'Mohali, India (Hybrid)', 8.9, false, MUTED);
+    pdf.text(MARGIN_X, y, bjsCompany, 9.1, false, MUTED);
+    pdf.textRight(PAGE_W - MARGIN_X, y, bjsLoc, 8.9, false, MUTED);
     y -= 14.2;
 
-    bullet([
-      ['Enterprise AI Platform:', true, DARK, null],
-      [' Architected a FastAPI and LangChain platform serving 300+ employees with department-level RBAC; powered 200k+ daily LLM requests (agents & batch) on bare-metal H200 GPUs via vLLM and ChromaDB, achieving ~20 ms TTFT via prefix caching, cutting P99 RAG latency from 8.0s to 3.5s (56%), and reducing AI OpEx by 27% vs. external APIs via KEDA.', false, BODY, null]
-    ]);
-    bullet([
-      ['Enterprise Identity Platform (IdP):', true, DARK, null],
-      [' Built a custom Python/Django IdP (OAuth2, OIDC, PKCE, JIT TOTP 2FA) for 600+ employees; engineered stateless auth with asymmetric RS256 JWTs via JWKS (15-min TTLs) for zero-hop verification and Redis-backed revocation.', false, BODY, null]
-    ]);
-    bullet([
-      ['AMT Concrete & Scaler:', true, DARK, null],
-      [' Shipped a zero-touch Kubernetes appliance on Azure Marketplace; automated bare-metal/VMSS bootstrapping, ArgoCD GitOps delivery, KEDA autoscaling, and HashiCorp Vault auto-unsealing with no managed K8s dependency.', false, BODY, null]
-    ]);
-    bullet([
-      ['Notify:', true, DARK, null],
-      [' Built an event-driven FastAPI notification service using Kafka consumers, Protocol Buffers, and idempotent retries for guaranteed delivery of 120k+ daily emails and messages across multi-channel APIs.', false, BODY, null]
-    ]);
-    bullet([
-      ['Enterprise AI Integration:', true, DARK, null],
-      [' Embedded lightweight completion API hooks into legacy apps (including delivery price predictions), letting Customer Service and Delivery Hub teams trigger backend actions and query internal knowledge bases directly.', false, BODY, null]
-    ]);
-    bullet([
-      ['Technical Leadership:', true, DARK, null],
-      [' Led 4 junior engineers across sprint execution, code reviews, and distributed-systems architecture mentorship.', false, BODY, null]
-    ], 8.85, 11.9, 6.8);
+    for (var bi = 0; bi < bjsBullets.length; bi++) {
+      var bData = bjsBullets[bi];
+      var isLastBjs = (bi === bjsBullets.length - 1);
+      var segsB = bData[0]
+        ? [[bData[0], true, DARK, null], [bData[1] ? ' ' + bData[1].trim() : '', false, BODY, null]]
+        : [[bData[1] || '', false, BODY, null]];
+      bullet(segsB, 8.85, 11.9, isLastBjs ? 6.8 : 5.2);
+    }
 
     y -= 3.0;
     pdf.line(MARGIN_X, y, PAGE_W - MARGIN_X, y, 0.5, SUB_RULE);
     y -= 13.8;
 
-    pdf.text(MARGIN_X, y, 'Software Engineer (ML)', 10.2, true, DARK);
-    pdf.textRight(PAGE_W - MARGIN_X, y, 'Oct 2021 - Nov 2022', 9.0, false, MUTED);
+    pdf.text(MARGIN_X, y, rchilliRole, 10.2, true, DARK);
+    pdf.textRight(PAGE_W - MARGIN_X, y, rchilliDate, 9.0, false, MUTED);
     y -= 12.2;
-    pdf.text(MARGIN_X, y, 'Connoisseur Infotech Pvt. Ltd. (RChilli Inc.)', 9.1, false, MUTED);
-    pdf.textRight(PAGE_W - MARGIN_X, y, 'Mohali, India', 8.9, false, MUTED);
+    pdf.text(MARGIN_X, y, rchilliCompany, 9.1, false, MUTED);
+    pdf.textRight(PAGE_W - MARGIN_X, y, rchilliLoc, 8.9, false, MUTED);
     y -= 14.2;
 
-    bullet([['Modernized the core resume-parsing engine, replacing legacy Regex and Bi-LSTM pipelines with Transformer architectures.', false, BODY, null]]);
-    bullet([['Coordinated a 14-person cross-functional team to curate a proprietary 5,000+ edge-case Named Entity Recognition (NER) dataset.', false, BODY, null]]);
-    bullet([['Fine-tuned custom BERT models on the curated dataset, lifting extraction accuracy on highly variable fields from 71% to 94.6%.', false, BODY, null]]);
-    bullet([['Migrated inference from CPU-bound pipelines to NVIDIA T4 GPUs via Flask REST APIs, cutting serving latency by 40%.', false, BODY, null]], 8.85, 11.9, 7.0);
+    for (var ri = 0; ri < rchilliBullets.length; ri++) {
+      var isLastR = (ri === rchilliBullets.length - 1);
+      bullet([[rchilliBullets[ri], false, BODY, null]], 8.85, 11.9, isLastR ? 7.0 : 5.2);
+    }
 
     y -= 6.0;
     section('OPEN SOURCE & PUBLISHED WORK');
-    bullet([
-      ['AMT Concrete', true, BLUE, 'https://marketplace.microsoft.com/en-us/product/bjsallmyitlimited1759407982389.bjs-ml?tab=overview'],
-      [' & ', false, BODY, null],
-      ['AMT Scaler', true, BLUE, 'https://marketplace.microsoft.com/en-us/product/bjsallmyitlimited1759407982389.amt-scaler?tab=overview'],
-      [' (Azure Marketplace): Zero-touch K8s appliance & VMSS autoscaler with ArgoCD, Vault, and KEDA.', false, BODY, null]
-    ], 8.85, 12.0, 4.5);
-    bullet([
-      ['enterprise-identity-platform', true, BLUE, 'https://github.com/surjit7/enterprise-identity-platform'],
-      [' (GitHub): Open-source OAuth 2.0 / OIDC IdP with PKCE, RS256 JWTs, RBAC, and JIT TOTP 2FA.', false, BODY, null]
-    ], 8.85, 12.0, 4.5);
-    bullet([
-      ['k8s-zero-trust-architecture', true, BLUE, 'https://github.com/surjit7/k8s-zero-trust-architecture'],
-      [' (GitHub): Cilium eBPF L4 routing, default-deny NetworkPolicies, TLS/PKI Ingress, and ArgoCD GitOps.', false, BODY, null]
-    ], 8.85, 12.0, 7.0);
+    for (var pi = 0; pi < v.publishedOrder.length; pi++) {
+      var pub = PUBLISHED[v.publishedOrder[pi]];
+      var segs = [];
+      for (var li = 0; li < pub.links.length; li++) {
+        if (li > 0) segs.push([' & ', false, BODY, null]);
+        segs.push([pub.links[li][0], true, BLUE, pub.links[li][1]]);
+      }
+      segs.push([pub.tail, false, BODY, null]);
+      var isLastP = (pi === v.publishedOrder.length - 1);
+      bullet(segs, 8.85, 12.0, isLastP ? 7.0 : 4.5);
+    }
 
     y -= 6.0;
     section('SKILLS');
-    var skills = [
-      ['Backend & Distributed Systems:', 'Python, FastAPI, Django, Flask, gRPC, Celery, Kafka, RabbitMQ, Protocol Buffers, Redis'],
-      ['AI/ML & NLP:', 'vLLM, PyTorch, Hugging Face, BERT / NER, Ollama, LangChain, Agentic RAG, ChromaDB, Model Fine-tuning'],
-      ['Infrastructure & Cloud:', 'Kubernetes, Docker, Helm, ArgoCD, KEDA, Azure VMs/VMSS, Bare-Metal GPUs (H200, T4), Cilium (eBPF), Linux'],
-      ['Security & Identity:', 'OAuth 2.0, OIDC, PKCE, RS256 JWT / JWKS, WebAuthn, TOTP 2FA, RBAC, HashiCorp Vault, TLS / PKI'],
-      ['Databases & Observability:', 'PostgreSQL, MySQL, MongoDB, Redis, ChromaDB, Prometheus, Git / CI-CD']
-    ];
-    for (var si = 0; si < skills.length; si++) {
+    for (var si = 0; si < skillRows.length; si++) {
+      var sRow = skillRows[si];
       y = pdf.drawWrapped(MARGIN_X, y, [
-        [skills[si][0] + ' ', true, DARK, null],
-        [skills[si][1], false, BODY, null]
+        [sRow[0] + ' ', true, DARK, null],
+        [sRow[1], false, BODY, null]
       ], CONTENT_W, 8.75, 12.0) - 4.2;
     }
 
     y -= 9.0;
     section('EDUCATION');
-    pdf.text(MARGIN_X, y, 'Chandigarh University', 9.6, true, DARK);
-    pdf.textRight(PAGE_W - MARGIN_X, y, 'Punjab, India', 8.8, false, MUTED);
-    y -= 12.0;
-    pdf.text(MARGIN_X, y, 'Master of Computer Applications (MCA), Specialization in Machine Learning', 8.9, false, BODY);
-    pdf.textRight(PAGE_W - MARGIN_X, y, '2019 - 2021', 8.8, false, MUTED);
-    y -= 16.0;
-
-    pdf.text(MARGIN_X, y, 'Chandigarh Group of Colleges', 9.6, true, DARK);
-    pdf.textRight(PAGE_W - MARGIN_X, y, 'Punjab, India', 8.8, false, MUTED);
-    y -= 12.0;
-    pdf.text(MARGIN_X, y, 'Bachelor of Computer Applications (BCA)', 8.9, false, BODY);
-    pdf.textRight(PAGE_W - MARGIN_X, y, '2016 - 2019', 8.8, false, MUTED);
+    for (var ei = 0; ei < education.length; ei++) {
+      var ed = education[ei];
+      pdf.text(MARGIN_X, y, ed.school, 9.6, true, DARK);
+      pdf.textRight(PAGE_W - MARGIN_X, y, ed.loc, 8.8, false, MUTED);
+      y -= 12.0;
+      pdf.text(MARGIN_X, y, ed.degree, 8.9, false, BODY);
+      pdf.textRight(PAGE_W - MARGIN_X, y, ed.date, 8.8, false, MUTED);
+      if (ei < education.length - 1) y -= 16.0;
+    }
 
     return pdf.buildBytes();
   }
 
+  window.RESUME_DATA = {
+    bullets: BULLETS,
+    rchilli: RCHILLI_BULLETS,
+    published: PUBLISHED,
+    skills: SKILL_ROWS,
+    variants: VARIANTS
+  };
   window.buildSurjitResumePdfBytes = buildResumePdfBytes;
-  window.downloadSurjitResumePdf = function (phone) {
-    var bytes = buildResumePdfBytes(phone);
+  window.downloadSurjitResumePdf = function (phone, variantKey, custom) {
+    var v = VARIANTS[variantKey] || VARIANTS['default'];
+    var bytes = buildResumePdfBytes(phone, variantKey, custom);
     var blob = new Blob([bytes], { type: 'application/pdf' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
-    a.download = 'Surjit_Singh_Resume.pdf';
+    a.download = v.filename;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

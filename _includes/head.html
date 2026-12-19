@@ -1,12 +1,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
   <title>{{ page.title | default: site.title }}</title>
 
   <!-- SEO Meta Tags -->
   <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
   <meta name="author" content="Surjit Singh">
-  <meta name="keywords" content="Surjit Singh, AI Platform Engineer, AI Infrastructure Engineer, Senior Python Backend Engineer, vLLM, LangChain, PyTorch, Kubernetes, ArgoCD, KEDA, HashiCorp Vault, FastAPI, Django, gRPC, OAuth2, OIDC, Kafka">
+  <meta name="keywords" content="Surjit Singh, AI Engineer, AI Platform Engineer, AI Infrastructure Engineer, Senior Python Backend Engineer, vLLM, LangChain, PyTorch, Kubernetes, ArgoCD, KEDA, HashiCorp Vault, FastAPI, Django, gRPC, OAuth2, OIDC, Kafka">
   <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.url }}">
 
   <!-- Open Graph / Facebook -->
@@ -40,8 +41,8 @@
     "url": "{{ site.url }}{{ site.baseurl }}",
     "image": "{{ '/assets/images/profile.jpg' | prepend: site.url }}",
     "email": "mailto:singhsurjit7@outlook.com",
-    "description": "AI Platform & Senior Backend Engineer with 5+ years of experience specializing in self-hosted LLM platforms, bare-metal H200 GPU infrastructure, Kubernetes, and distributed Python systems.",
-    "jobTitle": "AI Platform & Senior Backend Engineer",
+    "description": "AI Engineer & Senior Backend Engineer with 5+ years of experience specializing in self-hosted LLM platforms, bare-metal H200 GPU infrastructure, Kubernetes, and distributed Python systems.",
+    "jobTitle": "AI Engineer & Senior Backend Engineer",
     "worksFor": {
       "@type": "Organization",
       "name": "BJS Home Delivery"

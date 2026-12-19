@@ -1,8 +1,8 @@
 {
   "profile": {
     "name": "Surjit Singh",
-    "title": "AI Platform & Senior Backend Engineer",
-    "summary": "AI Platform and Senior Python Backend Engineer with 5+ years of experience building self-hosted LLM platforms, Kubernetes infrastructure, and distributed microservices. Cut P99 RAG latency by 56% (8.0s to 3.5s) and AI OpEx by 27% on bare-metal H200 GPUs, built a custom OAuth2/OIDC IdP for 600+ employees, and shipped a zero-touch Kubernetes appliance to Azure Marketplace.",
+    "title": "AI Engineer & Senior Backend Engineer",
+    "summary": "AI Engineer and Senior Python Backend Engineer with 5+ years of experience building self-hosted LLM platforms, Kubernetes infrastructure, and distributed microservices. Cut P99 RAG latency by 56% (8.0s to 3.5s) and AI OpEx by 27% on bare-metal H200 GPUs, built a custom OAuth2/OIDC IdP for 600+ employees, and shipped a zero-touch Kubernetes appliance to Azure Marketplace.",
     "location": "Mohali, India",
     "email": "singhsurjit7@outlook.com",
     "linkedin": "https://www.linkedin.com/in/surjitsingh7",
@@ -12,7 +12,7 @@
   "experience": [
     {
       "company": "BJS Home Delivery",
-      "role": "AI Platform & Senior Backend Engineer",
+      "role": "AI Engineer & Senior Backend Engineer",
       "duration": "Jan 2023 – Present",
       "location": "Mohali, India (Hybrid)",
       "achievements": [

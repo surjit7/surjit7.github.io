@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Surjit Singh | AI Platform & Senior Backend Engineer"
+title: "Surjit Singh | AI Engineer & Senior Backend Engineer"
 ---
 
 {% include hero.html %}
