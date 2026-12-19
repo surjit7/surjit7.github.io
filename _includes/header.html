@@ -82,8 +82,12 @@
     @media (max-width: 768px) {
       .header-2026-nav {
         flex-wrap: wrap;
-        padding: 10px 16px;
-        gap: 10px;
+        padding: 10px 14px;
+        gap: 8px 10px;
+      }
+      .header-2026-icon {
+        width: 36px;
+        height: 36px;
       }
       .header-2026-center {
         order: 3;
@@ -91,17 +95,19 @@
         overflow-x: auto;
         scrollbar-width: none;
         -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
       }
       .header-2026-center::-webkit-scrollbar {
         display: none;
       }
       .header-2026-links {
         justify-content: flex-start;
-        gap: 2px;
+        gap: 4px;
+        width: max-content;
       }
       .header-2026-links a {
-        font-size: 0.82rem;
-        padding: 5px 10px;
+        font-size: 0.84rem;
+        padding: 7px 11px;
         white-space: nowrap;
       }
       .site-header.scrolled .header-2026-center {

@@ -303,11 +303,29 @@
       }
       .hero-2026-metrics {
         grid-template-columns: 1fr;
-        gap: 12px;
+        gap: 10px;
         text-align: left;
+      }
+      .hero-2026-metric {
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+      }
+      .hero-2026-metric-val {
+        font-size: 1.7rem;
       }
     }
     @media (max-width: 480px) {
+      .hero-2026-title {
+        font-size: clamp(1.85rem, 8.2vw, 2.25rem);
+        line-height: 1.1;
+      }
+      .hero-2026-eyebrow {
+        font-size: 0.7rem;
+        padding: 5px 10px;
+      }
+      .hero-2026-subtitle {
+        font-size: 0.96rem;
+      }
       .hero-2026-ctas {
         flex-direction: column;
         width: 100%;
@@ -315,6 +333,9 @@
       .btn-arch {
         width: 100%;
         justify-content: center;
+      }
+      .hero-2026-email-link {
+        padding: 10px 12px;
       }
     }
   </style>

@@ -353,10 +353,43 @@ sitemap: false
       background: #E2E8F0;
     }
     @media (max-width: 720px) {
-      .rv-container { padding: 0 14px; }
-      .rv-paper { padding: 24px 20px; }
+      .rv-wrap { padding: 20px 0 60px; }
+      .rv-container { padding: 0 12px; }
+      .rv-toolbar { padding: 14px; gap: 12px; }
+      .rv-tabs {
+        width: 100%;
+        gap: 6px;
+      }
+      .rv-tab {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 9px 10px;
+        font-size: 0.82rem;
+      }
+      .rv-toolbar-top > div:last-child {
+        width: 100%;
+      }
+      .rv-toolbar-top .rv-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        min-height: 40px;
+      }
+      .rv-controls .rv-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        min-height: 38px;
+      }
+      .rv-paper { padding: 22px 16px; }
+      .rv-name { font-size: 1.75rem; }
+      .rv-role-line { font-size: 0.94rem; }
+      .rv-links { gap: 8px 12px; font-size: 0.85rem; }
+      .rv-job-sub { flex-wrap: wrap; }
       .rv-note { margin-left: 0; width: 100%; }
-      .rv-phone-input { width: 100%; }
+      .rv-phone-input { width: 100%; min-height: 40px; }
+      .rv-modal-backdrop { padding: 8px; }
+      .rv-modal { height: 94dvh; border-radius: 10px; }
+      .rv-modal-head { flex-wrap: wrap; padding: 10px 12px; }
+      .rv-modal-head .rv-btn { padding: 7px 12px; font-size: 0.82rem; }
     }
   </style>
 
