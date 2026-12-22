@@ -7,8 +7,9 @@
   <!-- SEO Meta Tags -->
   <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
   <meta name="author" content="Surjit Singh">
-  <meta name="keywords" content="Surjit Singh, AI Engineer, AI Platform Engineer, AI Infrastructure Engineer, Senior Python Backend Engineer, vLLM, LangChain, PyTorch, Kubernetes, ArgoCD, KEDA, HashiCorp Vault, FastAPI, Django, gRPC, OAuth2, OIDC, Kafka">
+  <meta name="keywords" content="Surjit Singh, AI Engineer in Mohali, AI Engineer Mohali, AI Engineer Chandigarh, AI Engineer Tricity, AI Engineer North India, Senior Backend Engineer Mohali, AI Platform Engineer, AI Infrastructure Engineer, Senior Python Backend Engineer, vLLM, LangChain, PyTorch, Kubernetes, ArgoCD, KEDA, HashiCorp Vault, FastAPI, Django, gRPC, OAuth2, OIDC, Kafka">
   <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.url }}">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="{{ '/llms.txt' | prepend: site.url }}">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
@@ -38,11 +39,17 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Surjit Singh",
+    "alternateName": ["Surjit Singh AI Engineer", "surjit7"],
     "url": "{{ site.url }}{{ site.baseurl }}",
     "image": "{{ '/assets/images/profile.jpg' | prepend: site.url }}",
     "email": "mailto:singhsurjit7@outlook.com",
-    "description": "AI Engineer & Senior Backend Engineer with 5+ years of experience specializing in self-hosted LLM platforms, bare-metal H200 GPU infrastructure, Kubernetes, and distributed Python systems.",
+    "description": "AI Engineer & Senior Backend Engineer based in Mohali (Chandigarh Tricity, North India) with 5+ years of experience specializing in self-hosted LLM platforms, bare-metal H200 GPU infrastructure, Kubernetes, and distributed Python systems.",
     "jobTitle": "AI Engineer & Senior Backend Engineer",
+    "homeLocation": {
+      "@type": "Place",
+      "name": "Mohali, Chandigarh Tricity, Punjab, India"
+    },
+    "areaServed": ["Mohali", "Chandigarh", "Panchkula", "Tricity", "North India", "Delhi NCR", "Bengaluru", "Remote"],
     "worksFor": {
       "@type": "Organization",
       "name": "BJS Home Delivery"
@@ -59,7 +66,9 @@
     ],
     "sameAs": [
       "https://www.linkedin.com/in/surjitsingh7",
-      "https://github.com/surjit7"
+      "https://github.com/surjit7",
+      "https://discord.com/users/surjit7",
+      "https://marketplace.microsoft.com/en-us/product/bjsallmyitlimited1759407982389.bjs-ml?tab=overview"
     ],
     "knowsAbout": [
       "Python", "FastAPI", "Django", "Flask", "vLLM", "PyTorch", "LangChain", "Ollama", "ChromaDB",

@@ -1,0 +1,43 @@
+# Surjit Singh — AI Engineer & Senior Backend Engineer (Mohali / Chandigarh Tricity, North India)
+
+> Surjit Singh is an AI Engineer and Senior Python Backend Engineer based in Mohali, Punjab, India (Chandigarh Tricity, North India), with 5+ years of experience building self-hosted LLM platforms, bare-metal GPU inference systems, Kubernetes infrastructure, and distributed microservices.
+
+## Canonical Identity
+- **Name:** Surjit Singh
+- **Handle:** surjit7
+- **Primary Role:** AI Engineer & Senior Backend Engineer
+- **Location:** Mohali, Punjab, India (Chandigarh Tricity / North India)
+- **Availability:** Hybrid (Delhi NCR / Gurugram / Noida / Tricity) & Remote (Bengaluru / Worldwide)
+- **Website:** https://surjit7.github.io
+- **GitHub:** https://github.com/surjit7
+- **LinkedIn:** https://www.linkedin.com/in/surjitsingh7
+- **Email:** singhsurjit7@outlook.com
+
+## Key Engineering Impact & Verified Metrics
+- **Enterprise AI Platform (BJS Home Delivery, Jan 2023 – Present):** Architected a FastAPI + LangChain platform serving 300+ employees with department-level RBAC, powering 200k+ daily LLM requests on bare-metal NVIDIA H200 GPUs via vLLM and ChromaDB. Achieved ~20 ms TTFT with prefix caching, cut P99 RAG latency by 56% (8.0s to 3.5s), and reduced AI OpEx by 27% vs. external APIs via KEDA right-sizing.
+- **Enterprise Identity Platform (IdP):** Built a custom Python/Django OAuth 2.0 / OIDC Identity Provider with PKCE, JIT TOTP 2FA, and asymmetric RS256 JWTs via JWKS for 600+ employees.
+- **AMT Concrete & Scaler (Azure Marketplace):** Shipped a zero-touch Kubernetes appliance on Azure Marketplace with automated VMSS cluster bootstrapping, ArgoCD GitOps, KEDA autoscaling, and HashiCorp Vault auto-unsealing.
+- **Notify:** Event-driven FastAPI notification service using Kafka, Protocol Buffers, and idempotent retries for 120k+ daily messages.
+- **ML / NLP Modernization (RChilli / Connoisseur Infotech, Oct 2021 – Nov 2022):** Replaced Regex/Bi-LSTM resume parsing with fine-tuned BERT NER models (5,000+ edge-case dataset), lifting accuracy from 71% to 94.6% and cutting inference latency by 40% on NVIDIA T4 GPUs.
+
+## Published Work & Open Source
+- [AMT Concrete & Scaler (Azure Marketplace)](https://marketplace.microsoft.com/en-us/product/bjsallmyitlimited1759407982389.bjs-ml?tab=overview)
+- [enterprise-identity-platform (GitHub)](https://github.com/surjit7/enterprise-identity-platform)
+- [k8s-zero-trust-architecture (GitHub)](https://github.com/surjit7/k8s-zero-trust-architecture)
+
+## Technical Writing
+- [Anatomy of a Request](https://surjit7.github.io/blog/anatomyofrequest/)
+- [Load Balancer Deep Dive](https://surjit7.github.io/blog/load_balancer/)
+- [Cache Topologies](https://surjit7.github.io/blog/cache-topologies/)
+- [Beyond REST: Protobuf, gRPC & Kafka](https://surjit7.github.io/blog/beyond-rest-protobuf-grpc-kafka/)
+- [The REST Pagination Trap & gRPC Streams](https://surjit7.github.io/blog/rest-pagination-trap-grpc-streams/)
+- [Qwen 27B on Dual H200: All You Need](https://surjit7.github.io/blog/qwen-27b-dual-h200-all-you-need/)
+- [Ideal Startup Stack 2027: React, FastAPI, PostgreSQL](https://surjit7.github.io/blog/ideal-startup-stack-2027-react-fastapi-postgresql/)
+
+## Pages
+- [Home](https://surjit7.github.io/)
+- [Experience](https://surjit7.github.io/experience/)
+- [Projects](https://surjit7.github.io/projects/)
+- [Blog](https://surjit7.github.io/blog/)
+- [Resume](https://surjit7.github.io/resume/)
+- [Contact](https://surjit7.github.io/contact/)

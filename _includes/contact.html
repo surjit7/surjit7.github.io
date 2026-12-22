@@ -150,6 +150,118 @@
       color: #09090B;
       transform: translateX(2px);
     }
+    .contact-2026-form-card {
+      margin-top: 24px;
+      padding: 26px 24px;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 12px 32px -20px rgba(15, 23, 42, 0.14);
+    }
+    .contact-2026-form-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .contact-2026-form-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #09090B;
+      margin: 0;
+    }
+    .contact-2026-form-hint {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: #71717A;
+    }
+    .contact-2026-form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .contact-2026-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .contact-2026-field label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #71717A;
+    }
+    .contact-2026-field input,
+    .contact-2026-field textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      background: #FAFAFA;
+      color: #09090B;
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .contact-2026-field input:focus,
+    .contact-2026-field textarea:focus {
+      outline: none;
+      border-color: #09090B;
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(9, 9, 11, 0.08);
+    }
+    .contact-2026-field textarea {
+      min-height: 108px;
+      resize: vertical;
+    }
+    .contact-2026-form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .contact-2026-submit {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border: 1px solid #09090B;
+      border-radius: 8px;
+      background: #09090B;
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+    .contact-2026-submit:hover:not(:disabled) {
+      background: #18181B;
+      transform: translateY(-1px);
+    }
+    .contact-2026-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    .contact-2026-form-status {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: #52525B;
+    }
+    .contact-2026-form-status.is-ok {
+      color: #047857;
+    }
+    .contact-2026-form-status.is-err {
+      color: #DC2626;
+    }
     @media (max-width: 720px) {
       .contact-2026 {
         padding: 44px 0;
@@ -178,6 +290,12 @@
       }
       .contact-2026-cell:last-child {
         border-bottom: none !important;
+      }
+      .contact-2026-form-card {
+        padding: 20px 18px;
+      }
+      .contact-2026-form-row {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -247,5 +365,89 @@
         </div>
       </div>
     </div>
+
+    <div class="contact-2026-form-card">
+      <div class="contact-2026-form-head">
+        <h3 class="contact-2026-form-title">Send Me a Message</h3>
+        <span class="contact-2026-form-hint">Direct to {{ site.author.email }}</span>
+      </div>
+
+      <form id="contact-send-form" data-endpoint="{{ site.contact_form_endpoint | default: '' }}" data-email="{{ site.author.email }}">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
+        <div class="contact-2026-form-row">
+          <div class="contact-2026-field">
+            <label for="contact-name">Name</label>
+            <input id="contact-name" name="name" type="text" required placeholder="Your name">
+          </div>
+          <div class="contact-2026-field">
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" required placeholder="you@company.com">
+          </div>
+        </div>
+        <div class="contact-2026-field">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" required placeholder="Role, project, or question..."></textarea>
+        </div>
+        <div class="contact-2026-form-actions">
+          <button type="submit" id="contact-submit-btn" class="contact-2026-submit">Send Message &rarr;</button>
+          <span id="contact-form-status" class="contact-2026-form-status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
   </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('contact-send-form');
+      if (!form) return;
+      var btn = document.getElementById('contact-submit-btn');
+      var status = document.getElementById('contact-form-status');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var honeypot = form.querySelector('input[name="_gotcha"]');
+        if (honeypot && honeypot.value) return;
+
+        var name = form.name.value.trim();
+        var email = form.email.value.trim();
+        var message = form.message.value.trim();
+        var endpoint = (form.dataset.endpoint || '').trim();
+        var targetEmail = (form.dataset.email || 'singhsurjit7@outlook.com').trim();
+
+        if (!endpoint) {
+          var subject = encodeURIComponent('Portfolio inquiry from ' + name);
+          var body = encodeURIComponent('From: ' + name + ' (' + email + ')\n\n' + message);
+          window.location.href = 'mailto:' + targetEmail + '?subject=' + subject + '&body=' + body;
+          status.className = 'contact-2026-form-status is-ok';
+          status.textContent = 'Opening your email client...';
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+        status.className = 'contact-2026-form-status';
+        status.textContent = '';
+
+        fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ name: name, email: email, message: message })
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error('Request failed (' + res.status + ')');
+            status.className = 'contact-2026-form-status is-ok';
+            status.textContent = 'Message sent. Thanks for reaching out!';
+            form.reset();
+          })
+          .catch(function () {
+            status.className = 'contact-2026-form-status is-err';
+            status.textContent = 'Could not send right now. Please email ' + targetEmail + ' directly.';
+          })
+          .finally(function () {
+            btn.disabled = false;
+            btn.innerHTML = 'Send Message &rarr;';
+          });
+      });
+    })();
+  </script>
 </section>
