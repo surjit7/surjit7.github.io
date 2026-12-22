@@ -1,5 +1,5 @@
 title: "Surjit Singh | AI Engineer & Senior Backend Engineer"
-description: "Surjit Singh — AI Engineer & Senior Backend Engineer specializing in self-hosted LLM platforms, bare-metal GPU infrastructure, Kubernetes, and distributed Python systems."
+description: "Surjit Singh — AI Engineer & Senior Backend Engineer in Mohali (Chandigarh Tricity, North India), specializing in self-hosted LLM platforms, bare-metal GPU infrastructure, Kubernetes, and distributed Python systems."
 url: "https://surjit7.github.io"
 baseurl: ""
 author:
@@ -8,6 +8,9 @@ author:
   github: "https://github.com/surjit7"
   linkedin: "https://www.linkedin.com/in/surjitsingh7"
   discord: "https://discord.com/users/surjit7"
+# Optional: set a Formspree, Web3Forms, or Cloudflare Worker endpoint for the contact form.
+# Leave empty to fall back to prefilled mailto: submission.
+contact_form_endpoint: ""
 theme: minima
 plugins:
   - jekyll-feed
@@ -15,7 +18,7 @@ plugins:
   - jekyll-sitemap
 jekyll-seo-tag:
   title: "Surjit Singh | AI Engineer & Senior Backend Engineer"
-  description: "Portfolio of Surjit Singh, AI Engineer & Senior Backend Engineer specializing in self-hosted LLM platforms, bare-metal GPU infrastructure, Kubernetes, and distributed Python systems."
+  description: "Portfolio of Surjit Singh, AI Engineer & Senior Backend Engineer based in Mohali, Chandigarh Tricity, North India — specializing in self-hosted LLM platforms, bare-metal GPU infrastructure, Kubernetes, and distributed Python systems."
   name: "Surjit Singh"
   url: "https://surjit7.github.io"
   twitter:
